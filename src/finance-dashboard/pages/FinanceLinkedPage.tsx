@@ -1,3 +1,4 @@
+import pageStyles from "@/finance-dashboard/styles/pages/fin-linked.css-text";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useRouterState } from "@/finance-dashboard/router";
 import { flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, useReactTable } from "@tanstack/react-table";
@@ -25,7 +26,6 @@ import type {
   LinkedUse,
   MpesaLinkage,
 } from "@/finance-dashboard/types/finance";
-import pageStyles from "@/finance-dashboard/styles/pages/fin-linked.css-text";
 
 const linkedQueryKey = ["finance", "linked-accounts"] as const;
 
@@ -118,6 +118,7 @@ export function FinanceLinkedPage() {
     document.head.appendChild(style);
     return () => style.remove();
   }, []);
+
 
   const rootRef = useRef<HTMLDivElement>(null);
   const queryClient = useQueryClient();

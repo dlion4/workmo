@@ -1,3 +1,4 @@
+import pageStyles from "@/finance-dashboard/styles/pages/fin-pay.css-text";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   flexRender,
@@ -49,7 +50,6 @@ import type {
   SplitPaymentBatch,
   WorkmoServicePayment,
 } from "@/finance-dashboard/types/finance";
-import pageStyles from "@/finance-dashboard/styles/pages/fin-pay.css-text";
 
 const payQueryKey = ["finance", "pay-dashboard"] as const;
 
@@ -141,12 +141,13 @@ function payStatusLabel(status: PayStatus): string {
 
 export function FinancePayPage() {
   useEffect(() => {
-    const styleElement = document.createElement("style");
-    styleElement.dataset.pageStyle = "fin-pay";
-    styleElement.textContent = pageStyles;
-    document.head.appendChild(styleElement);
-    return () => styleElement.remove();
+    const style = document.createElement("style");
+    style.dataset.pageStyle = "fin-pay";
+    style.textContent = pageStyles;
+    document.head.appendChild(style);
+    return () => style.remove();
   }, []);
+
 
   const queryClient = useQueryClient();
   const { notify } = useToast();
@@ -631,7 +632,7 @@ export function FinancePayPage() {
                         <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fill: "var(--text-tertiary)", fontSize: 9 }} dy={9} />
                         <YAxis axisLine={false} tickLine={false} tick={{ fill: "var(--text-tertiary)", fontSize: 9 }} tickFormatter={(value: number) => `${Math.round(value / 1000)}k`} width={34} />
                         <Tooltip content={<TrendTooltip />} />
-                        <Area type="monotone" dataKey="amount" stroke="var(--brand-primary)" strokeWidth={2} fill="url(#wmPayFill)" activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--surface-1)" }} isAnimationActive={!window.matchMedia("(prefers-reduced-motion: reduce)").matches} />
+                        <Area type="monotone" dataKey="amount" stroke="var(--brand-primary)" strokeWidth={2} fill="url(#wmPayFill)" activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--surface-1)" }} isAnimationActive={typeof window === "undefined" || !window.matchMedia("(prefers-reduced-motion: reduce)").matches} />
                       </AreaChart>
                     </ResponsiveContainer>
                   </div>

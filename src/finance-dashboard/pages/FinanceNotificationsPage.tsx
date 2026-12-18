@@ -1,3 +1,4 @@
+import pageStyles from "@/finance-dashboard/styles/pages/fin-notifications.css-text";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useRouterState } from "@/finance-dashboard/router";
 import { useEffect, useMemo, useState } from "react";
@@ -37,7 +38,6 @@ import type {
   NotifTestResult,
   QuietHoursSettings,
 } from "@/finance-dashboard/types/finance";
-import pageStyles from "@/finance-dashboard/styles/pages/fin-notifications.css-text";
 
 const queryKey = ["finance", "notifications"] as const;
 
@@ -102,6 +102,7 @@ export function FinanceNotificationsPage() {
     document.head.appendChild(style);
     return () => style.remove();
   }, []);
+
 
   const queryClient = useQueryClient();
   const navigate = useNavigate();

@@ -1,0 +1,689 @@
+/* ============================================================
+   WORKMO · PAGE AD-10 — Recruiters / Ground Teams
+   Scoped under .page-admin-recruiters · mounted on enter,
+   removed on leave · layer 4 (above tokens + shell).
+   ============================================================ */
+
+:where(.wm-shell-admin) .page-admin-recruiters { color: var(--text-1); }
+
+/* ---------- Page head ---------- */
+:where(.wm-shell-admin) .page-admin-recruiters .wm-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-3);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-crumb a {
+  color: var(--text-2);
+  text-decoration: none;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-crumb a:hover { color: var(--brand-primary); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-crumb .bi { font-size: 0.6rem; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 4px 0 2px;
+  letter-spacing: -0.01em;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-page-sub {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.84rem;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-sync-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-sync-chip:hover { border-color: rgba(var(--brand-primary-rgb), 0.5); color: var(--text-1); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-spin { animation: wmSpin 0.9s linear infinite; }
+@keyframes wmSpin { to { transform: rotate(360deg); } }
+
+:where(.wm-shell-admin) .page-admin-recruiters .wm-page-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--text-3);
+  font-size: 0.74rem;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 14px;
+}
+
+/* ---------- Alerts strip ---------- */
+:where(.wm-shell-admin) .page-admin-recruiters .wm-alerts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-alerts-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-sos);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 4px;
+}
+
+/* ---------- Table cells ---------- */
+:where(.wm-shell-admin) .page-admin-recruiters .wm-cell-sub {
+  font-size: 0.72rem;
+  color: var(--text-3);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-mini-delta {
+  margin-left: 6px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.12);
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-payable-hot { color: var(--brand-accent-dark); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-row-link { cursor: pointer; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-row-link.is-selected { background: rgba(var(--brand-accent-rgb), 0.1); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-row-link.is-selected:hover { background: rgba(var(--brand-accent-rgb), 0.14); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-link-cell {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--brand-primary);
+  font-weight: 600;
+  font-size: inherit;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-link-cell:hover { text-decoration: underline; color: var(--brand-primary-dark); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-link-cell:disabled { color: var(--text-2); cursor: default; text-decoration: none; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-lock-icon { color: var(--brand-accent-dark); font-size: 0.72rem; }
+
+/* Mobile stacked cards */
+:where(.wm-shell-admin) .page-admin-recruiters .wm-m-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-m-card:hover { border-color: rgba(var(--brand-primary-rgb), 0.4); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-m-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin-top: 10px;
+  font-size: 0.76rem;
+  color: var(--text-2);
+}
+
+/* ---------- Commission engine ---------- */
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rules {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rule {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  font-size: 0.8rem;
+  color: var(--text-2);
+  background: var(--surface-0);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rule strong { color: var(--text-1); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rule em { font-style: normal; font-weight: 600; color: var(--brand-primary-dark); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rule-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  font-size: 0.9rem;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rule-icon--gold { background: rgba(var(--brand-accent-rgb), 0.18); color: var(--brand-accent-dark); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rule-icon--purple { background: rgba(var(--brand-purple-rgb), 0.11); color: var(--brand-purple); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rule-icon--blue { background: rgba(var(--brand-primary-rgb), 0.11); color: var(--brand-primary); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rule-icon--red { background: rgba(var(--brand-sos-rgb), 0.1); color: var(--brand-sos); }
+
+:where(.wm-shell-admin) .page-admin-recruiters .wm-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-legend-swatch--gold { background: rgba(var(--brand-accent-rgb), 0.8); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-legend-swatch--blue { background: var(--brand-primary); }
+
+/* ---------- Payout run ---------- */
+:where(.wm-shell-admin) .page-admin-recruiters .wm-queue-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-0);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-queue-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface-0);
+  border-radius: 0 0 0 var(--radius);
+  flex-wrap: wrap;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-history {
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-history-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  width: 100%;
+  transition: background var(--dur-fast) var(--ease);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-history-row:hover { background: var(--surface-2); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-history-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  font-size: 0.95rem;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-history-icon--green { background: rgba(22, 163, 74, 0.12); color: #15803d; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-history-icon--red { background: rgba(220, 38, 38, 0.1); color: var(--status-danger); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-history-icon--blue { background: rgba(var(--brand-primary-rgb), 0.11); color: var(--brand-primary); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-history-main { flex: 1; min-width: 0; }
+
+/* ---------- Referrals chain ---------- */
+:where(.wm-shell-admin) .page-admin-recruiters .wm-chain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-chain-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 3px 10px 3px 4px;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-chain-node--dim {
+  background: transparent;
+  border: 1px dashed var(--border-strong);
+  color: var(--text-2);
+  font-weight: 500;
+  padding: 3px 10px;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-chain-arrow { color: var(--text-3); font-size: 0.8rem; }
+
+/* ---------- Pill tabs ---------- */
+:where(.wm-shell-admin) .page-admin-recruiters .wm-pill-tabs {
+  display: inline-flex;
+  gap: 3px;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 3px;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-pill-tab {
+  border: 0;
+  background: none;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-pill-tab:hover { color: var(--text-1); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-pill-tab.is-active {
+  background: var(--surface-1);
+  color: var(--brand-primary-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Leaderboard ---------- */
+:where(.wm-shell-admin) .page-admin-recruiters .wm-podium {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 10px;
+  align-items: end;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-podium-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--surface-0);
+  padding: 14px 10px;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  cursor: pointer;
+  position: relative;
+  transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-podium-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-podium-card--1 {
+  background: rgba(var(--brand-accent-rgb), 0.12);
+  border-color: rgba(var(--brand-accent-rgb), 0.5);
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-podium-card--2 { background: var(--surface-2); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-podium-card--3 {
+  background: rgba(180, 83, 9, 0.06);
+  border-color: rgba(180, 83, 9, 0.25);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-podium-rank {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-podium-card--1 .wm-podium-rank { color: var(--brand-accent-dark); font-size: 1rem; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-podium-card--3 .wm-podium-rank { color: #b45309; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-podium-name { font-weight: 600; font-size: 0.84rem; text-align: center; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-podium-val {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-1);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rank-list { display: grid; gap: 4px; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rank-row {
+  display: grid;
+  grid-template-columns: 22px 30px 1fr minmax(60px, 180px) 44px;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 7px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rank-row:hover { background: var(--surface-2); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rank-no {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--text-3);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rank-name { font-size: 0.84rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rank-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rank-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-primary), rgba(var(--brand-primary-rgb), 0.55));
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-rank-val { font-size: 0.8rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-region-row { padding: 9px 4px; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-region-pin { color: var(--brand-sos); font-size: 0.85rem; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-region-fill { background: linear-gradient(90deg, var(--brand-navy), rgba(var(--brand-navy-rgb), 0.5)); }
+
+/* ---------- Audit ---------- */
+:where(.wm-shell-admin) .page-admin-recruiters .wm-audit-list { display: grid; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-audit-row {
+  display: grid;
+  grid-template-columns: 34px 1fr minmax(150px, 220px);
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  align-items: start;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-audit-row:last-child { border-bottom: 0; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-audit-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-audit-action {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background: rgba(var(--brand-primary-rgb), 0.08);
+  color: var(--brand-primary-dark);
+  border-radius: 5px;
+  padding: 2px 7px;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-audit-diff {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-diff-chip {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  border-radius: 5px;
+  padding: 2px 7px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-diff-chip--before { background: rgba(220, 38, 38, 0.07); color: var(--status-danger); text-decoration: line-through; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-diff-chip--after { background: rgba(22, 163, 74, 0.09); color: #15803d; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-audit-meta {
+  display: grid;
+  gap: 4px;
+  justify-items: end;
+  text-align: right;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-claw-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface-0);
+  padding: 11px 13px;
+}
+
+/* ---------- Drawer bits ---------- */
+:where(.wm-shell-admin) .page-admin-recruiters .wm-drawer-note {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  margin-top: 12px;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-drawer-note--gold { background: rgba(var(--brand-accent-rgb), 0.14); color: var(--brand-accent-dark); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-drawer-note--blue { background: rgba(var(--brand-primary-rgb), 0.08); color: var(--brand-primary-dark); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-drawer-note--red { background: rgba(220, 38, 38, 0.07); color: var(--status-danger); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-mini-kpis {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-mini-kpis > div {
+  background: var(--surface-0);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 8px;
+  text-align: center;
+  display: grid;
+  gap: 2px;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-mini-kpis strong {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-mini-kpis span { font-size: 0.64rem; color: var(--text-3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-list-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  padding: 9px 12px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+:where(.wm-shell-admin) .page-admin-recruiters button.wm-list-row:hover { border-color: rgba(var(--brand-primary-rgb), 0.4); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-list-main { flex: 1; min-width: 0; }
+
+/* Recruit status machine */
+:where(.wm-shell-admin) .page-admin-recruiters .wm-states {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-state { display: grid; justify-items: center; gap: 5px; position: relative; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-state::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: calc(50% + 14px);
+  width: calc(100% - 28px);
+  height: 2px;
+  background: var(--surface-3);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-state:last-child::after { display: none; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-state.is-done::after { background: rgba(22, 163, 74, 0.5); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-state-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.66rem;
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--text-3);
+  border: 1.5px solid var(--surface-3);
+  z-index: 1;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-state.is-done .wm-state-dot { background: rgba(22, 163, 74, 0.14); border-color: rgba(22, 163, 74, 0.5); color: #15803d; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-state.is-current .wm-state-dot {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(var(--brand-primary-rgb), 0.15);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-state-label { font-size: 0.62rem; font-weight: 600; color: var(--text-3); text-align: center; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-state.is-current .wm-state-label { color: var(--brand-primary-dark); }
+
+:where(.wm-shell-admin) .page-admin-recruiters .wm-commission-amount {
+  display: grid;
+  gap: 2px;
+  background: rgba(var(--brand-accent-rgb), 0.12);
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.45);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-commission-amount .wm-num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--brand-accent-dark);
+}
+
+/* ---------- Forms (wizard bits) ---------- */
+:where(.wm-shell-admin) .page-admin-recruiters .wm-flabel { font-size: 0.78rem; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-channel-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  align-items: center;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  background: var(--surface-1);
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+  margin: 0;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-channel-card > .wm-channel-icon { grid-row: span 2; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-channel-card--row { grid-template-columns: auto 1fr auto; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-channel-card--row > .wm-channel-icon { grid-row: auto; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-channel-card:hover { border-color: rgba(var(--brand-primary-rgb), 0.45); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-channel-card.is-checked {
+  border-color: var(--brand-primary);
+  background: rgba(var(--brand-primary-rgb), 0.05);
+  box-shadow: 0 0 0 3px rgba(var(--brand-primary-rgb), 0.1);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-channel-card .btn-check { position: absolute; opacity: 0; pointer-events: none; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-channel-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-channel-icon--gold { background: rgba(var(--brand-accent-rgb), 0.18); color: var(--brand-accent-dark); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-channel-icon--purple { background: rgba(var(--brand-purple-rgb), 0.11); color: var(--brand-purple); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-channel-icon--blue { background: rgba(var(--brand-primary-rgb), 0.11); color: var(--brand-primary); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-pill-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 7px 15px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--surface-1);
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+  margin: 0;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-pill-radio:hover { border-color: rgba(var(--brand-primary-rgb), 0.45); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-pill-radio.is-checked {
+  border-color: var(--brand-primary);
+  background: rgba(var(--brand-primary-rgb), 0.07);
+  color: var(--brand-primary-dark);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-pill-radio .btn-check { position: absolute; opacity: 0; pointer-events: none; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-review {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-review-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 13px;
+  font-size: 0.82rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-review-row:last-child { border-bottom: 0; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-review-row > span:first-child { color: var(--text-2); }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-review-row strong { font-weight: 600; text-align: right; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-total-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--brand-navy);
+  color: rgba(255, 255, 255, 0.75);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 0.82rem;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-total-bar strong {
+  color: var(--brand-accent);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin-left: auto;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-done-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(22, 163, 74, 0.14);
+  color: #15803d;
+  display: grid;
+  place-items: center;
+  font-size: 1.9rem;
+  margin: 0 auto;
+}
+
+/* ---------- Input icon (filter search) ---------- */
+:where(.wm-shell-admin) .page-admin-recruiters .wm-input-icon { position: relative; }
+:where(.wm-shell-admin) .page-admin-recruiters .wm-input-icon > .bi {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+  font-size: 0.78rem;
+  pointer-events: none;
+}
+:where(.wm-shell-admin) .page-admin-recruiters .wm-input-icon input { padding-left: 30px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+  :where(.wm-shell-admin) .page-admin-recruiters .wm-audit-row { grid-template-columns: 34px 1fr; }
+  :where(.wm-shell-admin) .page-admin-recruiters .wm-audit-meta { grid-column: 2; justify-items: start; text-align: left; }
+  :where(.wm-shell-admin) .page-admin-recruiters .wm-mini-kpis { grid-template-columns: repeat(3, 1fr); }
+  :where(.wm-shell-admin) .page-admin-recruiters .wm-podium { grid-template-columns: 1fr; }
+  :where(.wm-shell-admin) .page-admin-recruiters .wm-podium-card--1 { order: -1; }
+  :where(.wm-shell-admin) .page-admin-recruiters .wm-rank-row { grid-template-columns: 22px 30px 1fr 44px; }
+  :where(.wm-shell-admin) .page-admin-recruiters .wm-rank-bar { display: none; }
+}
+@media (max-width: 575.98px) {
+  :where(.wm-shell-admin) .page-admin-recruiters .wm-page-title { font-size: 1.25rem; }
+  :where(.wm-shell-admin) .page-admin-recruiters .wm-mini-kpis { grid-template-columns: repeat(2, 1fr); }
+  :where(.wm-shell-admin) .page-admin-recruiters .wm-states { gap: 2px; }
+  :where(.wm-shell-admin) .page-admin-recruiters .wm-state-label { font-size: 0.56rem; }
+}

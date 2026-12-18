@@ -1,3 +1,4 @@
+import pageStyles from "@/finance-dashboard/styles/pages/fin-settings.css-text";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useRouterState } from "@/finance-dashboard/router";
 import { useEffect, useMemo, useState } from "react";
@@ -30,7 +31,6 @@ import {
   setTwoFactor,
 } from "@/finance-dashboard/services/settings";
 import type { SettingsDensity, SettingsTheme } from "@/finance-dashboard/types/finance";
-import pageStyles from "@/finance-dashboard/styles/pages/fin-settings.css-text";
 
 const queryKey = ["finance", "settings"] as const;
 
@@ -65,12 +65,12 @@ const channelOptions = [
 ];
 
 function readTheme(): SettingsTheme {
-  const stored = localStorage.getItem("wm-theme");
+  const stored = typeof window === "undefined" ? null : window.localStorage.getItem("wm-theme");
   return stored === "dark" ? "dark" : "light";
 }
 
 function readDensity(): SettingsDensity {
-  return localStorage.getItem("wm-density") === "compact" ? "compact" : "comfortable";
+  return typeof window !== "undefined" && window.localStorage.getItem("wm-density") === "compact" ? "compact" : "comfortable";
 }
 
 function saveCsv(fileName: string, content: string) {
@@ -111,6 +111,7 @@ export function FinanceSettingsPage() {
     return () => style.remove();
   }, []);
 
+
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { notify } = useToast();
@@ -118,8 +119,7 @@ export function FinanceSettingsPage() {
   const [density, setDensity] = useState<SettingsDensity>(readDensity);
 
   useEffect(() => {
-    const scope = document.querySelector<HTMLElement>(".wm-finance-scope");
-    if (scope) scope.dataset.bsTheme = theme;
+    document.documentElement.dataset.bsTheme = theme;
     localStorage.setItem("wm-theme", theme);
   }, [theme]);
 
@@ -384,7 +384,7 @@ export function FinanceSettingsPage() {
               <span className="wm-label-text">Theme</span>
               <div className="wm-preset-row">
                 {(["light", "dark"] as const).map((value) => (
-                  <button key={value} type="button" className={theme === value ? "is-active" : ""} onClick={() => { setTheme(value); notify(`${value === "dark" ? "Dark" : "Light"} theme applied to the finance dashboard.`, "success"); }}>
+                  <button key={value} type="button" className={theme === value ? "is-active" : ""} onClick={() => { setTheme(value); notify(`${value === "dark" ? "Dark" : "Light"} theme applied across dashboards.`, "success"); }}>
                     <i className={`bi ${value === "dark" ? "bi-moon-fill" : "bi-sun-fill"}`} aria-hidden="true" /> {value === "dark" ? "Dark" : "Light (default)"}
                   </button>
                 ))}

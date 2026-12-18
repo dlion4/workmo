@@ -1,3 +1,4 @@
+import pageStyles from "@/finance-dashboard/styles/pages/fin-sos-fund.css-text";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useRouterState } from "@/finance-dashboard/router";
@@ -36,7 +37,6 @@ import type {
   SosFundingSource,
   SosTierSpec,
 } from "@/finance-dashboard/types/finance";
-import pageStyles from "@/finance-dashboard/styles/pages/fin-sos-fund.css-text";
 
 const sosQueryKey = ["finance", "sos-fund-dashboard"] as const;
 
@@ -146,6 +146,7 @@ export function FinanceSosFundPage() {
     document.head.appendChild(style);
     return () => style.remove();
   }, []);
+
 
   const rootRef = useRef<HTMLDivElement>(null);
   const queryClient = useQueryClient();
@@ -628,7 +629,7 @@ export function FinanceSosFundPage() {
                         stroke="var(--brand-sos)"
                         strokeWidth={2.2}
                         fill="url(#wmSosFill)"
-                        isAnimationActive={!window.matchMedia("(prefers-reduced-motion: reduce)").matches}
+                        isAnimationActive={typeof window === "undefined" || !window.matchMedia("(prefers-reduced-motion: reduce)").matches}
                       />
                     </AreaChart>
                   </ResponsiveContainer>
