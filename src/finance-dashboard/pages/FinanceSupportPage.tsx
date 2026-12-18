@@ -1,3 +1,4 @@
+import pageStyles from "@/finance-dashboard/styles/pages/fin-support.css-text";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useRouterState } from "@/finance-dashboard/router";
 import { flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, useReactTable } from "@tanstack/react-table";
@@ -37,7 +38,6 @@ import type {
   TicketCategory,
   TicketStatus,
 } from "@/finance-dashboard/types/finance";
-import pageStyles from "@/finance-dashboard/styles/pages/fin-support.css-text";
 
 const supportQueryKey = ["finance", "support"] as const;
 
@@ -147,6 +147,7 @@ export function FinanceSupportPage() {
     document.head.appendChild(style);
     return () => style.remove();
   }, []);
+
 
   const queryClient = useQueryClient();
   const navigate = useNavigate();

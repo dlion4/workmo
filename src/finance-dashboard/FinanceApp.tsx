@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MotionConfig } from "framer-motion";
 import { FinanceShell } from "@/finance-dashboard/components/FinanceShell";
 import { ToastProvider } from "@/finance-dashboard/components/ToastProvider";
 import { FinanceWithdrawalsPage } from "@/finance-dashboard/pages/FinanceWithdrawalsPage";
@@ -14,8 +16,21 @@ import { FinanceNotificationsPage } from "@/finance-dashboard/pages/FinanceNotif
 import { FinanceSettingsPage } from "@/finance-dashboard/pages/FinanceSettingsPage";
 import { FinanceSupportPage } from "@/finance-dashboard/pages/FinanceSupportPage";
 import { ModulePreviewPage } from "@/finance-dashboard/pages/ModulePreviewPage";
-import previewStyles from "@/finance-dashboard/styles/pages/fin-withdrawals.css-text";
 import "@/finance-dashboard/styles/shared.css";
+
+// The original finance app provided React Query at its root. Keep one client
+// for all finance routes so data hooks do not fail during the first render.
+const financeQueryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+      gcTime: 5 * 60_000,
+      retry: false,
+      refetchOnWindowFocus: false,
+    },
+    mutations: { retry: false },
+  },
+});
 
 const pages = {
   withdrawals: FinanceWithdrawalsPage, pay: FinancePayPage, statements: FinanceStatementsPage,
@@ -41,14 +56,7 @@ export default function FinanceApp() {
     if (scope) scope.dataset.bsTheme = localStorage.getItem("wm-theme") === "dark" ? "dark" : "light";
     document.querySelector(".wm-finance-scope .wm-app-shell")?.classList.toggle("wm-density-compact", localStorage.getItem("wm-density") === "compact");
   }, []);
-  useEffect(() => {
-    if (Page) return;
-    const style = document.createElement("style");
-    style.textContent = previewStyles;
-    document.head.appendChild(style);
-    return () => style.remove();
-  }, [Page]);
-  return <div className="wm-finance-scope" data-bs-theme="light"><ToastProvider><FinanceShell>
+  return <MotionConfig reducedMotion="user"><QueryClientProvider client={financeQueryClient}><div className="wm-finance-scope" data-bs-theme="light"><ToastProvider><FinanceShell>
     {Page ? <Page /> : <ModulePreviewPage {...(preview ?? { title: "Page not found", code: "Finance", description: "This finance page is not available in this preview." })} />}
-  </FinanceShell></ToastProvider></div>;
+  </FinanceShell></ToastProvider></div></QueryClientProvider></MotionConfig>;
 }

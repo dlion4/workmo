@@ -1,0 +1,170 @@
+/* ============================================================
+   WORKMO · PAGE AD-15 — Settings
+   Scoped strictly under .page-admin-settings · mounted on enter,
+   removed on leave · CSS custom properties only · zero !important.
+   ============================================================ */
+
+:where(.wm-shell-admin) .page-admin-settings { color: var(--text-1); min-width: 0; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-stack > .wm-card { min-width: 0; scroll-margin-top: 80px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-muted { color: var(--text-2); font-size: 0.75rem; }
+:where(.wm-shell-admin) .page-admin-settings .wm-break { overflow-wrap: anywhere; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-err { font-size: 0.78rem; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-link { border: 0; background: none; padding: 0; color: var(--brand-primary-dark); font-size: 0.78rem; font-weight: 700; text-decoration: none; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-link:hover { text-decoration: underline; }
+:where(.wm-shell-admin) .page-admin-settings .wm-spin { animation: wmSetSpin 0.9s linear infinite; }
+@keyframes wmSetSpin { to { transform: rotate(360deg); } }
+
+/* Page head */
+:where(.wm-shell-admin) .page-admin-settings .wm-set-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-crumb { display: flex; align-items: center; gap: 7px; color: var(--text-2); font-size: 0.75rem; font-weight: 600; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-crumb a { color: var(--text-2); text-decoration: none; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-crumb a:hover { color: var(--brand-primary); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-title-row h1 { margin: 0; font-size: 1.52rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-head p { margin: 3px 0 0; color: var(--text-2); font-size: 0.84rem; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-live { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; color: var(--text-2); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-head-actions .btn { white-space: nowrap; padding: 7px 12px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-kpis { margin-top: 14px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-kpi-foot { flex-wrap: wrap; gap: 6px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-delta { white-space: nowrap; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border-subtle); color: var(--text-2); font-size: 0.75rem; }
+
+/* Alert banner & jump nav */
+:where(.wm-shell-admin) .page-admin-settings .wm-set-alert { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding: 11px 14px; border: 1px solid rgba(var(--brand-sos-rgb), 0.4); border-radius: var(--radius); background: rgba(var(--brand-sos-rgb), 0.08); color: var(--brand-sos-dark); font-size: 0.82rem; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-jump { display: flex; gap: 7px; overflow-x: auto; padding: 12px 0 2px; max-width: 100%; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-jump .wm-chip { white-space: nowrap; flex: 0 0 auto; font-size: 0.75rem; padding: 5px 11px; }
+
+/* Panels & Org branding */
+:where(.wm-shell-admin) .page-admin-settings .wm-set-panel { padding: 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius); background: var(--surface-0); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-brandmark { width: 46px; height: 46px; border-radius: 12px; background: var(--brand-navy); display: grid; place-items: center; flex: 0 0 auto; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-brandmark span { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; color: var(--brand-accent); line-height: 1; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-swatches { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--border-subtle); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-swatch { display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 600; color: var(--text-2); }
+:where(.wm-shell-admin) .page-admin-settings .wm-sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+:where(.wm-shell-admin) .page-admin-settings .wm-sw--primary { background: var(--brand-primary); }
+:where(.wm-shell-admin) .page-admin-settings .wm-sw--accent { background: var(--brand-accent); }
+:where(.wm-shell-admin) .page-admin-settings .wm-sw--navy { background: var(--brand-navy); }
+:where(.wm-shell-admin) .page-admin-settings .wm-sw--secondary { background: var(--brand-secondary); }
+:where(.wm-shell-admin) .page-admin-settings .wm-sw--sos { background: var(--brand-sos); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-office-row { display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--surface-1); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-office-row strong { font-size: 0.8rem; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-office-row small { display: block; font-size: 0.75rem; color: var(--text-2); }
+
+/* Filters & pills */
+:where(.wm-shell-admin) .page-admin-settings .wm-set-filters { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-search { position: relative; margin: 0; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-search .bi { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-2); font-size: 0.8rem; pointer-events: none; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-search input { padding-left: 30px; width: 195px; font-size: 0.78rem; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-pills { display: inline-flex; gap: 3px; padding: 3px; border-radius: 9px; background: var(--surface-2); flex-wrap: wrap; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-pills button { border: 0; background: none; border-radius: 7px; padding: 5px 10px; color: var(--text-2); font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-pills button.is-active { background: var(--surface-1); color: var(--brand-primary-dark); box-shadow: var(--shadow-sm); }
+
+/* Integration cards */
+:where(.wm-shell-admin) .page-admin-settings .wm-set-card { height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius); background: var(--surface-0); transition: border-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease), transform var(--dur-base) var(--ease); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-card:hover { transform: translateY(-2px); border-color: rgba(var(--brand-primary-rgb), 0.36); box-shadow: var(--shadow-md); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-card-title { font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; margin: 0; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-card-desc { color: var(--text-2); font-size: 0.76rem; line-height: 1.48; margin: 0; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-cap-tag { font-size: 0.75rem; font-weight: 600; padding: 2px 7px; border-radius: 5px; background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--text-2); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--border-subtle); padding-top: 9px; margin-top: auto; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-btn-xs { padding: 4px 8px; font-size: 0.75rem; border-radius: 7px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-icon { width: 36px; height: 36px; border-radius: 9px; display: inline-grid; place-items: center; font-size: 1rem; flex: 0 0 auto; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-icon--lg { width: 48px; height: 48px; border-radius: 12px; font-size: 1.3rem; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-icon--blue { background: rgba(var(--brand-primary-rgb), 0.11); color: var(--brand-primary-dark); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-icon--gold { background: rgba(var(--brand-accent-rgb), 0.19); color: var(--brand-accent-dark); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-icon--green { background: rgba(var(--brand-secondary-rgb), 0.12); color: var(--status-success-dark); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-icon--purple { background: rgba(var(--brand-purple-rgb), 0.1); color: var(--brand-purple); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-icon--red { background: rgba(var(--brand-sos-rgb), 0.1); color: var(--brand-sos-dark); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-icon--navy { background: var(--brand-navy); color: var(--brand-accent); }
+
+/* Tables */
+:where(.wm-shell-admin) .page-admin-settings .wm-set-table-wrap { overflow-x: auto; max-width: 100%; contain: paint; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-table { min-width: 780px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-matrix-tbl { min-width: 620px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-tier-tbl { min-width: 460px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-click-row { cursor: pointer; }
+:where(.wm-shell-admin) .page-admin-settings .wm-click-row:hover { background: var(--surface-2); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-pagination { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--text-2); font-size: 0.75rem; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-mobile { padding: 12px; display: grid; gap: 8px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-mobile-row { border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--surface-1); padding: 11px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-m-card { border: 0; background: none; padding: 0; width: 100%; text-align: left; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-url { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Flags & Caps */
+:where(.wm-shell-admin) .page-admin-settings .wm-set-flag-list { display: grid; gap: 8px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-flag-row,
+:where(.wm-shell-admin) .page-admin-settings .wm-set-cap-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--surface-0); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-flag-key { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--brand-primary-dark); background: rgba(var(--brand-primary-rgb), 0.08); border-radius: 5px; padding: 1px 6px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-cap-val { font-family: var(--font-display); font-size: 0.92rem; font-weight: 700; color: var(--text-1); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-switch { width: 42px; height: 24px; border-radius: 999px; border: 0; background: var(--surface-3); padding: 3px; position: relative; flex: 0 0 auto; cursor: pointer; transition: background var(--dur-fast) var(--ease); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-switch span { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--surface-1); box-shadow: var(--shadow-sm); transition: transform var(--dur-fast) var(--ease); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-switch.is-on { background: var(--status-success); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-switch.is-on span { transform: translateX(18px); }
+
+/* Appearance & Privacy */
+:where(.wm-shell-admin) .page-admin-settings .wm-set-locale-chip { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--surface-0); font-size: 0.78rem; color: var(--text-2); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-big-num { font-family: var(--font-display); font-size: 2.8rem; font-weight: 700; line-height: 1.05; color: var(--brand-navy); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-big-num span { font-size: 0.9rem; font-weight: 600; color: var(--text-2); margin-left: 4px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-danger { padding: 14px; border: 1px solid rgba(var(--brand-sos-rgb), 0.35); border-radius: var(--radius); background: rgba(var(--brand-sos-rgb), 0.04); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-danger-title { color: var(--brand-sos-dark); }
+
+/* Accordions & Webhook payloads */
+:where(.wm-shell-admin) .page-admin-settings .wm-set-accordion .accordion-item { border-color: var(--border-subtle); background: var(--surface-1); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-accordion .accordion-button { background: var(--surface-0); color: var(--text-1); font-size: 0.82rem; font-weight: 600; box-shadow: none; padding: 11px 14px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-accordion .accordion-button:not(.collapsed) { background: rgba(var(--brand-primary-rgb), 0.06); color: var(--brand-primary-dark); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-pre { background: var(--brand-navy); color: var(--surface-1); font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.5; padding: 12px; border-radius: var(--radius-sm); overflow-x: auto; max-height: 220px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-event-chip { font-family: var(--font-mono); font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); color: var(--brand-primary-dark); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-event-grid { display: flex; flex-wrap: wrap; gap: 6px; max-height: 150px; overflow-y: auto; padding: 8px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--surface-0); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-event-btn { border: 1px solid var(--border-strong); background: var(--surface-1); color: var(--text-2); border-radius: 999px; padding: 3px 9px; font-family: var(--font-mono); font-size: 0.75rem; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-event-btn.is-on { border-color: var(--brand-primary); background: rgba(var(--brand-primary-rgb), 0.1); color: var(--brand-primary-dark); font-weight: 600; }
+
+/* Drawers & modals */
+:where(.wm-shell-admin) .page-admin-settings .wm-set-drawer-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-drawer-head h2 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-drawer-head > div > span { color: var(--text-2); font-size: 0.75rem; overflow-wrap: anywhere; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-drawer-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: 100%; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-subtitle { font-family: var(--font-ui); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-2); margin: 0 0 8px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-desc { font-size: 0.82rem; color: var(--text-2); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-label { display: block; font-size: 0.76rem; font-weight: 600; margin-bottom: 5px; color: var(--text-1); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-form-stack { display: grid; gap: 12px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-stat-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-stat-strip > div { border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--surface-0); padding: 10px; display: flex; flex-direction: column; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-stat-strip strong { font-family: var(--font-display); font-size: 0.92rem; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-stat-strip small { color: var(--text-2); font-size: 0.75rem; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-list { display: grid; gap: 8px; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-list-row { display: flex; align-items: center; gap: 10px; width: 100%; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--surface-1); padding: 10px 12px; text-align: left; }
+:where(.wm-shell-admin) .page-admin-settings button.wm-set-list-row:hover { border-color: rgba(var(--brand-primary-rgb), 0.4); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-list-row strong { font-size: 0.82rem; display: block; color: var(--text-1); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-list-row small { font-size: 0.75rem; color: var(--text-2); display: block; overflow-wrap: anywhere; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-list-row code { font-size: 0.75rem; color: var(--text-2); overflow-wrap: anywhere; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-secret { font-family: var(--font-mono); font-size: 0.75rem; background: var(--surface-2); padding: 3px 8px; border-radius: 6px; color: var(--text-1); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-quote { border-left: 3px solid var(--brand-accent); background: var(--surface-0); padding: 10px 12px; font-size: 0.82rem; color: var(--text-2); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-hash { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid rgba(var(--brand-secondary-rgb), 0.3); border-radius: var(--radius-sm); background: rgba(var(--brand-secondary-rgb), 0.07); }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-hash > .bi { color: var(--status-success-dark); font-size: 1.2rem; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-hash > div { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-hash strong { font-size: 0.78rem; }
+:where(.wm-shell-admin) .page-admin-settings .wm-set-hash code { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-2); overflow-wrap: anywhere; }
+
+@media (max-width: 991.98px) {
+  :where(.wm-shell-admin) .page-admin-settings .wm-drawer { width: 100vw; }
+}
+@media (max-width: 767.98px) {
+  :where(.wm-shell-admin) .page-admin-settings .wm-set-filters { width: 100%; }
+  :where(.wm-shell-admin) .page-admin-settings .wm-set-search { flex: 1 1 100%; }
+  :where(.wm-shell-admin) .page-admin-settings .wm-set-search input { width: 100%; }
+}
+@media (max-width: 575.98px) {
+  :where(.wm-shell-admin) .page-admin-settings .wm-set-title-row h1 { font-size: 1.27rem; }
+  :where(.wm-shell-admin) .page-admin-settings .wm-set-head p { font-size: 0.79rem; }
+  :where(.wm-shell-admin) .page-admin-settings .wm-set-head-actions { width: 100%; }
+  :where(.wm-shell-admin) .page-admin-settings .wm-set-head-actions .btn { flex: 1 1 auto; }
+  :where(.wm-shell-admin) .page-admin-settings .wm-set-stat-strip { grid-template-columns: 1fr; }
+  :where(.wm-shell-admin) .page-admin-settings .wm-set-drawer-actions .btn { flex: 1 1 auto; }
+  :where(.wm-shell-admin) .page-admin-settings .wm-set-cap-row { flex-direction: column; align-items: flex-start; }
+  :where(.wm-shell-admin) .page-admin-settings .wm-set-cap-row > div:last-child { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.wm-shell-admin) .page-admin-settings .wm-set-card:hover { transform: none; }
+  :where(.wm-shell-admin) .page-admin-settings .wm-spin { animation: none; }
+}

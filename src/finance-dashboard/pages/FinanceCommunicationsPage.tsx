@@ -1,3 +1,4 @@
+import pageStyles from "@/finance-dashboard/styles/pages/fin-communications.css-text";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useRouterState } from "@/finance-dashboard/router";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -29,7 +30,6 @@ import type {
   CommsChannel,
   CommsThread,
 } from "@/finance-dashboard/types/finance";
-import pageStyles from "@/finance-dashboard/styles/pages/fin-communications.css-text";
 
 const commsQueryKey = ["finance", "communications"] as const;
 
@@ -109,6 +109,7 @@ export function FinanceCommunicationsPage() {
     document.head.appendChild(style);
     return () => style.remove();
   }, []);
+
 
   const rootRef = useRef<HTMLDivElement>(null);
   const queryClient = useQueryClient();

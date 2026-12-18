@@ -1,3 +1,4 @@
+import pageStyles from "@/finance-dashboard/styles/pages/fin-statements.css-text";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, useReactTable } from "@tanstack/react-table";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
@@ -29,7 +30,6 @@ import type {
   StatementAccount,
   StatementsDashboardData,
 } from "@/finance-dashboard/types/finance";
-import pageStyles from "@/finance-dashboard/styles/pages/fin-statements.css-text";
 
 const queryKey = ["finance", "statements-dashboard"] as const;
 
@@ -100,6 +100,7 @@ export function FinanceStatementsPage() {
     document.head.appendChild(style);
     return () => style.remove();
   }, []);
+
 
   const queryClient = useQueryClient();
   const { notify } = useToast();
@@ -466,7 +467,7 @@ export function FinanceStatementsPage() {
                     <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--text-tertiary)" }} />
                     <YAxis tickLine={false} axisLine={false} width={38} tick={{ fontSize: 11, fill: "var(--text-tertiary)" }} tickFormatter={(value: number) => `${Math.round(value / 1000)}k`} />
                     <Tooltip formatter={(value) => kes(Number(value))} contentStyle={{ fontSize: 12, borderRadius: 10 }} />
-                    <Area type="monotone" dataKey="closingKes" name="Closing" stroke="var(--brand-secondary)" strokeWidth={2} fill="url(#wmVaFill)" isAnimationActive={!window.matchMedia("(prefers-reduced-motion: reduce)").matches} />
+                    <Area type="monotone" dataKey="closingKes" name="Closing" stroke="var(--brand-secondary)" strokeWidth={2} fill="url(#wmVaFill)" isAnimationActive={typeof window === "undefined" || !window.matchMedia("(prefers-reduced-motion: reduce)").matches} />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
