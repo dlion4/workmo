@@ -1,10 +1,5 @@
 # WORKMO — Home Pages Build Prompt (H-1 → H-10)
 
-Paste this into Claude or ChatGPT. Point it at the `workmoMO.md` blueprint in your repo
-and at this prompt. It builds the 10 public home pages ONE per turn — H-1 (Landing)
-first — and waits for your go-ahead before every next page.
-
----
 
 You are building WORKMO, a Work-Now-Pay-Later jobs & finance platform (jobs abroad +
 local, 5+ financing contracts, wallet, virtual accounts, loans, SOS). The complete

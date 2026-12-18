@@ -1,0 +1,4 @@
+/* J-8 (`/app/employers`) — page-scoped; uses the shared shell in components/dashboard.css */
+.page-app-employers {
+  min-height: 100vh;
+}

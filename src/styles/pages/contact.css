@@ -1,0 +1,125 @@
+/* ==========================================================================
+   H-7 Contact (`/contact`) — page-scoped. Every selector under .page-contact.
+   Tokens only. Shared: .wm-band, .wm-cta, .wm-acc, OfficeMap (.wm-map*), modal.
+   ========================================================================== */
+
+.page-contact { overflow-x: clip; }
+.page-contact section[id] { scroll-margin-top: 84px; }
+
+/* ---- S1 header ------------------------------------------------------------ */
+.page-contact .wm-co7-head { padding: var(--space-6) 0 var(--space-5); }
+.page-contact .wm-co7-head__title {
+  font-size: clamp(2.1rem, 4.6vw, var(--fs-display));
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  margin-bottom: var(--space-4);
+}
+.page-contact .wm-co7-head__sub {
+  font-size: 1.0625rem;
+  line-height: var(--lh-relaxed);
+  color: var(--text-secondary);
+  max-width: 640px;
+}
+.page-contact .wm-co7-fact {
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  height: 100%;
+}
+.page-contact .wm-co7-fact__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-kpi-sm);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.page-contact .wm-co7-fact__label {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+/* ---- S2 inline form panel ---------------------------------------------------- */
+.page-contact .wm-co7-form { padding: var(--space-4) var(--space-4) var(--space-4); }
+.page-contact .wm-co7-form .wm-modal__head { padding: 0 0 var(--space-3); }
+.page-contact .wm-co7-form .wm-modal__body { padding: 0; }
+.page-contact .wm-co7-form .wm-modal__foot { padding: var(--space-3) 0 0; border-top: 1px solid var(--border-subtle); }
+.page-contact .wm-co7-form .wm-modal__foot--inline { justify-content: flex-start; }
+.page-contact .wm-co7-form .form-label { margin-bottom: 0.35rem; }
+.page-contact .wm-co7-form__points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+.page-contact .wm-co7-form__points .bi { color: var(--brand-secondary); }
+
+/* submit affordance: the os-spin on "Drafting ticket…" comes from the spinner;
+   emphasise the focus ring on the form controls */
+.page-contact .wm-co7-form .form-control:focus,
+.page-contact .wm-co7-form .form-select:focus { box-shadow: var(--focus-ring); }
+
+/* ---- S3 channel cards ---------------------------------------------------------- */
+.page-contact .wm-channel__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1));
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex: none;
+}
+.page-contact .wm-channel__value {
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* ---- S4 offices ------------------------------------------------------------------ */
+.page-contact .wm-co7-office.is-active {
+  border-color: var(--brand-accent);
+  box-shadow: var(--glow-gold);
+}
+.page-contact .wm-co7-office__hours {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+@media (min-width: 992px) {
+  .page-contact .wm-map-sticky { position: sticky; top: 88px; }
+}
+
+/* ---- S5 intake --------------------------------------------------------------------- */
+.page-contact .wm-intake__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand-accent) 16%, var(--surface-1));
+  color: var(--text-on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+/* ---- S7 emergency line ---------------------------------------------------------------- */
+.page-contact .wm-sos7 {
+  border: 1px solid color-mix(in srgb, var(--brand-sos) 35%, transparent);
+  border-left: 5px solid var(--brand-sos);
+}
+
+/* ---- responsive --------------------------------------------------------------------------- */
+@media (max-width: 575.98px) {
+  .page-contact .wm-co7-head__sub { font-size: var(--fs-body); }
+  .page-contact .wm-co7-form { padding: var(--space-3); }
+}

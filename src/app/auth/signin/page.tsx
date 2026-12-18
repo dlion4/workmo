@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import "@/styles/pages/auth-signin.css";
+import Link from "@/components/ui/wm-link";
+import { AuthShell, AuthLegalLinks } from "@/components/auth/auth-shell";
+import { SigninForm } from "@/components/auth/signin-form";
+
+export const metadata: Metadata = {
+  title: "Sign in",
+  description:
+    "Sign in to WORKMO with your phone or email. You land on the dashboard for your role — Jobs & Services, Financial, Recruiter or Admin.",
+};
+
+export default function SigninRoute() {
+  return (
+    <AuthShell
+      pageClass="page-auth-signin"
+      title="Welcome back to WORKMO."
+      sub="Sign in with your phone number or email. You land on the dashboard for your role."
+      topRight={
+        <>
+          New here?{" "}
+          <Link href="/auth/signup" className="fw-semibold" style={{ color: "var(--brand-primary)" }}>
+            Create a free account
+          </Link>
+        </>
+      }
+      footer={<AuthLegalLinks />}
+    >
+      <SigninForm />
+    </AuthShell>
+  );
+}

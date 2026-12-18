@@ -1,0 +1,4 @@
+/* J-15 (`/app/account`) — page-scoped; uses the shared shell in components/dashboard.css */
+.page-app-account {
+  min-height: 100vh;
+}

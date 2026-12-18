@@ -1,0 +1,62 @@
+/* ==========================================================================
+   A-4 Choose Dashboard (`/auth/choose-dashboard`) — page-scoped. Every selector
+   under .page-auth-choose-dashboard. Tokens only.
+   ========================================================================== */
+
+.page-auth-choose-dashboard .wm-dash {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  animation: wm-enter 500ms var(--ease-out) both;
+}
+.page-auth-choose-dashboard .wm-dash.is-on {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring), var(--shadow-2);
+}
+.page-auth-choose-dashboard .wm-dash:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.page-auth-choose-dashboard .wm-dash__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1));
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex: none;
+}
+.page-auth-choose-dashboard .wm-dash.is-on .wm-dash__icon { background: var(--brand-primary); color: var(--text-on-primary); }
+.page-auth-choose-dashboard .wm-dash__pick {
+  margin-top: auto;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.page-auth-choose-dashboard .wm-cd-reminder {
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  border-left: 4px solid var(--brand-secondary);
+}
+.page-auth-choose-dashboard .wm-cd-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+@media (max-width: 575.98px) {
+  .page-auth-choose-dashboard .wm-cd-foot .wm-btn { width: 100%; }
+}

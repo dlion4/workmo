@@ -1,0 +1,25 @@
+/* ==========================================================================
+   J-5 Contracts (`/app/contracts`) — page-scoped.
+   Tokens only. All styles scoped under .page-app-contracts.
+   ========================================================================== */
+
+.page-app-contracts {
+  overflow-x: clip;
+}
+
+.page-app-contracts .wm-contracts-dash {
+  font-family: var(--font-sans);
+}
+
+.page-app-contracts .cursor-pointer {
+  cursor: pointer;
+}
+
+.page-app-contracts .transition {
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.page-app-contracts .card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+}

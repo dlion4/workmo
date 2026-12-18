@@ -1,0 +1,422 @@
+/* WORKMO — shared marketing chrome: MarketingNav + SiteFooter (home pages). */
+
+/* ---- Navbar -------------------------------------------------------------- */
+.wm-nav {
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border-subtle);
+  z-index: var(--z-sticky);
+  transition: box-shadow var(--dur-base) var(--ease-out);
+}
+.wm-nav--scrolled {
+  box-shadow: var(--shadow-2);
+}
+.wm-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+}
+.wm-nav__logo {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-primary);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  box-shadow: var(--shadow-1);
+  flex: none;
+}
+.wm-nav__word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+.wm-nav__logo::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-accent);
+  margin-left: 2px;
+  align-self: flex-end;
+  margin-bottom: 5px;
+}
+.wm-nav__toggler {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
+  border-radius: var(--radius-sm);
+  width: 40px;
+  height: 40px;
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.wm-nav__menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+.wm-nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.wm-nav__links a {
+  display: inline-block;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: var(--fs-body);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.wm-nav__links a:hover {
+  background: var(--surface-2);
+  color: var(--brand-primary);
+}
+.wm-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-left: var(--space-2);
+  border-left: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 991.98px) {
+  .wm-nav__menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--surface-1);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-2);
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    gap: var(--space-3);
+  }
+  .wm-nav__menu--open { display: flex; }
+  .wm-nav__links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+  .wm-nav__links a { display: block; padding: 0.6rem 0.7rem; }
+  .wm-nav__actions {
+    border-left: 0;
+    padding-left: 0;
+    flex-direction: row;
+  }
+  .wm-nav__actions .wm-btn { flex: 1; }
+  .wm-nav { position: sticky; }
+  .wm-nav .container { position: relative; }
+}
+
+/* ---- Footer --------------------------------------------------------------- */
+.wm-footer {
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  margin-top: var(--space-7);
+}
+.wm-footer__blurb {
+  color: var(--text-on-navy-muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  max-width: 340px;
+  margin-bottom: var(--space-4);
+}
+.wm-footer .wm-footer__heading {
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--text-on-navy-muted);
+  margin-bottom: var(--space-3);
+}
+.wm-footer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--fs-body);
+  color: var(--text-on-navy);
+}
+.wm-footer__links a {
+  color: var(--text-on-navy);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.wm-footer__links a:hover { color: var(--brand-accent); }
+.wm-footer__muted { color: var(--text-on-navy-muted); font-size: var(--fs-sm); }
+.wm-footer__trust {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--text-on-navy);
+}
+.wm-footer__wa {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-on-navy);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.wm-footer__wa:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.wm-footer__legal {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: var(--space-4) 0 var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+  color: var(--text-on-navy-muted);
+  font-size: var(--fs-sm);
+}
+.wm-footer__legal a { color: var(--text-on-navy); text-decoration: none; }
+.wm-footer__legal a:hover { color: var(--brand-accent); }
+
+/* ---- Active nav link (usePathname → aria-current="page") ------------------- */
+.wm-nav__links a.is-active {
+  color: var(--brand-primary);
+  background: color-mix(in srgb, var(--brand-primary) 8%, var(--surface-1));
+  font-weight: 600;
+}
+
+/* ---- Shared home-page section primitives (promoted from page CSS) ---------- */
+/* alternating white band between surface-0 sections */
+.wm-page .wm-band {
+  background: var(--surface-1);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+/* navy CTA band that closes each home page */
+.wm-page .wm-cta {
+  background: var(--brand-navy);
+  padding: var(--space-8) 0;
+}
+.wm-page .wm-cta__inner { max-width: 760px; margin: 0 auto; }
+.wm-page .wm-cta__ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-on-navy);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.wm-page .wm-cta__ghost:hover:not([disabled]) {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text-on-primary);
+}
+.wm-page .wm-cta__ghost[disabled] { opacity: 0.6; }
+@media (max-width: 575.98px) {
+  .wm-page .wm-cta { padding: var(--space-7) 0; }
+}
+
+/* ---- Accordion (native <details>) — shared by H-5 requirements + H-6 FAQ ---- */
+.wm-page .wm-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.wm-page .wm-acc {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.wm-page .wm-acc summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.wm-page .wm-acc summary::-webkit-details-marker { display: none; }
+.wm-page .wm-acc summary:hover { background: var(--surface-2); }
+.wm-page .wm-acc summary:focus-visible {
+  outline: none;
+  box-shadow: inset var(--focus-ring);
+}
+.wm-page .wm-acc__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.wm-page .wm-acc__chev {
+  transition: transform var(--dur-base) var(--ease-out);
+  color: var(--text-secondary);
+  flex: none;
+}
+.wm-page .wm-acc[open] .wm-acc__chev { transform: rotate(180deg); }
+.wm-page .wm-acc__body {
+  padding: 0 var(--space-4) var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-3);
+}
+.wm-page .wm-acc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--fs-sm);
+}
+@media (min-width: 992px) {
+  .wm-page .wm-acc__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.wm-page .wm-acc__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.wm-page .wm-acc__list .bi {
+  color: var(--brand-secondary);
+  margin-top: 2px;
+  flex: none;
+}
+
+@media (max-width: 575.98px) {
+  .wm-page .wm-acc__list { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* ---- Office map (shared OfficeMap component — H-3 + H-7) ------------------- */
+.wm-page .wm-map {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.wm-page .wm-map__svg { display: block; width: 100%; height: auto; }
+.wm-page .wm-map__land {
+  fill: color-mix(in srgb, var(--brand-primary) 7%, var(--surface-1));
+  stroke: color-mix(in srgb, var(--brand-primary) 55%, transparent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.wm-page .wm-map__water {
+  fill: color-mix(in srgb, var(--brand-info) 24%, var(--surface-1));
+  stroke: color-mix(in srgb, var(--brand-info) 50%, transparent);
+  stroke-width: 1;
+}
+.wm-page .wm-map__label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  fill: var(--text-label);
+}
+.wm-page .wm-map__label--water {
+  fill: var(--brand-info);
+  letter-spacing: 0.03em;
+  font-style: italic;
+}
+.wm-page .wm-map__pin {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 1;
+}
+.wm-page .wm-map__pin.is-active { z-index: 2; }
+.wm-page .wm-map__dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  color: var(--text-on-primary);
+  border: 2px solid var(--surface-1);
+  box-shadow: var(--shadow-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.wm-page .wm-map__pin--hq .wm-map__dot {
+  background: var(--brand-accent);
+  color: var(--text-on-accent);
+}
+.wm-page .wm-map__pin:hover .wm-map__dot { transform: scale(1.12); }
+.wm-page .wm-map__pin.is-active .wm-map__dot {
+  transform: scale(1.2);
+  box-shadow: var(--glow-gold);
+}
+.wm-page .wm-map__pin:focus-visible { outline: none; box-shadow: none; }
+.wm-page .wm-map__pin:focus-visible .wm-map__dot { box-shadow: var(--focus-ring); }
+.wm-page .wm-map__name {
+  position: absolute;
+  top: 50%;
+  transform: translateY(calc(-50% + var(--wm-dy, 0px)));
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 1px 7px;
+  box-shadow: var(--shadow-1);
+  pointer-events: none;
+}
+.wm-page .wm-map__pin--right .wm-map__name { left: calc(100% + 4px); }
+.wm-page .wm-map__pin--left .wm-map__name { right: calc(100% + 4px); }
+.wm-page .wm-map__pin.is-active .wm-map__name {
+  border-color: var(--brand-accent);
+  background: color-mix(in srgb, var(--brand-accent) 20%, var(--surface-1));
+}
+.wm-page .wm-map__caption {
+  font-size: var(--fs-sm);
+  color: var(--text-label);
+}
+.wm-page .wm-map__detail {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-3);
+}
+/* open/closed chip helpers (OfficeStatusChip) */
+.wm-page .wm-office__pulse { background: var(--brand-success); color: var(--brand-success); }
+.wm-page .wm-office__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-warning);
+  display: inline-block;
+  flex: none;
+}
+@media (max-width: 575.98px) {
+  .wm-page .wm-map__pin {
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+  }
+  .wm-page .wm-map__dot {
+    width: 16px;
+    height: 16px;
+    font-size: 9px;
+  }
+  .wm-page .wm-map__pin:not(.is-active) .wm-map__name { display: none; }
+}

@@ -1,0 +1,4 @@
+/* J-12 (`/app/communications`) — page-scoped; uses the shared shell in components/dashboard.css */
+.page-app-communications {
+  min-height: 100vh;
+}

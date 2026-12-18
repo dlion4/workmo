@@ -1,0 +1,318 @@
+/* ==========================================================================
+   H-5 Jobs board (`/jobs`) — page-scoped stylesheet. Every selector under
+   .page-jobs. Tokens only — no hex, no !important. Shared primitives
+   (.wm-band, .wm-cta, .wm-seg, .wm-filter, .wm-enter) live in components/.
+   ========================================================================== */
+
+.page-jobs {
+  overflow-x: clip;
+}
+.page-jobs section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* ---- S1 header + search ---------------------------------------------------- */
+.page-jobs .wm-jb-head {
+  padding: var(--space-6) 0 var(--space-5);
+}
+.page-jobs .wm-jb-head__title {
+  font-size: clamp(1.9rem, 4.2vw, var(--fs-h1));
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  max-width: 760px;
+  margin-bottom: var(--space-4);
+}
+.page-jobs .wm-jb-head__sub {
+  font-size: 1.0625rem;
+  line-height: var(--lh-relaxed);
+  color: var(--text-secondary);
+  max-width: 640px;
+  margin-bottom: var(--space-5);
+}
+.page-jobs .wm-jb-search {
+  position: relative;
+  max-width: 640px;
+}
+.page-jobs .wm-jb-search__icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+.page-jobs .wm-jb-search__input {
+  padding-left: 50px;
+  padding-right: 44px;
+  border-radius: var(--radius-md);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-1);
+}
+.page-jobs .wm-jb-search__input:focus {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+.page-jobs .wm-jb-search__clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.page-jobs .wm-jb-search__clear:hover { background: var(--surface-2); color: var(--text-primary); }
+.page-jobs .wm-jb-fact {
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  height: 100%;
+}
+.page-jobs .wm-jb-fact__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-kpi-sm);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.page-jobs .wm-jb-fact__label {
+  font-size: var(--fs-sm);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.page-jobs .wm-jb-fact__blurb {
+  font-size: var(--fs-label);
+  color: var(--text-label);
+  line-height: var(--lh-normal);
+  margin-top: 2px;
+}
+
+/* ---- S2 filter bar ---------------------------------------------------------- */
+.page-jobs .wm-jb-filters {
+  position: sticky;
+  top: 57px;
+  z-index: var(--z-sticky);
+  background: var(--surface-1);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-1);
+}
+.page-jobs .wm-jb-filters__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) 0;
+}
+.page-jobs .wm-jb-filters__advanced {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px dashed var(--border-strong);
+}
+.page-jobs .wm-jb-filters__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.page-jobs .wm-jb-filters__group > .wm-label {
+  min-width: 120px;
+  margin-bottom: 0;
+}
+.page-jobs .wm-jb-filters__select {
+  width: auto;
+  min-width: 150px;
+}
+.page-jobs .wm-jb-filters__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) 0 var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+.page-jobs .wm-filter__removable {
+  cursor: pointer;
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.page-jobs .wm-filter__removable:hover {
+  border-color: var(--brand-danger);
+  color: var(--brand-danger);
+}
+@media (max-width: 991.98px) {
+  /* too tall to pin on phones — let it scroll away, the listings are right below */
+  .page-jobs .wm-jb-filters { position: static; box-shadow: none; }
+}
+
+/* ---- S3 featured carousel ----------------------------------------------------- */
+.page-jobs .wm-carousel { position: relative; }
+.page-jobs .wm-carousel__track {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: var(--space-2);
+  scrollbar-width: thin;
+}
+.page-jobs .wm-fcard {
+  flex: 0 0 min(340px, 82vw);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 1200px) {
+  .page-jobs .wm-fcard { flex-basis: calc((100% - 4 * var(--space-3)) / 3); }
+}
+.page-jobs .wm-carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+}
+/* 24px hit area (WCAG 2.5.8) around an 8px visual dot */
+.page-jobs .wm-carousel__dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.page-jobs .wm-carousel__dot::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.page-jobs .wm-carousel__dot.is-active::after {
+  background: var(--brand-primary);
+  transform: scale(1.25);
+}
+.page-jobs .wm-carousel__dot:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.page-jobs .wm-jb-arrow {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* ---- S4 job cards --------------------------------------------------------------- */
+.page-jobs .wm-jobcard__verified {
+  color: var(--brand-success);
+  font-size: 0.9rem;
+  vertical-align: -1px;
+}
+.page-jobs .wm-jobcard__save.is-saved {
+  color: var(--brand-primary);
+  background: color-mix(in srgb, var(--brand-primary) 8%, var(--surface-1));
+}
+/* tick-flash: the "new today" badge pops once when its card scrolls into view */
+@keyframes wm-tick-flash {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-success) 55%, transparent); }
+  60%  { box-shadow: 0 0 0 8px color-mix(in srgb, var(--brand-success) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.page-jobs .wm-tick-flash {
+  animation: wm-tick-flash 700ms var(--ease-out) 1;
+}
+.page-jobs .wm-empty {
+  padding: var(--space-7) var(--space-5);
+  background: var(--surface-2);
+  border-style: dashed;
+}
+
+/* ---- S5 local strip --------------------------------------------------------------- */
+.page-jobs .wm-local {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-2);
+}
+.page-jobs .wm-local__job {
+  background: var(--surface-0);
+  box-shadow: none;
+}
+/* the strip's long CTA must wrap on phones — .wm-btn is nowrap by default */
+.page-jobs .wm-local .wm-btn {
+  white-space: normal;
+  text-align: left;
+  height: auto;
+  min-height: 2.75rem;
+}
+@media (max-width: 575.98px) {
+  .page-jobs .wm-local .wm-btn { width: 100%; }
+}
+
+/* ---- S6 requirements accordion ------------------------------------------------------- */
+.page-jobs .wm-req-pillar {
+  padding: var(--space-4);
+  background: var(--surface-1);
+}
+.page-jobs .wm-req-pillar__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1));
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+/* ---- S7 employer spotlight ------------------------------------------------------------ */
+.page-jobs .wm-spot__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+}
+.page-jobs .wm-spot__logo--gulf   { background: color-mix(in srgb, var(--region-gulf) 14%, var(--surface-1));   color: var(--region-gulf); }
+.page-jobs .wm-spot__logo--europe { background: color-mix(in srgb, var(--region-europe) 12%, var(--surface-1)); color: var(--region-europe); }
+.page-jobs .wm-spot__logo--uk     { background: color-mix(in srgb, var(--region-uk) 12%, var(--surface-1));     color: var(--region-uk); }
+.page-jobs .wm-spot__logo--usa    { background: color-mix(in srgb, var(--region-usa) 12%, var(--surface-1));    color: var(--region-usa); }
+.page-jobs .wm-spot__logo--japan  { background: color-mix(in srgb, var(--region-japan) 12%, var(--surface-1));  color: var(--region-japan); }
+.page-jobs .wm-spot__logo--canada { background: color-mix(in srgb, var(--region-canada) 12%, var(--surface-1)); color: var(--region-canada); }
+.page-jobs .wm-spot__logo--local  { background: color-mix(in srgb, var(--region-local) 12%, var(--surface-1));  color: var(--region-local); }
+.page-jobs .wm-spot__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+@media (max-width: 575.98px) {
+  .page-jobs .wm-spot__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---- responsive ------------------------------------------------------------------------ */
+@media (max-width: 575.98px) {
+  .page-jobs .wm-jb-head__sub { font-size: var(--fs-body); }
+  .page-jobs .wm-jb-filters__group > .wm-label { min-width: 100%; }
+}
+
+/* reduced motion: no smooth carousel, no tick-flash */
+@media (prefers-reduced-motion: reduce) {
+  .page-jobs .wm-carousel__track { scroll-behavior: auto; }
+  .page-jobs .wm-tick-flash { animation: none; }
+}

@@ -1,0 +1,120 @@
+/* WORKMO — shared DataTable (TanStack Table + Bootstrap 5.3), workmoMO.md §10.
+   md+: hairline card table with sortable headers. < md: rows become stacked
+   cards (label from data-label). Tokens only. */
+
+.wm-table-wrap {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  overflow-x: auto;
+}
+.wm-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text-primary);
+  --bs-table-border-color: var(--border-subtle);
+  margin: 0;
+  font-size: var(--fs-body);
+}
+.wm-table > thead > tr > th {
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.wm-table > tbody > tr > td {
+  padding: 0.8rem 1rem;
+  border-color: var(--border-subtle);
+}
+.wm-table > tbody > tr:last-child > td { border-bottom: 0; }
+.wm-table > tbody > tr:hover > td { background: var(--surface-0); }
+.wm-table__sort {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.wm-table__sort:hover { color: var(--brand-primary); }
+.wm-table__sort:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+.wm-table th[aria-sort="ascending"] .wm-table__sort,
+.wm-table th[aria-sort="descending"] .wm-table__sort { color: var(--brand-primary); }
+.wm-table__empty {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: var(--space-5) var(--space-4);
+}
+.wm-table__mobile-sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+}
+.wm-table__mobile-sort .form-select { max-width: 280px; }
+
+@media (max-width: 767.98px) {
+  .wm-table > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .wm-table,
+  .wm-table > tbody,
+  .wm-table > tbody > tr,
+  .wm-table > tbody > tr > td {
+    display: block;
+    width: 100%;
+  }
+  .wm-table > tbody > tr {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .wm-table > tbody > tr:last-child { border-bottom: 0; }
+  .wm-table > tbody > tr:hover > td { background: transparent; }
+  .wm-table > tbody > tr > td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 6px 0;
+    border: 0;
+    text-align: right;
+  }
+  .wm-table > tbody > tr > td::before {
+    content: attr(data-label);
+    flex: none;
+    max-width: 45%;
+    text-align: left;
+    font-size: var(--fs-label);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-label);
+  }
+  .wm-table > tbody > tr > td.wm-table__empty { justify-content: center; }
+  .wm-table > tbody > tr > td.wm-table__empty::before { content: none; }
+}

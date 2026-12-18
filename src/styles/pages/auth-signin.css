@@ -1,0 +1,54 @@
+/* ==========================================================================
+   A-2 Sign In (`/auth/signin`) — page-scoped. Every selector under
+   .page-auth-signin. Tokens only. Shared auth primitives: components/auth.css.
+   ========================================================================== */
+
+.page-auth-signin .wm-signin { padding: var(--space-5); }
+.page-auth-signin .form-label { margin-bottom: 0.35rem; font-size: var(--fs-sm); }
+.page-auth-signin .form-control:focus { box-shadow: var(--focus-ring); border-color: var(--brand-primary); }
+.page-auth-signin .input-group .btn:focus-visible { box-shadow: var(--focus-ring); }
+.page-auth-signin .wm-signin__forgot {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;          /* 24px+ touch target (WCAG 2.5.8) */
+  padding: 4px 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--brand-primary);
+  text-decoration: none;
+}
+.page-auth-signin .wm-signin__forgot:hover { text-decoration: underline; }
+.page-auth-signin .wm-signin__land {
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* demo accounts (Phase 1 only) */
+.page-auth-signin .wm-demo {
+  border: 1px dashed color-mix(in srgb, var(--brand-primary) 40%, transparent);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+.page-auth-signin .wm-demo__btn {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  text-align: left;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.page-auth-signin .wm-demo__btn:hover { border-color: var(--brand-primary); background: var(--surface-0); }
+.page-auth-signin .wm-demo__btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+@media (max-width: 575.98px) {
+  .page-auth-signin .wm-signin { padding: var(--space-4); }
+}

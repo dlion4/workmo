@@ -1,0 +1,92 @@
+/* ==========================================================================
+   J-7 Documents & Files (`/app/documents`) — page-scoped. Every selector under
+   .page-app-documents. Tokens only. Shell: components/dashboard.css.
+   ========================================================================== */
+
+.page-app-documents { overflow-x: clip; }
+.page-app-documents .wm-j7 { display: flex; flex-direction: column; gap: var(--space-4); }
+
+/* S1 header */
+.page-app-documents .wm-j7-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
+.page-app-documents .wm-j7-head__title { font-size: clamp(1.5rem, 3vw, var(--fs-h1)); font-weight: 800; margin: 4px 0 var(--space-2); line-height: var(--lh-tight); }
+.page-app-documents .wm-j7-head__acts { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* KPI strip */
+.page-app-documents .wm-j7-kpi { padding: var(--space-3) var(--space-4); }
+.page-app-documents .wm-j7-kpi__value { font-family: var(--font-display); font-size: var(--fs-kpi-sm); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+/* panels */
+.page-app-documents .wm-j7-panel { background: var(--surface-1); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-1); }
+
+/* link button inside the table */
+.page-app-documents .wm-linkbtn { border: 0; background: transparent; padding: 0; color: var(--text-primary); font: inherit; cursor: pointer; }
+.page-app-documents .wm-linkbtn:hover .fw-semibold { color: var(--brand-primary); text-decoration: underline; }
+.page-app-documents .wm-linkbtn:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+
+/* e-sign cards */
+.page-app-documents .wm-signcard { padding: var(--space-4); border-top: 3px solid var(--brand-accent); }
+
+/* procured + expiry rows */
+.page-app-documents .wm-proc { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: var(--space-3); background: var(--surface-2); height: 100%; }
+.page-app-documents .wm-exprow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 10px 12px; }
+.page-app-documents .wm-sec { display: flex; gap: var(--space-2); align-items: flex-start; background: var(--surface-2); border-radius: var(--radius-md); padding: var(--space-3); font-size: var(--fs-sm); height: 100%; }
+.page-app-documents .wm-sec .bi { color: var(--brand-primary); font-size: 1.1rem; margin-top: 2px; flex: none; }
+
+/* ---------------- overlay internals ---------------- */
+
+/* preview placeholder */
+.page-app-documents .wm-docpreview {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 190px; padding: var(--space-4); border-radius: var(--radius-md);
+  background: repeating-linear-gradient(45deg, var(--surface-2), var(--surface-2) 10px, var(--surface-1) 10px, var(--surface-1) 20px);
+  border: 1px dashed var(--border-strong); text-align: center;
+}
+.page-app-documents .wm-docpreview .bi { font-size: 2.4rem; color: var(--brand-primary); }
+.page-app-documents .wm-docpreview__name { font-weight: 700; }
+.page-app-documents .wm-docpreview__meta { font-size: var(--fs-sm); color: var(--text-secondary); }
+.page-app-documents .wm-docpreview--contract { min-height: 130px; }
+
+/* OCR + signature + audit blocks */
+.page-app-documents .wm-dococr { background: var(--surface-2); border-radius: var(--radius-md); padding: var(--space-3); font-size: var(--fs-sm); }
+.page-app-documents .wm-dococr li { padding: 3px 0; }
+.page-app-documents .wm-docsig { background: color-mix(in srgb, var(--brand-success) 7%, var(--surface-1)); border-left: 3px solid var(--brand-success); border-radius: var(--radius-sm); padding: var(--space-3); font-size: var(--fs-sm); }
+.page-app-documents .wm-docver, .page-app-documents .wm-docaudit { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 8px 12px; }
+.page-app-documents .wm-docactions { border-top: 1px solid var(--border-subtle); }
+.page-app-documents .wm-docdl { display: flex; flex-direction: column; gap: var(--space-2); }
+.page-app-documents .wm-docdl > div { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: var(--space-3); border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px; font-size: var(--fs-sm); }
+.page-app-documents .wm-docdl > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.page-app-documents .wm-docdl dt { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-label); font-weight: 600; padding-top: 2px; }
+.page-app-documents .wm-docdl dd { margin: 0; }
+.page-app-documents .wm-docinline { background: color-mix(in srgb, var(--brand-primary) 6%, var(--surface-1)); border-left: 3px solid var(--brand-primary); border-radius: var(--radius-sm); padding: var(--space-3); font-size: var(--fs-sm); }
+
+/* dropzone + check rows */
+.page-app-documents .wm-docdrop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: var(--space-6) var(--space-4); border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-md); background: var(--surface-2); cursor: pointer; text-align: center;
+}
+.page-app-documents .wm-docdrop:hover, .page-app-documents .wm-docdrop:focus-within { border-color: var(--brand-primary); }
+.page-app-documents .wm-docdrop .bi { font-size: 2rem; color: var(--brand-primary); }
+.page-app-documents .wm-doccheck {
+  display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3);
+  background: var(--surface-2); border-radius: var(--radius-md); cursor: pointer; font-size: var(--fs-sm);
+}
+.page-app-documents .wm-doccheck .form-check-input { margin-top: 3px; flex: none; }
+.page-app-documents .wm-doctable th { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); white-space: nowrap; }
+
+/* signature pad */
+.page-app-documents .wm-sigpad { display: flex; flex-direction: column; gap: var(--space-2); }
+.page-app-documents .wm-sigpad__canvas {
+  width: 100%; height: auto; display: block; touch-action: none; cursor: crosshair;
+  background: var(--surface-1); border: 1.5px dashed var(--border-strong); border-radius: var(--radius-md);
+}
+.page-app-documents .wm-sigpad__canvas:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.page-app-documents .wm-sigpad__canvas.is-signed { border-style: solid; border-color: var(--brand-success); }
+.page-app-documents .wm-sigpad__typed { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
+
+@media (max-width: 575.98px) {
+  .page-app-documents .wm-j7-panel { padding: var(--space-4); }
+  .page-app-documents .wm-j7-head__acts .wm-btn { flex: 1 1 auto; }
+  .page-app-documents .wm-docdl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .page-app-documents .wm-docpreview { min-height: 140px; }
+}

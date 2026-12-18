@@ -1,0 +1,294 @@
+/* ==========================================================================
+   H-3 Company (`/company`) — page-scoped stylesheet. Every selector under
+   .page-company. Tokens only — no hex, no !important. Shared primitives
+   (.wm-band, .wm-cta, .wm-filter, .wm-seg, DataTable) live in components/.
+   ========================================================================== */
+
+.page-company {
+  overflow-x: clip;
+}
+.page-company section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* ---- S1 header -------------------------------------------------------------- */
+.page-company .wm-co-head {
+  padding: var(--space-6) 0 var(--space-5);
+}
+.page-company .wm-co-head__title {
+  font-size: clamp(1.9rem, 4.2vw, var(--fs-h1));
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  max-width: 760px;
+  margin-bottom: var(--space-4);
+}
+.page-company .wm-co-head__sub {
+  font-size: 1.0625rem;
+  line-height: var(--lh-relaxed);
+  color: var(--text-secondary);
+  max-width: 640px;
+  margin-bottom: var(--space-5);
+}
+.page-company .wm-co-head__card li { font-size: var(--fs-sm); }
+.page-company .wm-co-head__reg {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1));
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.page-company .wm-co-head__ok { color: var(--brand-success); flex: none; }
+.page-company .wm-co-fact {
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  height: 100%;
+}
+.page-company .wm-co-fact__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-kpi-sm);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.page-company .wm-co-fact__label {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+.page-company .wm-co-toc {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scrollbar-width: thin;
+}
+.page-company .wm-co-toc__link {
+  text-decoration: none;
+  background: var(--surface-1);
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.page-company .wm-co-toc__link:hover {
+  color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+/* ---- S2 legal entity ---------------------------------------------------------- */
+.page-company .wm-entity__seal {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--brand-navy);
+  color: var(--brand-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex: none;
+}
+.page-company .wm-entity__dl { margin: 0; }
+.page-company .wm-entity__row {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--fs-sm);
+}
+.page-company .wm-entity__row:last-child { border-bottom: 0; }
+.page-company .wm-entity__row dt {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-label);
+  padding-top: 2px;
+}
+.page-company .wm-entity__row dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.page-company .wm-licence__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex: none;
+}
+.page-company .wm-licence__no {
+  font-weight: 700;
+  color: var(--brand-primary);
+  margin-bottom: var(--space-2);
+  overflow-wrap: anywhere;
+}
+.page-company .wm-licence__foot { border-top: 1px solid var(--border-subtle); }
+.page-company .wm-residency {
+  background: var(--surface-2);
+  border-style: dashed;
+}
+.page-company .wm-residency__item {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+.page-company .wm-residency__item > .bi {
+  color: var(--brand-primary);
+  font-size: 1.1rem;
+  margin-top: 1px;
+  flex: none;
+}
+
+/* ---- S3 offices (card rules; map lives in components/marketing.css) ---- */
+.page-company .wm-office.is-active {
+  border-color: var(--brand-accent);
+  box-shadow: var(--glow-gold);
+}
+.page-company .wm-office__hours {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+/* ---- S4 partner employers -------------------------------------------------------- */
+.page-company .wm-partners__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.page-company .wm-partner__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+}
+.page-company .wm-partner__logo--gulf   { background: color-mix(in srgb, var(--region-gulf) 14%, var(--surface-1));   color: var(--region-gulf); }
+.page-company .wm-partner__logo--europe { background: color-mix(in srgb, var(--region-europe) 12%, var(--surface-1)); color: var(--region-europe); }
+.page-company .wm-partner__logo--uk     { background: color-mix(in srgb, var(--region-uk) 12%, var(--surface-1));     color: var(--region-uk); }
+.page-company .wm-partner__logo--usa    { background: color-mix(in srgb, var(--region-usa) 12%, var(--surface-1));    color: var(--region-usa); }
+.page-company .wm-partner__logo--japan  { background: color-mix(in srgb, var(--region-japan) 12%, var(--surface-1));  color: var(--region-japan); }
+.page-company .wm-partner__logo--canada { background: color-mix(in srgb, var(--region-canada) 12%, var(--surface-1)); color: var(--region-canada); }
+.page-company .wm-partner__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+.page-company .wm-partner__placed {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-kpi-sm);
+  line-height: 1.1;
+}
+.page-company .wm-partner__foot { border-top: 1px solid var(--border-subtle); }
+
+/* ---- S5 compliance ------------------------------------------------------------------ */
+.page-company .wm-pillar__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand-secondary) 12%, var(--surface-1));
+  color: var(--brand-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex: none;
+}
+.page-company .wm-pillar__list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-3) 0 0;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+.page-company .wm-pillar__foot { font-size: var(--fs-sm); }
+.page-company .wm-report {
+  background: var(--brand-navy);
+  border-color: transparent;
+  color: var(--text-on-navy);
+}
+.page-company .wm-report h3 { color: var(--text-on-navy); }
+.page-company .wm-report__muted {
+  color: var(--text-on-navy-muted);
+  font-size: var(--fs-sm);
+}
+.page-company .wm-report__link {
+  color: var(--brand-accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.page-company .wm-report__link:hover { color: var(--text-on-navy); }
+
+/* ---- S6 press ------------------------------------------------------------------------ */
+.page-company .wm-press { border-top: 3px solid var(--brand-info); }
+.page-company .wm-press--award { border-top-color: var(--brand-accent); }
+.page-company .wm-press--milestone { border-top-color: var(--brand-secondary); }
+.page-company .wm-press__source {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* ---- S7 careers + CTA ------------------------------------------------------------------ */
+.page-company .wm-role__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1));
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex: none;
+}
+.page-company .wm-role__icon--gold {
+  background: color-mix(in srgb, var(--brand-accent) 20%, var(--surface-1));
+  color: var(--text-on-accent);
+}
+.page-company .wm-cta__em {
+  color: var(--brand-accent);
+  font-weight: 700;
+}
+
+/* map card stays in view beside the office list on lg+ */
+@media (min-width: 992px) {
+  .page-company .wm-map-sticky {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+/* ---- responsive -------------------------------------------------------------------------- */
+@media (max-width: 575.98px) {
+  .page-company .wm-co-head__sub { font-size: var(--fs-body); }
+  .page-company .wm-entity__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+    .page-company .wm-partner__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

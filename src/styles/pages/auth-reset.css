@@ -1,0 +1,40 @@
+/* ==========================================================================
+   A-6 Reset Password (`/auth/reset-password`) — page-scoped. Every selector
+   under .page-auth-reset. Tokens only.
+   ========================================================================== */
+
+.page-auth-reset .wm-reset { padding: var(--space-5); }
+.page-auth-reset .form-label { margin-bottom: 0.35rem; font-size: var(--fs-sm); }
+.page-auth-reset .form-control:focus { box-shadow: var(--focus-ring); border-color: var(--brand-primary); }
+.page-auth-reset .wm-forgot { padding: var(--space-5); }
+
+/* strength meter (S2) */
+.page-auth-reset .wm-strength {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-2);
+}
+.page-auth-reset .wm-strength__seg {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+}
+.page-auth-reset .wm-strength__seg.is-1 { background: var(--brand-danger); }
+.page-auth-reset .wm-strength__seg.is-2 { background: var(--brand-warning); }
+.page-auth-reset .wm-strength__seg.is-3 { background: var(--brand-success); }
+.page-auth-reset .wm-strength__label {
+  min-width: 84px;
+  text-align: right;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-label);
+}
+.page-auth-reset .wm-strength__label.is-1 { color: var(--brand-danger); }
+.page-auth-reset .wm-strength__label.is-2 { color: color-mix(in srgb, var(--brand-warning) 55%, var(--text-primary)); }
+.page-auth-reset .wm-strength__label.is-3 { color: var(--brand-success); }
+
+@media (max-width: 575.98px) {
+  .page-auth-reset .wm-reset, .page-auth-reset .wm-forgot { padding: var(--space-4); }
+}

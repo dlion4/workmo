@@ -1,0 +1,159 @@
+/* ==========================================================================
+   WORKMO — GLOBAL DESIGN TOKENS (blueprint workmoMO.md §2.1)
+   Single source of truth. Light-first. No raw hex in .tsx — use these vars.
+   ========================================================================== */
+
+:root {
+  /* Brand — trust blue + opportunity gold */
+  --brand-primary:        #1565D8;
+  --brand-primary-rgb:    21, 101, 216;
+  --brand-accent:         #FFB020;
+  --brand-accent-rgb:     255, 176, 32;
+  --brand-secondary:      #0EA662;
+  --brand-success:        #16A34A;
+  --brand-danger:         #DC2626;
+  --brand-warning:        #F59E0B;
+  --brand-info:           #0EA5E9;
+  --brand-purple:         #7C3AED;
+  --brand-navy:           #0A2540;
+  --brand-navy-rgb:       10, 37, 64;
+  --brand-sos:            #E11D48;
+  --brand-sos-rgb:        225, 29, 72;
+
+  /* Surfaces (light default) */
+  --surface-0:            #F6F8FB;
+  --surface-1:            #FFFFFF;
+  --surface-2:            #EEF2F7;
+  --surface-3:            #E2E8F0;
+  --sidebar-bg:           #0A2540;
+  --sidebar-bg-2:         #0F2F52;
+  --border-subtle:        rgba(15, 30, 60, 0.08);
+  --border-strong:        rgba(15, 30, 60, 0.16);
+
+  /* Text */
+  --text-primary:         #0F172A;
+  --text-secondary:       #475569;
+  --text-tertiary:        #94A3B8;
+  --text-on-navy:         #E6EDF7;
+  --text-on-navy-muted:   #94A3B8;
+  --text-on-primary:      #FFFFFF;
+  --text-on-accent:       #1A1200;
+  /* derived (no new hue): small uppercase labels/captions that pass WCAG AA
+     (≥4.5:1) on surface-0/1/2 — #94A3B8 alone is 2.5:1 at 11px */
+  --text-label:           color-mix(in srgb, var(--text-secondary) 75%, var(--text-tertiary));
+
+  /* Job-region palette */
+  --region-gulf:          #C2410C;
+  --region-europe:        #1D4ED8;
+  --region-usa:           #1E3A8A;
+  --region-japan:         #BE123C;
+  --region-canada:        #15803D;
+  --region-uk:            #4338CA;
+  --region-australia:     #B45309;
+  --region-local:         #0EA662;
+  --region-other:         #64748B;
+
+  /* Job-sector palette */
+  --sector-domestic:      #7C3AED;
+  --sector-construction:  #C2410C;
+  --sector-hospitality:   #0EA5E9;
+  --sector-healthcare:    #DC2626;
+  --sector-driver:        #15803D;
+  --sector-security:      #4338CA;
+  --sector-factory:       #B45309;
+  --sector-agriculture:   #65A30D;
+  --sector-it:            #1565D8;
+  --sector-engineering:   #0F766E;
+  --sector-sales:         #DB2777;
+  --sector-teaching:      #9333EA;
+
+  /* Contract-type palette */
+  --contract-total-cover:   #FFB020;
+  --contract-half-half:     #1565D8;
+  --contract-customizable:  #7C3AED;
+  --contract-user-covers:   #64748B;
+  --contract-sponsored:     #0EA662;
+  --contract-endowment:     #9333EA;
+  --contract-local-first:   #0EA5E9;
+
+  /* Application-status palette */
+  --app-saved:        #64748B;
+  --app-contracted:   #7C3AED;
+  --app-applied:      #0EA5E9;
+  --app-verifying:    #F59E0B;
+  --app-approved:     #16A34A;
+  --app-secured:      #1565D8;
+  --app-abroad:       #1D4ED8;
+  --app-working:      #0EA662;
+  --app-repaying:     #FFB020;
+  --app-completed:    #15803D;
+  --app-rejected:     #DC2626;
+  --app-frozen:       #94A3B8;
+
+  /* Recruit-lead status palette */
+  --lead-new:         #0EA5E9;
+  --lead-inactive:    #94A3B8;
+  --lead-pending:     #F59E0B;
+  --lead-active:      #1565D8;
+  --lead-onboarded:   #7C3AED;
+  --lead-solid:       #16A34A;
+
+  /* Spacing / radius / shadow */
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
+  --space-5: 24px;  --space-6: 32px;  --space-7: 48px;  --space-8: 64px;
+  --radius-sm: 8px;  --radius-md: 12px;  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(15, 30, 60, 0.06), 0 1px 3px rgba(15, 30, 60, 0.05);
+  --shadow-2: 0 4px 12px rgba(15, 30, 60, 0.08);
+  --shadow-3: 0 12px 32px rgba(15, 30, 60, 0.12);
+  --shadow-lift: 0 18px 48px rgba(21, 101, 216, 0.18);
+  --glow-gold: 0 0 0 1px rgba(255, 176, 32, 0.5), 0 0 14px rgba(255, 176, 32, 0.20);
+  --glow-sos:  0 0 0 1px rgba(225, 29, 72, 0.55), 0 0 16px rgba(225, 29, 72, 0.30);
+  --focus-ring: 0 0 0 3px rgba(21, 101, 216, 0.30);
+
+  /* Typography */
+  --font-display:  "Sora", "Inter", system-ui, sans-serif;
+  --font-sans:     "Inter", "Noto Sans", system-ui, -apple-system, sans-serif;
+  --font-numeric:  "Inter", system-ui, sans-serif;
+  --fs-display:    3rem;
+  --fs-h1: 2.25rem;  --fs-h2: 1.75rem;  --fs-h3: 1.375rem;
+  --fs-kpi-xl:     2.5rem;  --fs-kpi: 1.75rem;  --fs-kpi-sm: 1.25rem;
+  --fs-body:       0.9375rem;  --fs-sm: 0.8125rem;
+  --fs-label:      0.6875rem;
+  --lh-tight: 1.2;  --lh-normal: 1.5;  --lh-relaxed: 1.6;
+
+  /* Motion */
+  --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:  cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-instant:  80ms;   --dur-fast: 160ms;    --dur-base: 240ms;
+  --dur-slow:    400ms;   --dur-slower: 600ms;
+  --flash-posted-bg:   rgba(21, 101, 216, 0.16);
+  --flash-received-bg: rgba(255, 176, 32, 0.18);
+  --flash-overdue-bg:  rgba(220, 38, 38, 0.16);
+  --flash-approved-bg: rgba(22, 163, 74, 0.16);
+  --flash-dur: 800ms;
+  --stagger-step: 60ms;
+
+  /* Z-index layers */
+  --z-base: 1;  --z-sticky: 1020;  --z-sidebar: 1030;  --z-dropdown: 1040;
+  --z-drawer: 1050;  --z-modal-bg: 1060;  --z-modal: 1070;
+  --z-toast: 1080;  --z-tooltip: 1090;  --z-sos: 1100;
+
+  /* Bootstrap 5.3 theme alignment (light default) */
+  --bs-body-font-family: var(--font-sans);
+  --bs-body-color: var(--text-primary);
+  --bs-body-bg: var(--surface-0);
+  --bs-border-color: var(--border-subtle);
+  --bs-primary: var(--brand-primary);
+  --bs-primary-rgb: var(--brand-primary-rgb);
+  --bs-link-color: var(--brand-primary);
+  --bs-link-hover-color: #0F4FB0;
+  /* Bootstrap .text-secondary / .text-body-secondary → our --text-secondary (#475569),
+     not Bootstrap's #6c757d (4.4:1 on surface-0) */
+  --bs-secondary-rgb: 71, 85, 105;
+  --bs-secondary-color: var(--text-secondary);
+}
+
+html[data-bs-theme="light"] {
+  color-scheme: light;
+}

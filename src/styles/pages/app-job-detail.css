@@ -1,0 +1,135 @@
+/* ==========================================================================
+   J-3 Job detail & apply (`/app/jobs/:id`) — page-scoped. Every selector under
+   .page-app-job-detail. Tokens only. Shell: components/dashboard.css.
+   ========================================================================== */
+
+.page-app-job-detail { overflow-x: clip; }
+.page-app-job-detail .wm-j3 { display: flex; flex-direction: column; gap: var(--space-4); }
+
+/* S1 header */
+.page-app-job-detail .wm-j3-head { display: flex; flex-direction: column; }
+.page-app-job-detail .wm-j3-head__title { font-size: clamp(1.5rem, 3.2vw, var(--fs-h1)); font-weight: 800; line-height: var(--lh-tight); margin: 0 0 var(--space-1); }
+.page-app-job-detail .wm-linkbtn { border: 0; background: transparent; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.page-app-job-detail .wm-linkbtn:hover { text-decoration: underline; }
+.page-app-job-detail .wm-linkbtn:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+.page-app-job-detail .wm-btn.is-saved { color: var(--brand-primary); background: color-mix(in srgb, var(--brand-primary) 8%, var(--surface-1)); }
+
+/* layout: two columns on lg+ */
+.page-app-job-detail .wm-j3-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+@media (min-width: 992px) {
+  .page-app-job-detail .wm-j3-grid { grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); align-items: start; }
+  .page-app-job-detail .wm-j3-aside { position: sticky; top: 76px; display: flex; flex-direction: column; gap: var(--space-3); }
+}
+.page-app-job-detail .wm-j3-main { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.page-app-job-detail .wm-j3-panel {
+  background: var(--surface-1); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-1);
+}
+
+/* S2 facts */
+.page-app-job-detail .wm-j3-facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+@media (min-width: 768px) { .page-app-job-detail .wm-j3-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.page-app-job-detail .wm-j3-facts li { display: flex; gap: var(--space-2); align-items: flex-start; font-size: var(--fs-sm); color: var(--text-secondary); }
+.page-app-job-detail .wm-j3-facts .bi { color: var(--brand-primary); margin-top: 2px; flex: none; }
+.page-app-job-detail .wm-j3-facts strong { color: var(--text-primary); font-weight: 600; }
+
+/* S3 requirements ring (os-draw) */
+.page-app-job-detail .wm-j3-ringrow { display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; margin-bottom: var(--space-3); }
+.page-app-job-detail .wm-j3-ring { flex: none; }
+.page-app-job-detail .wm-j3-ring__track { fill: none; stroke: var(--surface-3); stroke-width: 9; }
+.page-app-job-detail .wm-j3-ring__bar {
+  fill: none; stroke: var(--brand-secondary); stroke-width: 9; stroke-linecap: round;
+  transition: stroke-dashoffset var(--dur-slower) var(--ease-out);
+}
+.page-app-job-detail .wm-j3-ring__num { font-family: var(--font-display); font-size: 20px; font-weight: 800; fill: var(--text-primary); }
+.page-app-job-detail .wm-j3-reqlist { display: flex; flex-direction: column; gap: 6px; }
+.page-app-job-detail .wm-j3-reqlist__item { display: flex; align-items: center; gap: var(--space-2); padding: 8px 10px; border-radius: var(--radius-md); background: var(--surface-2); flex-wrap: wrap; }
+.page-app-job-detail .wm-j3-reqlist__dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--text-tertiary); }
+.page-app-job-detail .wm-j3-reqlist__dot.is-have { background: var(--brand-success); }
+.page-app-job-detail .wm-j3-reqlist__dot.is-uploading { background: var(--brand-info); }
+.page-app-job-detail .wm-j3-reqlist__dot.is-missing { background: var(--brand-danger); }
+.page-app-job-detail .wm-j3-reqlist__dot.is-na { background: var(--surface-3); }
+
+/* S5 coverage */
+.page-app-job-detail .wm-j3-covcard {
+  display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  padding: var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+  background: var(--surface-1); transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.page-app-job-detail .wm-j3-covcard:hover { border-color: var(--brand-primary); box-shadow: var(--shadow-2); }
+.page-app-job-detail .wm-j3-covcard:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.page-app-job-detail .wm-j3-covbar { display: flex; height: 10px; border-radius: var(--radius-pill); overflow: hidden; background: var(--surface-3); }
+.page-app-job-detail .wm-j3-covbar__w { background: var(--brand-primary); }
+.page-app-job-detail .wm-j3-covbar__s { background: var(--brand-secondary); }
+.page-app-job-detail .wm-j3-covbar__y { background: var(--brand-warning); }
+.page-app-job-detail .wm-j3-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.page-app-job-detail .wm-j3-dot--w { background: var(--brand-primary); }
+.page-app-job-detail .wm-j3-dot--s { background: var(--brand-secondary); }
+.page-app-job-detail .wm-j3-dot--y { background: var(--brand-warning); }
+
+/* S8 ask */
+.page-app-job-detail .wm-j3-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+
+/* aside cards */
+.page-app-job-detail .wm-j3-emp { padding: var(--space-4); }
+.page-app-job-detail .wm-j3-apply { padding: var(--space-4); border-top: 3px solid var(--brand-accent); }
+.page-app-job-detail .wm-j3-simcard { padding: var(--space-4); }
+.page-app-job-detail .wm-j3-missing { padding: var(--space-6); max-width: 620px; margin: var(--space-6) auto; }
+
+/* overlay internals */
+.page-app-job-detail .wm-j3-dl { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; }
+.page-app-job-detail .wm-j3-dl > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: var(--space-3); border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px; }
+.page-app-job-detail .wm-j3-dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.page-app-job-detail .wm-j3-dl dt { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-label); font-weight: 600; padding-top: 2px; }
+.page-app-job-detail .wm-j3-dl dd { margin: 0; }
+.page-app-job-detail .wm-j3-check {
+  display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3);
+  background: var(--surface-2); border-radius: var(--radius-md); cursor: pointer; font-size: var(--fs-sm);
+}
+.page-app-job-detail .wm-j3-check .form-check-input { margin-top: 3px; flex: none; }
+.page-app-job-detail .wm-j3-opt {
+  display: flex; align-items: center; gap: var(--space-2); width: 100%; padding: 10px 12px; min-height: 44px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface-1);
+  cursor: pointer; font-size: var(--fs-sm);
+}
+.page-app-job-detail .wm-j3-opt:hover { border-color: var(--brand-primary); }
+.page-app-job-detail .wm-j3-opt:focus-within { box-shadow: var(--focus-ring); }
+.page-app-job-detail .wm-j3-opt.is-on { border-color: var(--brand-primary); background: color-mix(in srgb, var(--brand-primary) 7%, var(--surface-1)); }
+.page-app-job-detail .wm-j3-opt.is-dim { opacity: 0.55; cursor: not-allowed; }
+.page-app-job-detail .wm-j3-opt__icon {
+  width: 34px; height: 34px; border-radius: var(--radius-sm); flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface-2); color: var(--brand-primary);
+}
+.page-app-job-detail .wm-j3-opt.is-on .wm-j3-opt__icon { background: var(--brand-primary); color: var(--text-on-primary); }
+.page-app-job-detail .wm-j3-reqrow {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 8px 12px; font-size: var(--fs-sm);
+}
+.page-app-job-detail .wm-j3-reqcard { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: var(--space-3); background: var(--surface-1); }
+.page-app-job-detail .wm-j3-note {
+  background: color-mix(in srgb, var(--brand-secondary) 8%, var(--surface-1));
+  border-left: 3px solid var(--brand-secondary); border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4); font-size: var(--fs-sm);
+}
+.page-app-job-detail .wm-j3-dropzone {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  padding: var(--space-6) var(--space-4); border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-md); background: var(--surface-2); cursor: pointer; text-align: center;
+}
+.page-app-job-detail .wm-j3-dropzone:hover { border-color: var(--brand-primary); }
+.page-app-job-detail .wm-j3-dropzone i { font-size: 2rem; color: var(--brand-primary); }
+.page-app-job-detail .wm-j3-stat { background: var(--surface-2); border-radius: var(--radius-md); padding: var(--space-3); display: flex; flex-direction: column; }
+.page-app-job-detail .wm-j3-stat .wm-num { font-family: var(--font-display); font-size: var(--fs-kpi-sm); font-weight: 800; }
+.page-app-job-detail .wm-j3-stat span:last-child { font-size: var(--fs-label); color: var(--text-secondary); }
+.page-app-job-detail .wm-j3-review { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: var(--space-3); background: var(--surface-1); }
+.page-app-job-detail .wm-j3-covtable th { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); white-space: nowrap; }
+.page-app-job-detail .wm-j3-covtable__dim td { opacity: 0.6; }
+.page-app-job-detail .wm-stars { color: var(--brand-accent); font-size: 0.8rem; white-space: nowrap; }
+
+@media (max-width: 575.98px) {
+  .page-app-job-detail .wm-j3-panel { padding: var(--space-4); }
+  .page-app-job-detail .wm-j3-dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .page-app-job-detail .wm-j3-head .wm-btn { flex: 1 1 100%; }
+  .page-app-job-detail .wm-j3-covtable { font-size: var(--fs-sm); }
+}

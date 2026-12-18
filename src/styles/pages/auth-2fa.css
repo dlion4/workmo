@@ -1,0 +1,108 @@
+/* ==========================================================================
+   A-8 2FA & Wallet PIN (`/auth/2fa`) — page-scoped. Every selector under
+   .page-auth-2fa. Tokens only. OTPInput/PinPad primitives: components/auth.css.
+   ========================================================================== */
+
+.page-auth-2fa .wm-2fa-sec { padding: var(--space-5); }
+.page-auth-2fa .wm-2fa-steps {
+  padding-left: 1.2rem;
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+.page-auth-2fa .wm-2fa-secret {
+  font-size: var(--fs-body);
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  overflow-wrap: anywhere;
+}
+.page-auth-2fa .wm-qr {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.page-auth-2fa .wm-qr--fail {
+  width: 168px;
+  height: 168px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+}
+.page-auth-2fa .wm-recovery {
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+}
+.page-auth-2fa .wm-recovery__codes {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px var(--space-4);
+  font-weight: 600;
+}
+.page-auth-2fa .wm-recovery__codes li::before { content: "• "; color: var(--brand-warning); }
+.page-auth-2fa .wm-2fa-foot {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+.page-auth-2fa .form-label { margin-bottom: 0.35rem; font-size: var(--fs-sm); }
+
+/* option pill reused here (A-3 has the same pattern under its own scope) */
+.page-auth-2fa .wm-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.page-auth-2fa .wm-pick:hover { border-color: var(--brand-primary); }
+.page-auth-2fa .wm-pick.is-on {
+  border-color: var(--brand-primary);
+  background: color-mix(in srgb, var(--brand-primary) 8%, var(--surface-1));
+}
+.page-auth-2fa .wm-pick__icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+.page-auth-2fa .wm-pick.is-on .wm-pick__icon { background: var(--brand-primary); color: var(--text-on-primary); }
+
+/* the plain-text footer links inherit Bootstrap's muted grey on surface-0 (2.9:1) */
+.page-auth-2fa .wm-2fa > p a {
+  color: var(--brand-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.page-auth-2fa .wm-2fa > p a:hover { text-decoration: underline; }
+.page-auth-2fa .wm-2fa > p a:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+
+@media (max-width: 575.98px) {
+  .page-auth-2fa .wm-2fa-sec { padding: var(--space-4); }
+  .page-auth-2fa .wm-recovery__codes { grid-template-columns: minmax(0, 1fr); }
+  .page-auth-2fa .wm-2fa-foot .wm-btn { width: 100%; }
+}

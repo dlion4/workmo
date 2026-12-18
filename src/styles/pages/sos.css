@@ -1,0 +1,310 @@
+/* ==========================================================================
+   H-10 SOS & safety (`/sos`) — page-scoped. Every selector under .page-sos.
+   Crimson (--brand-sos) accents, calm and serious. Tokens only.
+   ========================================================================== */
+
+.page-sos { overflow-x: clip; }
+.page-sos section[id] { scroll-margin-top: 84px; }
+
+/* ---- S1 header ------------------------------------------------------------- */
+.page-sos .wm-sos-head { padding: var(--space-6) 0 var(--space-5); }
+.page-sos .wm-sos-head__title {
+  font-size: clamp(1.9rem, 4.2vw, var(--fs-h1));
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  max-width: 780px;
+  margin-bottom: var(--space-4);
+}
+.page-sos .wm-sos-head__accent { color: var(--brand-sos); }
+.page-sos .wm-sos-head__sub {
+  font-size: 1.0625rem;
+  line-height: var(--lh-relaxed);
+  color: var(--text-secondary);
+  max-width: 660px;
+  margin-bottom: var(--space-5);
+}
+.page-sos .wm-sos-head__pulse { background: var(--brand-sos); color: var(--brand-sos); }
+.page-sos .wm-sos-fact {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--brand-sos);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  height: 100%;
+}
+.page-sos .wm-sos-fact__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-kpi-sm);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.page-sos .wm-sos-fact__label { font-size: var(--fs-sm); color: var(--text-secondary); }
+
+/* ---- S2 scenarios ----------------------------------------------------------- */
+.page-sos .wm-scenario { border-left: 4px solid var(--brand-sos); }
+.page-sos .wm-scenario__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand-sos) 10%, var(--surface-1));
+  color: color-mix(in srgb, var(--brand-sos) 80%, var(--text-primary));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex: none;
+}
+.page-sos .wm-scenario__first {
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  font-size: var(--fs-sm);
+}
+.page-sos .wm-scenario--not {
+  border-left-color: var(--brand-primary);
+  background: var(--surface-2);
+  border-style: dashed;
+  border-left-style: solid;
+}
+
+/* ---- S3 dispatch timeline ------------------------------------------------------ */
+.page-sos .wm-dispatch {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.page-sos .wm-dispatch::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--surface-3);
+}
+.page-sos .wm-dispatch__item {
+  position: relative;
+  padding-left: 60px;
+  padding-bottom: var(--space-3);
+}
+.page-sos .wm-dispatch__item:last-child { padding-bottom: 0; }
+.page-sos .wm-dispatch__dot {
+  position: absolute;
+  left: 6px;
+  top: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-1);
+  border: 2px solid var(--surface-3);
+  color: var(--text-label);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  z-index: 1;
+  transition: border-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.page-sos .wm-dispatch__item.is-done .wm-dispatch__dot {
+  border-color: var(--brand-sos);
+  color: var(--brand-sos);
+}
+.page-sos .wm-dispatch__item.is-live .wm-dispatch__dot {
+  border-color: var(--brand-sos);
+  color: var(--brand-sos);
+  box-shadow: var(--glow-sos);
+}
+.page-sos .wm-dispatch__item.is-done .wm-dispatch__card,
+.page-sos .wm-dispatch__item.is-live .wm-dispatch__card { border-color: color-mix(in srgb, var(--brand-sos) 40%, var(--border-subtle)); }
+.page-sos .wm-dispatch__num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--fs-label);
+  flex: none;
+}
+/* the "who" chip can be long ("Ops · assigned agent · emergency contact ·
+   consulate") — let it wrap instead of overflowing narrow screens */
+.page-sos .wm-dispatch__card .wm-chip { white-space: normal; }
+.page-sos .wm-dispatch__card { padding: var(--space-4); }
+@media (max-width: 575.98px) {
+  .page-sos .wm-dispatch__item { padding-left: 48px; }
+  .page-sos .wm-dispatch::before { left: 15px; }
+  .page-sos .wm-dispatch__dot { width: 28px; height: 28px; font-size: 0.85rem; }
+}
+
+/* drill panel */
+.page-sos .wm-drill { border: 1px solid color-mix(in srgb, var(--brand-sos) 30%, var(--border-subtle)); }
+.page-sos .wm-drill__status {
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  min-height: 108px;
+}
+.page-sos .wm-drill__bar {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.page-sos .wm-drill__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--brand-sos);
+  transition: width var(--dur-slow) var(--ease-out);
+}
+.page-sos .wm-drill__real { border-top: 1px solid var(--border-subtle); }
+
+/* ---- S4 fund ------------------------------------------------------------------- */
+.page-sos .wm-tier {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-top: 3px solid var(--surface-3);
+}
+.page-sos .wm-tier.is-active { border-color: var(--brand-sos); box-shadow: var(--glow-sos); }
+.page-sos .wm-tier__price {
+  font-family: var(--font-display);
+  font-size: var(--fs-kpi);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.page-sos .wm-tier__pick {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--brand-sos);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.page-sos .wm-fundcalc { border-top: 3px solid var(--brand-sos); }
+.page-sos .wm-fundcalc__big {
+  font-family: var(--font-display);
+  font-size: var(--fs-kpi);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--brand-primary);
+}
+.page-sos .wm-fundcalc__big--sos { color: var(--brand-sos); }
+.page-sos .wm-fundcalc__foot { border-top: 1px solid var(--border-subtle); }
+.page-sos .wm-rule__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--brand-sos) 10%, var(--surface-1));
+  color: color-mix(in srgb, var(--brand-sos) 80%, var(--text-primary));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+/* ---- S5 protocols ----------------------------------------------------------------- */
+.page-sos .wm-protocol { border-top: 3px solid var(--brand-primary); }
+.page-sos .wm-protocol__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1));
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+.page-sos .wm-protocol__meta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-3);
+}
+.page-sos .wm-protocol__meta > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-2); }
+.page-sos .wm-protocol__meta dt {
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-label);
+  font-weight: 600;
+  padding-top: 2px;
+}
+.page-sos .wm-protocol__meta dd { margin: 0; color: var(--text-primary); }
+
+/* ---- S6 line, mock button, missions -------------------------------------------------- */
+.page-sos .wm-line { border-top: 3px solid var(--brand-primary); }
+.page-sos .wm-line--sos { border-top-color: var(--brand-sos); }
+.page-sos .wm-line__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex: none;
+}
+.page-sos .wm-line--sos .wm-line__icon {
+  background: color-mix(in srgb, var(--brand-sos) 10%, var(--surface-1));
+  color: var(--brand-sos);
+}
+.page-sos .wm-line__value { font-weight: 700; overflow-wrap: anywhere; }
+.page-sos .wm-mock { background: var(--surface-2); border-style: dashed; }
+.page-sos .wm-sos-mock {
+  min-width: 96px;
+  gap: var(--space-2);
+}
+.page-sos .wm-sos-mock .wm-pulse { background: var(--surface-1); color: var(--surface-1); }
+.page-sos .wm-missions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+@media (min-width: 1200px) {
+  .page-sos .wm-missions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.page-sos .wm-mission {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  font-size: var(--fs-sm);
+}
+.page-sos .wm-mission__flag {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--brand-navy) 10%, var(--surface-1));
+  color: var(--brand-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+/* ---- S7 CTA -------------------------------------------------------------------------- */
+.page-sos .wm-cta--sos { border-top: 4px solid var(--brand-sos); }
+
+/* ---- responsive -------------------------------------------------------------------------- */
+@media (max-width: 575.98px) {
+  .page-sos .wm-sos-head__sub { font-size: var(--fs-body); }
+  .page-sos .wm-missions { grid-template-columns: minmax(0, 1fr); }
+  .page-sos .wm-protocol__meta > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

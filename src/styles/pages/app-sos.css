@@ -1,0 +1,4 @@
+/* J-10 (`/app/sos`) — page-scoped; uses the shared shell in components/dashboard.css */
+.page-app-sos {
+  min-height: 100vh;
+}

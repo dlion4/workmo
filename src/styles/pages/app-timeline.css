@@ -1,0 +1,4 @@
+/* J-11 (`/app/timeline`) — page-scoped; uses the shared shell in components/dashboard.css */
+.page-app-timeline {
+  min-height: 100vh;
+}

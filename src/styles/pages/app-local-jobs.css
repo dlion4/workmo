@@ -1,0 +1,4 @@
+/* J-9 (`/app/local-jobs`) — page-scoped; uses the shared shell in components/dashboard.css */
+.page-app-local-jobs {
+  min-height: 100vh;
+}

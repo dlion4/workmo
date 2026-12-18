@@ -1,0 +1,564 @@
+/* ==========================================================================
+   WORKMO — SHARED COMPONENT LAYER (workmoMO.md §10)
+   Loaded once at app root. .wm-* primitives used by every page.
+   Tokens only — no raw hex, no !important.
+   ========================================================================== */
+
+/* ---- Base page scaffold ------------------------------------------------ */
+.wm-page {
+  background: var(--surface-0);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  min-height: 100vh;
+}
+.wm-page h1, .wm-page h2, .wm-page h3, .wm-page h4, .wm-page .wm-display {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+.wm-num, .wm-money {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+.wm-label {
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--text-label);
+}
+.wm-section { padding: var(--space-7) 0; }
+.wm-section--tight { padding: var(--space-6) 0; }
+
+/* ---- Buttons ------------------------------------------------------------ */
+.wm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--fs-body);
+  line-height: 1.2;
+  padding: 0.625rem 1.25rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+  white-space: nowrap;
+}
+.wm-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.wm-btn:active { transform: translateY(1px); }
+.wm-btn--primary {
+  background: var(--brand-primary);
+  color: var(--text-on-primary);
+  box-shadow: var(--shadow-1);
+}
+.wm-btn--primary:hover { background: #0F55BE; color: var(--text-on-primary); box-shadow: var(--shadow-2); }
+.wm-btn--accent {
+  background: var(--brand-accent);
+  color: var(--text-on-accent);
+  box-shadow: var(--shadow-1);
+}
+.wm-btn--accent:hover { background: #F5A400; color: var(--text-on-accent); box-shadow: var(--shadow-2); }
+.wm-btn--outline {
+  background: var(--surface-1);
+  color: var(--brand-primary);
+  border-color: var(--border-strong);
+}
+.wm-btn--outline:hover { background: var(--surface-2); color: var(--brand-primary); border-color: var(--brand-primary); }
+.wm-btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.wm-btn--ghost:hover { background: var(--surface-2); color: var(--text-primary); }
+.wm-btn--navy {
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+}
+.wm-btn--navy:hover { background: var(--sidebar-bg-2); color: var(--text-on-navy); }
+.wm-btn--sos {
+  background: var(--brand-sos);
+  color: #fff;
+  box-shadow: var(--glow-sos);
+}
+.wm-btn--sos:hover { background: #C81A40; color: #fff; }
+.wm-btn--sm { padding: 0.375rem 0.875rem; font-size: var(--fs-sm); border-radius: var(--radius-sm); }
+.wm-btn--lg { padding: 0.875rem 1.75rem; font-size: 1rem; border-radius: var(--radius-md); }
+.wm-btn--block { width: 100%; }
+.wm-btn[disabled], .wm-btn.wm-btn--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---- Cards -------------------------------------------------------------- */
+.wm-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  padding: var(--space-5);
+  height: 100%;
+}
+.wm-hover-lift {
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
+}
+.wm-hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+  border-color: rgba(21, 101, 216, 0.35);
+}
+
+/* ---- Chips / badges ------------------------------------------------------ */
+.wm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.wm-chip .bi { font-size: 0.8em; }
+.wm-chip--dot::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+/* palette chips — color from token, tinted bg via color-mix */
+.wm-chip--region-gulf     { color: color-mix(in srgb, var(--region-gulf) 56%, var(--text-primary));     background: color-mix(in srgb, var(--region-gulf) 10%, var(--surface-1)); }
+.wm-chip--region-europe   { color: color-mix(in srgb, var(--region-europe) 56%, var(--text-primary));   background: color-mix(in srgb, var(--region-europe) 10%, var(--surface-1)); }
+.wm-chip--region-usa      { color: color-mix(in srgb, var(--region-usa) 56%, var(--text-primary));      background: color-mix(in srgb, var(--region-usa) 10%, var(--surface-1)); }
+.wm-chip--region-japan    { color: color-mix(in srgb, var(--region-japan) 56%, var(--text-primary));    background: color-mix(in srgb, var(--region-japan) 10%, var(--surface-1)); }
+.wm-chip--region-canada   { color: color-mix(in srgb, var(--region-canada) 56%, var(--text-primary));   background: color-mix(in srgb, var(--region-canada) 10%, var(--surface-1)); }
+.wm-chip--region-uk       { color: color-mix(in srgb, var(--region-uk) 56%, var(--text-primary));       background: color-mix(in srgb, var(--region-uk) 10%, var(--surface-1)); }
+.wm-chip--region-australia{ color: color-mix(in srgb, var(--region-australia) 56%, var(--text-primary));background: color-mix(in srgb, var(--region-australia) 10%, var(--surface-1)); }
+.wm-chip--region-local    { color: color-mix(in srgb, var(--region-local) 56%, var(--text-primary));    background: color-mix(in srgb, var(--region-local) 10%, var(--surface-1)); }
+.wm-chip--region-other    { color: color-mix(in srgb, var(--region-other) 56%, var(--text-primary));    background: color-mix(in srgb, var(--region-other) 10%, var(--surface-1)); }
+
+.wm-chip--sector-domestic    { color: color-mix(in srgb, var(--sector-domestic) 56%, var(--text-primary));    background: color-mix(in srgb, var(--sector-domestic) 10%, var(--surface-1)); }
+.wm-chip--sector-construction{ color: color-mix(in srgb, var(--sector-construction) 56%, var(--text-primary));background: color-mix(in srgb, var(--sector-construction) 10%, var(--surface-1)); }
+.wm-chip--sector-hospitality { color: color-mix(in srgb, var(--sector-hospitality) 56%, var(--text-primary)); background: color-mix(in srgb, var(--sector-hospitality) 10%, var(--surface-1)); }
+.wm-chip--sector-healthcare  { color: color-mix(in srgb, var(--sector-healthcare) 56%, var(--text-primary));  background: color-mix(in srgb, var(--sector-healthcare) 10%, var(--surface-1)); }
+.wm-chip--sector-driver      { color: color-mix(in srgb, var(--sector-driver) 56%, var(--text-primary));      background: color-mix(in srgb, var(--sector-driver) 10%, var(--surface-1)); }
+.wm-chip--sector-security    { color: color-mix(in srgb, var(--sector-security) 56%, var(--text-primary));    background: color-mix(in srgb, var(--sector-security) 10%, var(--surface-1)); }
+.wm-chip--sector-factory     { color: color-mix(in srgb, var(--sector-factory) 56%, var(--text-primary));     background: color-mix(in srgb, var(--sector-factory) 10%, var(--surface-1)); }
+.wm-chip--sector-agriculture { color: color-mix(in srgb, var(--sector-agriculture) 56%, var(--text-primary)); background: color-mix(in srgb, var(--sector-agriculture) 10%, var(--surface-1)); }
+.wm-chip--sector-it          { color: color-mix(in srgb, var(--sector-it) 56%, var(--text-primary));          background: color-mix(in srgb, var(--sector-it) 10%, var(--surface-1)); }
+.wm-chip--sector-engineering { color: color-mix(in srgb, var(--sector-engineering) 56%, var(--text-primary)); background: color-mix(in srgb, var(--sector-engineering) 10%, var(--surface-1)); }
+.wm-chip--sector-sales       { color: color-mix(in srgb, var(--sector-sales) 56%, var(--text-primary));       background: color-mix(in srgb, var(--sector-sales) 10%, var(--surface-1)); }
+.wm-chip--sector-teaching    { color: color-mix(in srgb, var(--sector-teaching) 56%, var(--text-primary));    background: color-mix(in srgb, var(--sector-teaching) 10%, var(--surface-1)); }
+
+.wm-chip--contract-total-cover   { color: #8A5A00; background: color-mix(in srgb, var(--contract-total-cover) 16%, var(--surface-1)); }
+.wm-chip--contract-half-half     { color: color-mix(in srgb, var(--contract-half-half) 56%, var(--text-primary));   background: color-mix(in srgb, var(--contract-half-half) 10%, var(--surface-1)); }
+.wm-chip--contract-customizable  { color: color-mix(in srgb, var(--contract-customizable) 56%, var(--text-primary));background: color-mix(in srgb, var(--contract-customizable) 12%, var(--surface-1)); }
+.wm-chip--contract-user-covers   { color: color-mix(in srgb, var(--contract-user-covers) 56%, var(--text-primary)); background: color-mix(in srgb, var(--contract-user-covers) 10%, var(--surface-1)); }
+.wm-chip--contract-sponsored     { color: color-mix(in srgb, var(--contract-sponsored) 56%, var(--text-primary));   background: color-mix(in srgb, var(--contract-sponsored) 10%, var(--surface-1)); }
+.wm-chip--contract-endowment     { color: color-mix(in srgb, var(--contract-endowment) 56%, var(--text-primary));   background: color-mix(in srgb, var(--contract-endowment) 10%, var(--surface-1)); }
+.wm-chip--contract-local-first   { color: color-mix(in srgb, var(--contract-local-first) 56%, var(--text-primary)); background: color-mix(in srgb, var(--contract-local-first) 10%, var(--surface-1)); }
+
+.wm-chip--app-saved      { color: color-mix(in srgb, var(--app-saved) 56%, var(--text-primary));      background: color-mix(in srgb, var(--app-saved) 12%, var(--surface-1)); }
+.wm-chip--app-contracted { color: color-mix(in srgb, var(--app-contracted) 56%, var(--text-primary)); background: color-mix(in srgb, var(--app-contracted) 12%, var(--surface-1)); }
+.wm-chip--app-applied    { color: color-mix(in srgb, var(--app-applied) 56%, var(--text-primary));    background: color-mix(in srgb, var(--app-applied) 12%, var(--surface-1)); }
+.wm-chip--app-verifying  { color: color-mix(in srgb, var(--app-verifying) 56%, var(--text-primary));  background: color-mix(in srgb, var(--app-verifying) 14%, var(--surface-1)); }
+.wm-chip--app-approved   { color: color-mix(in srgb, var(--app-approved) 56%, var(--text-primary));   background: color-mix(in srgb, var(--app-approved) 12%, var(--surface-1)); }
+.wm-chip--app-secured    { color: color-mix(in srgb, var(--app-secured) 56%, var(--text-primary));    background: color-mix(in srgb, var(--app-secured) 10%, var(--surface-1)); }
+.wm-chip--app-abroad     { color: color-mix(in srgb, var(--app-abroad) 56%, var(--text-primary));     background: color-mix(in srgb, var(--app-abroad) 10%, var(--surface-1)); }
+.wm-chip--app-working    { color: color-mix(in srgb, var(--app-working) 56%, var(--text-primary));    background: color-mix(in srgb, var(--app-working) 12%, var(--surface-1)); }
+.wm-chip--app-repaying   { color: #8A5A00;               background: color-mix(in srgb, var(--app-repaying) 16%, var(--surface-1)); }
+.wm-chip--app-completed  { color: color-mix(in srgb, var(--app-completed) 56%, var(--text-primary));  background: color-mix(in srgb, var(--app-completed) 12%, var(--surface-1)); }
+.wm-chip--app-rejected   { color: color-mix(in srgb, var(--app-rejected) 56%, var(--text-primary));   background: color-mix(in srgb, var(--app-rejected) 10%, var(--surface-1)); }
+.wm-chip--app-frozen     { color: color-mix(in srgb, var(--app-frozen) 56%, var(--text-primary));     background: color-mix(in srgb, var(--app-frozen) 12%, var(--surface-1)); }
+
+.wm-chip--ok    { color: color-mix(in srgb, var(--brand-success) 56%, var(--text-primary)); background: color-mix(in srgb, var(--brand-success) 12%, var(--surface-1)); }
+.wm-chip--warn  { color: #B45309;               background: color-mix(in srgb, var(--brand-warning) 14%, var(--surface-1)); }
+.wm-chip--bad   { color: color-mix(in srgb, var(--brand-danger) 56%, var(--text-primary));  background: color-mix(in srgb, var(--brand-danger) 10%, var(--surface-1)); }
+.wm-chip--info  { color: color-mix(in srgb, var(--brand-info) 56%, var(--text-primary));    background: color-mix(in srgb, var(--brand-info) 10%, var(--surface-1)); }
+.wm-chip--sos   { color: color-mix(in srgb, var(--brand-sos) 56%, var(--text-primary));     background: color-mix(in srgb, var(--brand-sos) 10%, var(--surface-1)); }
+
+/* SIMULATED badge — marks Phase-1 inert integrations (never a fake "Sent") */
+.wm-chip--simulated {
+  color: color-mix(in srgb, var(--brand-purple) 56%, var(--text-primary));
+  background: color-mix(in srgb, var(--brand-purple) 10%, var(--surface-1));
+  border-style: dashed;
+}
+
+/* ---- Checklist (icon + text list) — shared by H-4 services, H-6 contracts,
+       H-10 SOS fund tiers ------------------------------------------------------- */
+.wm-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+.wm-checklist li { display: flex; align-items: flex-start; }
+.wm-checklist .bi { color: var(--brand-secondary); margin-top: 3px; flex: none; }
+
+/* ---- Avatar -------------------------------------------------------------- */
+.wm-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  font-family: var(--font-display);
+  background: var(--surface-3);
+  color: var(--text-secondary);
+  border: 2px solid var(--surface-1);
+  flex: none;
+}
+.wm-avatar--primary { background: color-mix(in srgb, var(--brand-primary) 14%, var(--surface-1)); color: color-mix(in srgb, var(--brand-primary) 80%, var(--text-primary)); }
+.wm-avatar--accent  { background: color-mix(in srgb, var(--brand-accent) 20%, var(--surface-1)); color: #8A5A00; }
+.wm-avatar--sos     { background: color-mix(in srgb, var(--brand-sos) 12%, var(--surface-1)); color: color-mix(in srgb, var(--brand-sos) 75%, var(--text-primary)); }
+
+/* ---- Motion: reveal on scroll -------------------------------------------- */
+.wm-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--wm-stagger, 0ms);
+  will-change: opacity, transform;
+}
+.wm-reveal--in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Live pulse dot ------------------------------------------------------- */
+.wm-pulse {
+  position: relative;
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--brand-warning);
+  flex: none;
+}
+.wm-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  color: inherit;
+  opacity: 0;
+  animation: wm-pulse-ring 1.4s var(--ease-out) infinite;
+}
+@keyframes wm-pulse-ring {
+  0%   { transform: scale(0.5); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* ---- Signature flashes on key deltas -------------------------------------- */
+@keyframes wm-flash-posted   { from { background-color: var(--flash-posted-bg); }   to { background-color: transparent; } }
+@keyframes wm-flash-received { from { background-color: var(--flash-received-bg); } to { background-color: transparent; } }
+@keyframes wm-flash-overdue  { from { background-color: var(--flash-overdue-bg); }  to { background-color: transparent; } }
+@keyframes wm-flash-approved { from { background-color: var(--flash-approved-bg); } to { background-color: transparent; } }
+.wm-flash-posted   { animation: wm-flash-posted   var(--flash-dur) var(--ease-out); }
+.wm-flash-received { animation: wm-flash-received var(--flash-dur) var(--ease-out); }
+.wm-flash-overdue  { animation: wm-flash-overdue  var(--flash-dur) var(--ease-out); }
+.wm-flash-approved { animation: wm-flash-approved var(--flash-dur) var(--ease-out); }
+
+/* ---- Toast stack (bottom-end, slide-in, 4s auto-hide, max 4) -------------- */
+.wm-toast-stack {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.wm-toast {
+  pointer-events: auto;
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-3);
+  padding: var(--space-3) var(--space-4);
+  animation: wm-toast-in var(--dur-base) var(--ease-out);
+}
+.wm-toast--ok    { border-left-color: var(--brand-success); }
+.wm-toast--warn  { border-left-color: var(--brand-warning); }
+.wm-toast--bad   { border-left-color: var(--brand-danger); }
+.wm-toast--sos   { border-left-color: var(--brand-sos); }
+.wm-toast--sim   { border-left-color: var(--brand-purple); }
+.wm-toast__title { font-weight: 700; font-size: var(--fs-body); color: var(--text-primary); }
+.wm-toast__body  { font-size: var(--fs-sm); color: var(--text-secondary); line-height: var(--lh-normal); }
+.wm-toast__close {
+  border: 0; background: transparent; color: var(--text-label);
+  padding: 0; line-height: 1; cursor: pointer; font-size: 1rem;
+}
+.wm-toast__close:hover { color: var(--text-primary); }
+@keyframes wm-toast-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---- Modal (React-driven, Bootstrap-flavored) ------------------------------ */
+.wm-modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 37, 64, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: var(--z-modal-bg);
+  animation: wm-fade-in var(--dur-base) var(--ease-out);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 6vh var(--space-4) var(--space-6);
+}
+.wm-modal {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-3);
+  width: 100%;
+  max-width: 560px;
+  z-index: var(--z-modal);
+  animation: wm-modal-in var(--dur-base) var(--ease-out);
+}
+.wm-modal--wide { max-width: 720px; }
+.wm-modal__head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) 0;
+}
+.wm-modal__body { padding: var(--space-4) var(--space-5); }
+.wm-modal__foot {
+  display: flex; justify-content: flex-end; gap: var(--space-2); flex-wrap: wrap;
+  padding: 0 var(--space-5) var(--space-5);
+}
+@keyframes wm-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wm-modal-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---- Skeleton -------------------------------------------------------------- */
+.wm-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+}
+.wm-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: wm-shimmer 1.2s infinite;
+}
+@keyframes wm-shimmer { to { transform: translateX(100%); } }
+
+/* ---- Focus visibility everywhere ------------------------------------------ */
+.wm-page a:focus-visible,
+.wm-page button:focus-visible,
+.wm-page input:focus-visible,
+.wm-page select:focus-visible,
+.wm-page textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+/* ---- Tiny utility ------------------------------------------------------------- */
+.wm-page .min-w-0 { min-width: 0; }
+
+/* ---- Filter chips (FilterBar, §10) ------------------------------------------- */
+.wm-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.wm-filter__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
+}
+.wm-filter__btn:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
+.wm-filter__btn.is-active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--text-on-primary);
+}
+.wm-filter__count {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  line-height: 18px;
+  text-align: center;
+}
+.wm-filter__btn.is-active .wm-filter__count {
+  background: var(--surface-1);
+  color: var(--brand-primary);
+}
+
+/* ---- Segmented control (view toggles) ------------------------------------------ */
+.wm-seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+}
+.wm-seg button {
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.wm-seg button:hover { color: var(--brand-primary); }
+.wm-seg button.is-active {
+  background: var(--surface-1);
+  color: var(--brand-primary);
+  box-shadow: var(--shadow-1);
+}
+
+/* ---- Rating stars ----------------------------------------------------------------- */
+.wm-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  color: var(--brand-accent);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.wm-stars .wm-num {
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+/* ---- Entrance: CSS-only fadeSlideUp (visible on first paint, no JS) ------- */
+@keyframes wm-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.wm-enter {
+  animation: wm-enter 500ms var(--ease-out) both;
+  animation-delay: var(--wm-enter-delay, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-enter { animation: none; }
+}
+
+/* ---- prefers-reduced-motion: snap everything, no glow/parallax/flash ------- */
+@media (prefers-reduced-motion: reduce) {
+  .wm-reveal { opacity: 1; transform: none; transition: none; }
+  .wm-hover-lift:hover { transform: none; }
+  .wm-pulse::after { animation: none; opacity: 0; }
+  .wm-toast, .wm-modal, .wm-modal-bg { animation-duration: 1ms; }
+  .wm-skeleton::after { animation: none; }
+  .wm-flash-posted, .wm-flash-received, .wm-flash-overdue, .wm-flash-approved { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+/* ---- Sheet (right drawer) --------------------------------------------------- */
+.wm-sheet-bg {
+  position: fixed; inset: 0; z-index: var(--z-modal-bg);
+  background: rgba(10, 37, 64, 0.42); backdrop-filter: blur(2px);
+  display: flex; justify-content: flex-end;
+  animation: wm-fade-in var(--dur-base) var(--ease-out);
+}
+.wm-sheet {
+  z-index: var(--z-modal); display: flex; flex-direction: column;
+  width: 100%; max-width: 520px; height: 100%; background: var(--surface-1);
+  border-left: 1px solid var(--border-subtle); box-shadow: var(--shadow-3);
+  animation: wm-sheet-in var(--dur-base) var(--ease-out);
+}
+.wm-sheet--sm { max-width: 400px; }
+.wm-sheet--lg { max-width: 680px; }
+.wm-sheet__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--border-subtle); }
+.wm-sheet__body { flex: 1; overflow-y: auto; padding: var(--space-4) var(--space-5); }
+.wm-sheet__foot { padding: var(--space-3) var(--space-5); border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: flex-end; background: var(--surface-1); }
+@keyframes wm-sheet-in { from { transform: translateX(28px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@media (max-width: 575.98px) {
+  .wm-sheet, .wm-sheet--sm, .wm-sheet--lg { max-width: 100%; }
+  .wm-sheet__head, .wm-sheet__body, .wm-sheet__foot { padding-left: var(--space-4); padding-right: var(--space-4); }
+}
+
+/* ---- Confirm icon --------------------------------------------------------- */
+.wm-confirm__icon {
+  width: 42px; height: 42px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1)); color: var(--brand-primary); font-size: 1.15rem;
+}
+.wm-confirm__icon.is-danger { background: color-mix(in srgb, var(--brand-sos) 12%, var(--surface-1)); color: var(--brand-sos); }
+
+/* ---- Wizard rail ----------------------------------------------------------- */
+.wm-wiz__rail { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.wm-wiz__rail li { flex: 1 1 0; min-width: 110px; }
+.wm-wiz__pill {
+  width: 100%; display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--surface-1);
+  color: var(--text-secondary); font-size: var(--fs-sm); font-weight: 600; cursor: pointer;
+}
+.wm-wiz__pill:disabled { opacity: 0.55; cursor: not-allowed; }
+.wm-wiz__pill:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.wm-wiz__rail li.is-current .wm-wiz__pill { border-color: var(--brand-primary); color: var(--text-primary); background: color-mix(in srgb, var(--brand-primary) 6%, var(--surface-1)); }
+.wm-wiz__rail li.is-done .wm-wiz__pill { color: var(--text-primary); }
+.wm-wiz__dot { width: 24px; height: 24px; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--text-secondary); font-size: var(--fs-label); font-weight: 700; }
+.wm-wiz__rail li.is-current .wm-wiz__dot { background: var(--brand-primary); color: var(--text-on-primary); }
+.wm-wiz__rail li.is-done .wm-wiz__dot { background: var(--brand-secondary); color: var(--text-on-primary); }
+.wm-wiz__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wm-wiz__count { color: var(--text-secondary); font-size: var(--fs-sm); font-weight: 600; }
+@media (max-width: 575.98px) {
+  .wm-wiz__rail li { flex: 1 1 100%; }
+  .wm-wiz__label { white-space: normal; }
+}

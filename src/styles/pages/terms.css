@@ -1,0 +1,121 @@
+/* ==========================================================================
+   H-8 Terms (`/terms`) — page-scoped. Every selector under .page-terms.
+   Tokens only. Shared: DataTable, .wm-card, .wm-btn.
+   ========================================================================== */
+
+.page-terms { overflow-x: clip; }
+.page-terms section[id] { scroll-margin-top: 96px; }
+
+/* ---- S1 header ------------------------------------------------------------ */
+.page-terms .wm-tm-head { padding: var(--space-6) 0 var(--space-5); }
+.page-terms .wm-tm-head__title {
+  font-size: clamp(1.9rem, 4.2vw, var(--fs-h1));
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  max-width: 760px;
+  margin-bottom: var(--space-4);
+}
+.page-terms .wm-tm-head__sub {
+  font-size: 1.0625rem;
+  line-height: var(--lh-relaxed);
+  color: var(--text-secondary);
+  max-width: 680px;
+  margin-bottom: var(--space-4);
+}
+
+/* ---- layout: sticky TOC + body ---------------------------------------------- */
+.page-terms .wm-tm-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-bottom: var(--space-7);
+}
+.page-terms .wm-tm-toc {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+.page-terms .wm-tm-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  counter-reset: toc;
+}
+.page-terms .wm-tm-toc a {
+  display: block;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid transparent;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.page-terms .wm-tm-toc a:hover { background: var(--surface-2); color: var(--text-primary); }
+.page-terms .wm-tm-toc a.is-active {
+  background: color-mix(in srgb, var(--brand-primary) 8%, var(--surface-1));
+  color: var(--brand-primary);
+  border-left-color: var(--brand-primary);
+  font-weight: 600;
+}
+
+/* ---- sections ----------------------------------------------------------------- */
+.page-terms .wm-tm-sec { padding: var(--space-5) 0; border-top: 1px solid var(--border-subtle); }
+.page-terms .wm-tm-sec:first-child { border-top: 0; padding-top: 0; }
+.page-terms .wm-tm-clauses { display: flex; flex-direction: column; gap: var(--space-4); }
+.page-terms .wm-tm-clause {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.page-terms .wm-tm-clause__num {
+  font-weight: 700;
+  color: var(--brand-primary);
+  font-size: var(--fs-sm);
+  padding-top: 3px;
+}
+
+/* ---- S8 accept ------------------------------------------------------------------ */
+.page-terms .wm-tm-accept { border-top: 4px solid var(--brand-primary); }
+.page-terms .wm-tm-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.page-terms .wm-tm-check .form-check-input { margin-top: 4px; flex: none; }
+.page-terms .wm-tm-check span { font-size: var(--fs-body); }
+
+/* ---- responsive ---------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .page-terms .wm-tm-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .page-terms .wm-tm-toc {
+    position: static;
+    max-height: none;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: var(--space-2);
+    padding-bottom: var(--space-2);
+  }
+  .page-terms .wm-tm-toc .wm-label { display: none; }
+  .page-terms .wm-tm-toc ol { flex-direction: row; gap: var(--space-2); }
+  .page-terms .wm-tm-toc a { white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; }
+  .page-terms .wm-tm-toc a.is-active { border-bottom-color: var(--brand-primary); }
+}
+@media (max-width: 575.98px) {
+  .page-terms .wm-tm-head__sub { font-size: var(--fs-body); }
+  .page-terms .wm-tm-clause { grid-template-columns: 40px minmax(0, 1fr); }
+}

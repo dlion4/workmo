@@ -1,0 +1,221 @@
+/* ==========================================================================
+   WORKMO — shared auth shell (A-1..A-8): top bar, step indicator, navy aside.
+   Scoped under .page-auth. Tokens only.
+   ========================================================================== */
+
+/* ---- auth shell (shared by A-1..A-8) -------------------------------------- */
+.page-auth { background: var(--surface-0); min-height: 100vh; display: flex; flex-direction: column; }
+.page-auth .wm-auth-top {
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.page-auth .wm-auth-title {
+  font-size: clamp(1.6rem, 3.4vw, var(--fs-h1));
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  margin: var(--space-4) 0 var(--space-2);
+}
+.page-auth .wm-auth-sub {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-4);
+  max-width: 560px;
+}
+.page-auth .wm-auth-foot {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+/* step indicator */
+.page-auth .wm-steps-auth {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+.page-auth .wm-steps-auth li {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 88px;
+}
+.page-auth .wm-steps-auth__dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex: none;
+}
+.page-auth .wm-steps-auth li.is-current .wm-steps-auth__dot {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--text-on-primary);
+  box-shadow: var(--focus-ring);
+}
+.page-auth .wm-steps-auth li.is-done .wm-steps-auth__dot {
+  background: var(--brand-secondary);
+  border-color: var(--brand-secondary);
+  color: var(--text-on-primary);
+}
+.page-auth .wm-steps-auth__label {
+  margin-left: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.page-auth .wm-steps-auth li.is-current .wm-steps-auth__label { color: var(--text-primary); }
+.page-auth .wm-steps-auth__line {
+  flex: 1;
+  height: 2px;
+  margin: 0 var(--space-2);
+  background: var(--surface-3);
+  min-width: 12px;
+}
+.page-auth .wm-steps-auth li.is-done .wm-steps-auth__line { background: var(--brand-secondary); }
+
+/* navy trust aside */
+.page-auth .wm-auth-aside {
+  position: sticky;
+  top: 24px;
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-3);
+}
+.page-auth .wm-auth-aside h2 { color: var(--text-on-navy); }
+.page-auth .wm-auth-aside p {
+  color: var(--text-on-navy-muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  margin: var(--space-3) 0 var(--space-4);
+}
+.page-auth .wm-auth-aside ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.page-auth .wm-auth-aside li { display: flex; gap: var(--space-3); font-size: var(--fs-sm); color: var(--text-on-navy); }
+.page-auth .wm-auth-aside li > div > div:last-child { color: var(--text-on-navy-muted); margin-top: 2px; }
+.page-auth .wm-auth-aside__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 176, 32, 0.16);
+  color: var(--brand-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex: none;
+}
+.page-auth .wm-auth-aside__foot {
+  margin-top: var(--space-5);
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-on-navy-muted);
+  font-size: var(--fs-sm);
+}
+
+
+/* shared toggle row (remember device, onboarding switches, dashboard tour) */
+.page-auth .wm-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+}
+.page-auth .wm-toggle .form-check-input { margin-top: 3px; flex: none; }
+.page-auth .wm-toggle:focus-within { box-shadow: var(--focus-ring); }
+
+/* shared legal / support footer links */
+.page-auth .wm-auth-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+}
+.page-auth .wm-auth-legal a { color: var(--text-secondary); text-decoration: none; }
+.page-auth .wm-auth-legal a:hover { color: var(--brand-primary); text-decoration: underline; }
+
+/* ---- OTPInput (A-7, A-8, wallet confirms) ---------------------------------- */
+.page-auth .wm-otp {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.page-auth .wm-otp__box {
+  width: 48px;
+  height: 56px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  caret-color: var(--brand-primary);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.page-auth .wm-otp__box:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+.page-auth .wm-otp.is-invalid .wm-otp__box { border-color: var(--brand-danger); background: color-mix(in srgb, var(--brand-danger) 6%, var(--surface-1)); }
+.page-auth .wm-otp__box:disabled { background: var(--surface-2); color: var(--text-label); }
+@media (max-width: 575.98px) {
+  .page-auth .wm-otp__box { width: 42px; height: 50px; font-size: 1.3rem; }
+}
+
+/* ---- WalletPinPad ------------------------------------------------------------- */
+.page-auth .wm-pinpad { display: flex; flex-direction: column; gap: var(--space-3); }
+.page-auth .wm-pinpad__keys {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  gap: var(--space-2);
+  justify-content: start;
+}
+.page-auth .wm-pinpad__key {
+  height: 52px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-instant) var(--ease-out);
+}
+.page-auth .wm-pinpad__key:hover:not(:disabled) { border-color: var(--brand-primary); background: var(--surface-2); }
+.page-auth .wm-pinpad__key:active:not(:disabled) { transform: scale(0.96); }
+.page-auth .wm-pinpad__key:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.page-auth .wm-pinpad__key:disabled { opacity: 0.5; cursor: not-allowed; }
+.page-auth .wm-pinpad__key--fn { background: var(--surface-2); font-size: 1.1rem; color: var(--text-secondary); }
+@media (max-width: 575.98px) {
+  .page-auth .wm-pinpad__keys { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 260px; }
+}

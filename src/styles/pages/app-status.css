@@ -1,0 +1,24 @@
+/* ==========================================================================
+   J-6 Application & Repayment Status (`/app/status`) — page-scoped.
+   Tokens only. All styles scoped under .page-app-status.
+   ========================================================================== */
+
+.page-app-status {
+  overflow-x: clip;
+}
+
+.page-app-status .wm-status-dash {
+  font-family: var(--font-sans);
+}
+
+.page-app-status .cursor-pointer {
+  cursor: pointer;
+}
+
+.page-app-status .transition {
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.page-app-status .card:hover {
+  border-color: var(--brand-primary);
+}

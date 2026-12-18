@@ -1,0 +1,5 @@
+/* H-9 Policies (`/policies`) — stub stylesheet, scoped under .page-policies */
+.page-policies {
+  background: var(--surface-0);
+  min-height: 100vh;
+}

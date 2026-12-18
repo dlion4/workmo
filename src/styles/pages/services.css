@@ -1,0 +1,300 @@
+/* ==========================================================================
+   H-4 Services (`/services`) — page-scoped stylesheet. Every selector under
+   .page-services. Tokens only — no hex, no !important. Shared primitives
+   (.wm-band, .wm-cta, .wm-seg, DataTable, .wm-enter) live in components/.
+   ========================================================================== */
+
+.page-services {
+  overflow-x: clip;
+}
+.page-services section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* ---- S1 header ------------------------------------------------------------ */
+.page-services .wm-svc-head {
+  padding: var(--space-6) 0 var(--space-6);
+}
+.page-services .wm-svc-head__title {
+  font-size: clamp(1.9rem, 4.2vw, var(--fs-h1));
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  max-width: 760px;
+  margin-bottom: var(--space-4);
+}
+.page-services .wm-svc-head__sub {
+  font-size: 1.0625rem;
+  line-height: var(--lh-relaxed);
+  color: var(--text-secondary);
+  max-width: 640px;
+  margin-bottom: var(--space-5);
+}
+.page-services .wm-svc-head__card {
+  padding: var(--space-5);
+}
+.page-services .wm-svc-chain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.page-services .wm-svc-chain li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+.page-services .wm-svc-chain__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.page-services .wm-svc-fact {
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  height: 100%;
+}
+.page-services .wm-svc-fact__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-kpi-sm);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.page-services .wm-svc-fact__label {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+/* ---- S2 service grid ------------------------------------------------------- */
+.page-services .wm-svc__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand-accent) 16%, var(--surface-1));
+  color: var(--text-on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex: none;
+}
+.page-services .wm-svc__eta {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+}
+.page-services .wm-svc__eta .bi {
+  color: var(--brand-primary);
+}
+
+/* ---- S3 training track ----------------------------------------------------- */
+.page-services .wm-train__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1));
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex: none;
+}
+.page-services .wm-train__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--text-secondary);
+}
+.page-services .wm-cohorts {
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.page-services .wm-cohort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--surface-1);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+}
+.page-services .wm-seats {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.page-services .wm-seats > span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary);
+  transition: width var(--dur-slow) var(--ease-out);
+}
+
+/* ---- S4 document pipeline (os-draw flow) ------------------------------------ */
+.page-services .wm-flow-wrap {
+  position: relative;
+}
+.page-services .wm-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  position: relative;
+  z-index: 1;
+}
+@media (min-width: 1200px) {
+  .page-services .wm-flow {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (max-width: 575.98px) {
+  .page-services .wm-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.page-services .wm-flow__step {
+  min-width: 0;
+}
+.page-services .wm-flow__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-top: 3px solid var(--brand-primary);
+}
+.page-services .wm-flow__step:nth-child(4) .wm-flow__card,
+.page-services .wm-flow__step:nth-child(6) .wm-flow__card {
+  border-top-color: var(--brand-secondary);
+}
+.page-services .wm-flow__num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  color: var(--text-on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+.page-services .wm-flow__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1));
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+/* the os-draw rail: draws left → right once the flow scrolls into view */
+.page-services .wm-flow__line {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+  opacity: 0.45;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 900ms var(--ease-out);
+  z-index: 0;
+  pointer-events: none;
+}
+.page-services .wm-reveal--in .wm-flow__line {
+  transform: scaleX(1);
+}
+@media (max-width: 1199.98px) {
+  .page-services .wm-flow__line { display: none; }
+}
+
+/* ---- S4 region checklist ----------------------------------------------------- */
+.page-services .wm-check-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-4);
+}
+.page-services .wm-check-grid li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+}
+.page-services .wm-check-grid .bi {
+  color: var(--brand-secondary);
+  font-size: 1rem;
+  margin-top: 1px;
+  flex: none;
+}
+.page-services .wm-region__lead {
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  height: 100%;
+}
+@media (max-width: 575.98px) {
+  .page-services .wm-check-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- S6 service levels --------------------------------------------------------- */
+.page-services .wm-tier__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1));
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+.page-services .wm-tier--featured {
+  border-color: var(--brand-accent);
+  box-shadow: var(--glow-gold);
+}
+.page-services .wm-tier__price {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  font-size: var(--fs-kpi-sm);
+}
+
+/* ---- responsive ----------------------------------------------------------------- */
+@media (max-width: 575.98px) {
+  .page-services .wm-svc-head__sub { font-size: var(--fs-body); }
+  .page-services .wm-cohort { flex-wrap: wrap; }
+}

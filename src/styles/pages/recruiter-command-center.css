@@ -1,0 +1,5 @@
+/* dashboard stub — scoped under .page-recruiter-command-center (opens in a later build step) */
+.page-recruiter-command-center {
+  background: var(--surface-0);
+  min-height: 100vh;
+}

@@ -1,0 +1,4 @@
+/* J-13 (`/app/support`) — page-scoped; uses the shared shell in components/dashboard.css */
+.page-app-support {
+  min-height: 100vh;
+}

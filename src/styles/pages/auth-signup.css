@@ -1,0 +1,115 @@
+/* ==========================================================================
+   A-1 Sign Up (`/auth/signup`) — page-scoped. Signup-specific bits only;
+   the shared auth shell (.page-auth) lives in styles/components/auth.css.
+   Tokens only.
+   ========================================================================== */
+
+/* ---- signup form ------------------------------------------------------------- */
+.page-auth-signup .wm-signup-form { padding: var(--space-5); }
+.page-auth-signup .wm-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  font-family: var(--font-display);
+  margin-bottom: var(--space-3);
+  padding: 0;
+  width: 100%;
+}
+.page-auth-signup .wm-legend__num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  color: var(--text-on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-sm);
+  flex: none;
+}
+.page-auth-signup fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-4);
+}
+.page-auth-signup fieldset:first-of-type { border-top: 0; padding-top: 0; }
+.page-auth-signup .form-label { margin-bottom: 0.35rem; font-size: var(--fs-sm); }
+.page-auth-signup .form-control:focus,
+.page-auth-signup .form-select:focus { box-shadow: var(--focus-ring); border-color: var(--brand-primary); }
+
+/* context chips from the URL */
+.page-auth-signup .wm-signup-ctx {
+  background: color-mix(in srgb, var(--brand-primary) 6%, var(--surface-1));
+  border: 1px dashed color-mix(in srgb, var(--brand-primary) 40%, transparent);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+/* intent radio cards */
+.page-auth-signup .wm-intent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  cursor: pointer;
+  height: 100%;
+  background: var(--surface-1);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.page-auth-signup .wm-intent:hover { border-color: var(--brand-primary); }
+.page-auth-signup .wm-intent.is-on {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+  background: color-mix(in srgb, var(--brand-primary) 5%, var(--surface-1));
+}
+.page-auth-signup .wm-intent__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+.page-auth-signup .wm-intent.is-on .wm-intent__icon { background: var(--brand-primary); color: var(--text-on-primary); }
+
+/* password rules */
+.page-auth-signup .wm-pw-rules {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--text-label);
+}
+.page-auth-signup .wm-pw-rules li.is-ok { color: var(--brand-success); }
+
+/* consent rows */
+.page-auth-signup .wm-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+}
+.page-auth-signup .wm-consent .form-check-input { margin-top: 3px; flex: none; }
+.page-auth-signup .wm-consent a { color: var(--brand-primary); }
+
+@media (max-width: 575.98px) {
+  .page-auth-signup .wm-signup-form { padding: var(--space-4); }
+  .page-auth .wm-steps-auth__label { display: none; }
+}

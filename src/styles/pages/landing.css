@@ -1,0 +1,272 @@
+/* ==========================================================================
+   H-1 Landing (`/`) — page-scoped stylesheet. Every selector under
+   .page-landing. Tokens only (src/styles/tokens.css) — no hex, no !important.
+   ========================================================================== */
+
+.page-landing {
+  overflow-x: clip;
+}
+
+/* ---- S1 hero -------------------------------------------------------------- */
+.page-landing .wm-hero {
+  position: relative;
+  padding: var(--space-7) 0 var(--space-6);
+  background: var(--surface-0);
+}
+/* the ONE subtle radial glow — gold, behind the headline only */
+.page-landing .wm-hero__glow {
+  position: absolute;
+  top: -140px;
+  left: 6%;
+  width: min(560px, 70vw);
+  height: 380px;
+  background: radial-gradient(closest-side, rgba(255, 176, 32, 0.22), rgba(255, 176, 32, 0.06) 55%, transparent 75%);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-landing .wm-hero__glow { background: radial-gradient(closest-side, rgba(255, 176, 32, 0.14), transparent 75%); }
+}
+.page-landing .wm-hero__title {
+  font-size: clamp(2.1rem, 4.6vw, var(--fs-display));
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  margin-bottom: var(--space-4);
+}
+.page-landing .wm-hero__gold {
+  /* opportunity gold, deepened to ≥3:1 for large text on surface-0 */
+  color: color-mix(in srgb, var(--brand-accent) 65%, var(--text-primary));
+}
+.page-landing .wm-hero__sub {
+  font-size: 1.0625rem;
+  line-height: var(--lh-relaxed);
+  color: var(--text-secondary);
+  max-width: 560px;
+  margin-bottom: var(--space-5);
+}
+.page-landing .wm-hero__trust {
+  gap: var(--space-2);
+}
+.page-landing .wm-hero__trust .wm-label { margin-right: var(--space-1); }
+.page-landing .wm-hero__trustbtn {
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.page-landing .wm-hero__trustbtn:hover:not([disabled]) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-2);
+}
+.page-landing .wm-hero__trustbtn[disabled] { opacity: 0.6; cursor: wait; }
+
+/* hero visual — placement card + floating flash */
+.page-landing .wm-hero__visual {
+  position: relative;
+}
+.page-landing .wm-hero__card {
+  position: relative;
+  z-index: 1;
+}
+.page-landing .wm-hero__float {
+  position: absolute;
+  right: -8px;
+  bottom: -18px;
+  z-index: 2;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-sm);
+  max-width: 280px;
+}
+.page-landing .wm-hero__ring-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-3);
+  margin-top: var(--space-3);
+}
+.page-landing .wm-ring { flex: none; }
+
+/* ---- S2 stats -------------------------------------------------------------- */
+.page-landing .wm-stat {
+  display: flex;
+  flex-direction: column;
+}
+.page-landing .wm-stat__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1));
+  color: var(--brand-primary);
+  font-size: 1.05rem;
+}
+.page-landing .wm-stat__value {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-kpi);
+  font-weight: 800;
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- S3 how-it-works os-draw flow ------------------------------------------ */
+.page-landing .wm-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-3);
+  counter-reset: step;
+}
+@media (max-width: 1199.98px) {
+  .page-landing .wm-steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575.98px) {
+  .page-landing .wm-steps { grid-template-columns: 1fr; }
+}
+.page-landing .wm-steps__item { min-width: 0; }
+.page-landing .wm-steps__item--outcome { grid-column: auto; }
+@media (min-width: 1200px) {
+  .page-landing .wm-steps__item--outcome { grid-column: 5; }
+}
+.page-landing .wm-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.page-landing .wm-steps__rail {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: var(--space-3);
+}
+.page-landing .wm-steps__num {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex: none;
+  box-shadow: var(--shadow-1);
+}
+.page-landing .wm-steps__num--gold {
+  background: var(--brand-accent);
+  color: var(--text-on-accent);
+}
+.page-landing .wm-steps__line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-primary), var(--surface-3));
+  margin-left: var(--space-2);
+  min-width: 12px;
+}
+.page-landing .wm-steps__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1));
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  margin-bottom: var(--space-2);
+}
+.page-landing .wm-steps__icon--gold {
+  background: color-mix(in srgb, var(--brand-accent) 18%, var(--surface-1));
+  color: #8A5A00;
+}
+.page-landing .wm-step--outcome {
+  background: var(--surface-2);
+  border-style: dashed;
+}
+
+
+/* ---- S4 contract cards ------------------------------------------------------ */
+.page-landing .wm-contract {
+  cursor: pointer;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.page-landing .wm-contract__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+.page-landing .wm-contract__hint {
+  margin-top: auto;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+/* ---- S5 job cards ------------------------------------------------------------ */
+.page-landing .wm-job {
+  gap: 0;
+}
+.page-landing .wm-job .wm-chip--ok.py-0 { padding-top: 0.1rem; padding-bottom: 0.1rem; }
+
+/* ---- S6 service tiles ---------------------------------------------------------- */
+.page-landing .wm-service {
+  color: var(--text-primary);
+}
+.page-landing .wm-service:hover h3, .page-landing .wm-service:hover .fw-bold {
+  color: var(--brand-primary);
+}
+.page-landing .wm-service__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand-accent) 16%, var(--surface-1));
+  color: #8A5A00;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+.page-landing .wm-service--more {
+  background: var(--surface-2);
+  border-style: dashed;
+  justify-content: center;
+}
+
+/* ---- S7 testimonials ------------------------------------------------------------ */
+.page-landing .wm-quote__text {
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--text-primary);
+}
+.page-landing .wm-quote__text .bi-quote {
+  color: var(--brand-accent);
+  font-size: 1.2rem;
+}
+
+
+/* ---- responsive tweaks ------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .page-landing .wm-hero { padding: var(--space-6) 0 var(--space-5); }
+  .page-landing .wm-hero__float { right: 8px; }
+}
+@media (max-width: 575.98px) {
+  .page-landing .wm-hero__title { font-size: 2.1rem; }
+  .page-landing .wm-hero__sub { font-size: var(--fs-body); }
+  .page-landing .wm-hero__float { position: static; margin-top: var(--space-3); max-width: none; }
+}

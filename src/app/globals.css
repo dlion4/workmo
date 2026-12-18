@@ -1,0 +1,27 @@
+/* WORKMO app shell — layer order: fonts → tokens → shared .wm-* components.
+   Bootstrap 5.3 itself is imported first in layout.tsx (before this file).
+   Page stylesheets (src/styles/pages/<page>.css) load after, per route. */
+@import "../styles/fonts.css";
+@import "../styles/tokens.css";
+@import "../styles/components/wm.css";
+@import "../styles/components/marketing.css";
+@import "../styles/components/data-table.css";
+@import "../styles/components/auth.css";
+@import "../styles/components/dashboard.css";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  background: var(--surface-0);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-accent) 30%, transparent);
+}

@@ -1,0 +1,42 @@
+/* ==========================================================================
+   A-7 Verify OTP (`/auth/verify-otp`) — page-scoped. Every selector under
+   .page-auth-verify-otp. Tokens only.
+   ========================================================================== */
+
+.page-auth-verify-otp .wm-otp-card { padding: var(--space-5); }
+.page-auth-verify-otp .wm-otp-trouble {
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+.page-auth-verify-otp .wm-otp-trouble ul { padding-left: 1.1rem; margin-bottom: 0; display: flex; flex-direction: column; gap: 4px; }
+.page-auth-verify-otp .wm-otp-trouble a { color: var(--brand-primary); }
+.page-auth-verify-otp .wm-linkbtn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--brand-primary);
+  text-decoration: underline;
+  font: inherit;
+  cursor: pointer;
+}
+.page-auth-verify-otp .wm-linkbtn:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+
+/* wrong-code shake (disabled under reduced motion) */
+@keyframes wm-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.page-auth-verify-otp .wm-shake { animation: wm-shake 420ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  .page-auth-verify-otp .wm-shake { animation: none; border-color: var(--brand-danger); }
+}
+
+@media (max-width: 575.98px) {
+  .page-auth-verify-otp .wm-otp-card { padding: var(--space-4); }
+}
