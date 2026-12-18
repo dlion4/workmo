@@ -618,7 +618,7 @@ export function FinanceWithdrawalsPage() {
                         <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fill: "var(--text-tertiary)", fontSize: 9 }} dy={9} />
                         <YAxis axisLine={false} tickLine={false} tick={{ fill: "var(--text-tertiary)", fontSize: 9 }} tickFormatter={(value: number) => `${Math.round(value / 1000)}k`} width={34} />
                         <Tooltip content={<TrendTooltip />} />
-                        <Area type="monotone" dataKey="amount" stroke="var(--brand-primary)" strokeWidth={2} fill="url(#wmWithdrawFill)" activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--surface-1)" }} isAnimationActive={!window.matchMedia("(prefers-reduced-motion: reduce)").matches} />
+                        <Area type="monotone" dataKey="amount" stroke="var(--brand-primary)" strokeWidth={2} fill="url(#wmWithdrawFill)" activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--surface-1)" }} isAnimationActive={typeof window === "undefined" || !window.matchMedia("(prefers-reduced-motion: reduce)").matches} />
                       </AreaChart>
                     </ResponsiveContainer>
                   </div>

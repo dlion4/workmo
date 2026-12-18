@@ -181,6 +181,18 @@
   --bs-body-bg: var(--surface-0);
   --bs-body-color: var(--text-primary);
 }
+/* The host app uses .wm-reveal for IntersectionObserver-driven sections.
+   Finance pages use that class for their own entry motion but do not run the
+   host observer, which left every section after the KPI row at opacity: 0.
+   Keep finance content visible regardless of host-level reveal state. */
+.wm-finance-scope .wm-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  visibility: visible !important;
+}
+
 :where(.wm-finance-scope) .wm-app-shell {
   min-height: 100vh;
   display: flex;
