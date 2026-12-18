@@ -1,0 +1,157 @@
+/* F-3 · Loan Repayment Plan & Calculator — scoped to .page-fin-repayment */
+
+:where(.wm-imported-dashboard) .page-fin-repayment {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+:where(.wm-imported-dashboard) .page-fin-repayment .wm-section {
+  scroll-margin-top: 84px;
+}
+
+:where(.wm-imported-dashboard) .page-fin-repayment .wm-kpi-row {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+:where(.wm-imported-dashboard) .page-fin-repayment .wm-kpi-value {
+  font-size: 1.375rem;
+}
+
+/* loan summary */
+:where(.wm-imported-dashboard) .page-fin-repayment .wm-repay-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--brand-primary);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--brand-primary) 3%, var(--surface-1));
+}
+
+:where(.wm-imported-dashboard) .page-fin-repayment .wm-repay-fact {
+  flex: 1 1 120px;
+  min-width: 108px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+}
+
+:where(.wm-imported-dashboard) .page-fin-repayment .wm-repay-summary-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+/* model cards */
+:where(.wm-imported-dashboard) .page-fin-repayment .wm-model-card {
+  height: 100%;
+  padding: var(--space-4);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  min-width: 0;
+}
+
+:where(.wm-imported-dashboard) .page-fin-repayment .wm-model-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+:where(.wm-imported-dashboard) .page-fin-repayment .wm-model-card--active {
+  border-color: var(--brand-primary);
+  box-shadow: inset 0 0 0 1px var(--brand-primary), var(--shadow-2);
+}
+
+:where(.wm-imported-dashboard) .page-fin-repayment .wm-model-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  font-size: 1rem;
+}
+
+:where(.wm-imported-dashboard) .page-fin-repayment .wm-compare-strip {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+}
+
+/* os-draw chart reveal */
+:where(.wm-imported-dashboard) .page-fin-repayment .wm-os-draw {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-slower) var(--ease-out), transform var(--dur-slower) var(--ease-out);
+}
+
+:where(.wm-imported-dashboard) .page-fin-repayment .wm-os-draw--in {
+  opacity: 1;
+  transform: none;
+}
+
+/* auto collection */
+:where(.wm-imported-dashboard) .page-fin-repayment .wm-auto-strip {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--brand-info) 30%, transparent);
+  border-left: 4px solid var(--brand-info);
+  background: color-mix(in srgb, var(--brand-info) 5%, var(--surface-1));
+}
+
+:where(.wm-imported-dashboard) .page-fin-repayment .wm-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+@media (max-width: 1199.98px) {
+  :where(.wm-imported-dashboard) .page-fin-repayment .wm-repay-summary {
+    grid-template-columns: 1fr;
+  }
+  :where(.wm-imported-dashboard) .page-fin-repayment .wm-repay-summary-side {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  :where(.wm-imported-dashboard) .page-fin-repayment .wm-repay-summary-side .wm-btn {
+    width: auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  :where(.wm-imported-dashboard) .page-fin-repayment .wm-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  :where(.wm-imported-dashboard) .page-fin-repayment .wm-section-head > div:first-child,
+  :where(.wm-imported-dashboard) .page-fin-repayment .wm-section-head > div:last-child {
+    width: 100%;
+  }
+  :where(.wm-imported-dashboard) .page-fin-repayment .wm-kpi-row {
+    grid-template-columns: 1fr;
+  }
+  :where(.wm-imported-dashboard) .page-fin-repayment .wm-repay-summary {
+    padding: var(--space-3);
+  }
+  :where(.wm-imported-dashboard) .page-fin-repayment .wm-model-card {
+    padding: var(--space-3);
+  }
+}

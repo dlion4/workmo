@@ -1,17 +1,33 @@
 import type { Metadata } from "next";
-import "@/styles/pages/app-support.css";
-import { DashboardStub } from "@/components/dashboard/dashboard-stub";
+import { JobsShell } from "@/components/dashboard/jobs-shell";
+import { ImportedDashboard } from "@/job-dashboard/components/imported-dashboard";
+import "@/job-dashboard/styles/pages/app-support.css";
+import { SupportPage } from "@/job-dashboard/components/support/support-page";
+import { getSupportMeta, listFaqs, listGuides, listTickets } from "@/job-dashboard/services/support";
+import { formatEat } from "@/job-dashboard/services/employers";
 
-export const metadata: Metadata = { title: "Support" };
+export const dynamic = "force-dynamic";
 
-export default function Page() {
+export const metadata: Metadata = {
+  title: "Support · WORKMO Jobs",
+  description: "Help centre, FAQs, guides, ticket intake, live chat and escalation for WORKMO members.",
+};
+
+export default async function SupportRoute() {
+  const [tickets, faqs, guides, meta] = await Promise.all([listTickets(), listFaqs(), listGuides(), getSupportMeta()]);
+
   return (
-    <DashboardStub
-      active="support"
-      pageClass="page-app-support"
-      code="J-13"
-      title="Support"
-      blurb={"Raise a ticket, check its status, or reach a person on WhatsApp."}
+    <JobsShell active="support" pageClass="page-imported-dashboard">
+      <ImportedDashboard>
+    <SupportPage
+      initialTickets={tickets.tickets}
+      initialFaqs={faqs.faqs}
+      guides={guides.guides}
+      escalation={meta.escalation}
+      source={tickets.source}
+      syncedAt={formatEat(new Date())}
     />
+      </ImportedDashboard>
+    </JobsShell>
   );
 }

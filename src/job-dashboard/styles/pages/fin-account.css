@@ -1,0 +1,167 @@
+/* F-4 · Virtual Bank Account — scoped to .page-fin-account */
+
+:where(.wm-imported-dashboard) .page-fin-account {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .wm-section {
+  scroll-margin-top: 84px;
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .form-control,
+:where(.wm-imported-dashboard) .page-fin-account .form-select {
+  font-size: 0.875rem;
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  min-height: 38px;
+  color: var(--text-primary);
+  background-color: var(--surface-1);
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .form-control:focus,
+:where(.wm-imported-dashboard) .page-fin-account .form-select:focus {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .wm-va-hero {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-1);
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .wm-va-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .wm-va-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-2);
+  display: flex;
+  flex-direction: column;
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .wm-va-card::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 340px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 176, 32, 0.2), rgba(21, 101, 216, 0.14) 55%, transparent 72%);
+  pointer-events: none;
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .wm-va-card > * {
+  position: relative;
+  z-index: var(--z-base);
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .wm-va-card .wm-btn--outline {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--text-on-navy);
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .wm-va-card .wm-btn--outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text-on-navy);
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .wm-va-bank-badge {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--brand-accent);
+  font-size: 1.125rem;
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .wm-va-balance {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  color: var(--text-on-primary);
+  line-height: 1.15;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: var(--radius-sm);
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .wm-va-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .wm-va-inline-btn {
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-on-primary);
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .wm-va-inline-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .wm-va-side-kpis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+:where(.wm-imported-dashboard) .page-fin-account .wm-flash-received {
+  animation: fin-import-wmVaFlashReceived 850ms var(--ease-out);
+}
+
+@keyframes fin-import-wmVaFlashReceived {
+  0% {
+    background: var(--flash-received-bg);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+@media (max-width: 991.98px) {
+  :where(.wm-imported-dashboard) .page-fin-account .wm-va-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  :where(.wm-imported-dashboard) .page-fin-account .wm-va-hero {
+    padding: var(--space-3);
+  }
+  :where(.wm-imported-dashboard) .page-fin-account .wm-va-card {
+    padding: var(--space-3);
+  }
+  :where(.wm-imported-dashboard) .page-fin-account .wm-va-meta-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  :where(.wm-imported-dashboard) .page-fin-account .wm-section-head > div:first-child,
+  :where(.wm-imported-dashboard) .page-fin-account .wm-section-head > div:last-child {
+    width: 100%;
+  }
+}

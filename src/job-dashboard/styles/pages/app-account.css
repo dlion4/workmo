@@ -1,0 +1,175 @@
+/* J-15 · Account — scoped to .page-app-account */
+
+.page-app-account {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.page-app-account .wm-section {
+  scroll-margin-top: 84px;
+}
+
+.page-app-account .form-control,
+.page-app-account .form-select {
+  font-size: 0.875rem;
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  min-height: 38px;
+  color: var(--text-primary);
+  background-color: var(--surface-1);
+}
+
+.page-app-account .form-control:focus,
+.page-app-account .form-select:focus {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.page-app-account .wm-field-error {
+  color: var(--brand-danger);
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+.page-app-account .wm-account-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-app-account .wm-account-hero::before {
+  content: "";
+  position: absolute;
+  top: -145px;
+  right: -90px;
+  width: 400px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(21, 101, 216, 0.12), rgba(255, 176, 32, 0.07) 45%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-app-account .wm-account-hero > * {
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.page-app-account .wm-kpi-value {
+  font-size: 1.5rem;
+}
+
+.page-app-account .wm-account-avatar {
+  position: relative;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--brand-primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.page-app-account .wm-account-avatar:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+.page-app-account .wm-avatar-edit {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  color: var(--text-on-primary);
+  border: 2px solid var(--surface-1);
+  font-size: 0.625rem;
+}
+
+.page-app-account .wm-route-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.page-app-account .wm-route-card {
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.page-app-account .wm-route-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+.page-app-account .wm-route-card--readonly {
+  background: color-mix(in srgb, var(--brand-info) 4%, var(--surface-1));
+}
+
+.page-app-account .wm-route-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border-radius: 11px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  font-size: 1rem;
+}
+
+.page-app-account .wm-route-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--brand-warning) 35%, transparent);
+  border-left: 4px solid var(--brand-warning);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand-warning) 7%, var(--surface-1));
+}
+
+.page-app-account .wm-route-warning > i {
+  color: var(--brand-warning);
+  font-size: 1rem;
+  margin-top: 1px;
+}
+
+.page-app-account .wm-current-placement {
+  background: color-mix(in srgb, var(--brand-primary) 4%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 24%, transparent);
+  border-left: 4px solid var(--brand-primary);
+  border-radius: var(--radius-lg);
+}
+
+.page-app-account .wm-danger-zone {
+  padding: var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--brand-danger) 28%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--brand-danger) 3%, var(--surface-1));
+}
+
+@media (max-width: 767.98px) {
+  .page-app-account .wm-route-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .page-app-account .wm-section-head > div:first-child,
+  .page-app-account .wm-section-head > div:last-child {
+    width: 100%;
+  }
+  .page-app-account .wm-kpi-value {
+    font-size: 1.375rem;
+  }
+  .page-app-account .wm-danger-zone {
+    padding: var(--space-3);
+  }
+}

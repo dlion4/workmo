@@ -1,0 +1,188 @@
+/* J-14 · Settings — scoped to .page-app-settings */
+
+.page-app-settings {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.page-app-settings .wm-section {
+  scroll-margin-top: 84px;
+}
+
+.page-app-settings .form-control,
+.page-app-settings .form-select {
+  font-size: 0.875rem;
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  min-height: 38px;
+  color: var(--text-primary);
+  background-color: var(--surface-1);
+}
+
+.page-app-settings .form-control:focus,
+.page-app-settings .form-select:focus {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.page-app-settings .wm-field-error {
+  color: var(--brand-danger);
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+.page-app-settings .wm-settings-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-app-settings .wm-settings-hero::before {
+  content: "";
+  position: absolute;
+  top: -150px;
+  right: -90px;
+  width: 400px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(21, 101, 216, 0.12), rgba(124, 58, 237, 0.06) 45%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-app-settings .wm-settings-hero > * {
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.page-app-settings .wm-kpi-value {
+  font-size: 1.5rem;
+}
+
+.page-app-settings .wm-topic-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  font-size: 1rem;
+  flex: 0 0 auto;
+}
+
+/* toggle */
+.page-app-settings .wm-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 2px;
+  min-height: 26px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.page-app-settings .wm-toggle-knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.page-app-settings .wm-toggle-text {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+}
+
+.page-app-settings .wm-toggle--on {
+  background: color-mix(in srgb, var(--brand-secondary) 16%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--brand-secondary) 45%, transparent);
+}
+
+.page-app-settings .wm-toggle--on .wm-toggle-knob {
+  background: var(--brand-secondary);
+  border-color: var(--brand-secondary);
+  transform: translateX(2px);
+}
+
+.page-app-settings .wm-toggle--on .wm-toggle-text {
+  color: var(--brand-secondary);
+}
+
+.page-app-settings .wm-toggle--locked {
+  background: color-mix(in srgb, var(--brand-sos) 12%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--brand-sos) 40%, transparent);
+  cursor: not-allowed;
+}
+
+.page-app-settings .wm-toggle--locked .wm-toggle-knob {
+  background: var(--brand-sos);
+  border-color: var(--brand-sos);
+}
+
+.page-app-settings .wm-toggle--locked .wm-toggle-text {
+  color: var(--brand-sos);
+}
+
+.page-app-settings .wm-toggle:hover:not(.wm-toggle--locked) {
+  border-color: var(--brand-primary);
+}
+
+/* theme swatches */
+.page-app-settings .wm-theme-swatch {
+  flex: 1 1 0;
+  min-width: 92px;
+  text-align: left;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.page-app-settings .wm-theme-swatch:hover {
+  border-color: var(--brand-primary);
+}
+
+.page-app-settings .wm-theme-swatch--active {
+  border-color: var(--brand-primary);
+  box-shadow: inset 0 0 0 1px var(--brand-primary);
+}
+
+.page-app-settings .wm-theme-preview {
+  display: block;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+}
+
+.page-app-settings .wm-theme-preview--light {
+  background: linear-gradient(135deg, var(--surface-1) 0 55%, var(--surface-2) 55% 100%);
+}
+
+.page-app-settings .wm-theme-preview--dark {
+  background: linear-gradient(135deg, var(--brand-navy) 0 55%, #0f2f52 55% 100%);
+}
+
+.page-app-settings .wm-theme-preview--system {
+  background: linear-gradient(135deg, var(--surface-1) 0 50%, var(--brand-navy) 50% 100%);
+}
+
+@media (max-width: 575.98px) {
+  .page-app-settings .wm-section-head > div:first-child,
+  .page-app-settings .wm-section-head > div:last-child {
+    width: 100%;
+  }
+  .page-app-settings .wm-kpi-value {
+    font-size: 1.375rem;
+  }
+  .page-app-settings .wm-theme-swatch {
+    min-width: 80px;
+  }
+}

@@ -1,22 +1,34 @@
+import { FinanceFrame } from "@/finance-dashboard/FinanceFrame";
 import type { Metadata } from "next";
-import "@/styles/pages/fin-command-center.css";
-import { MarketingNav } from "@/components/marketing/marketing-nav";
-import { StubPage } from "@/components/marketing/stub-page";
-import { NAV_LINKS } from "@/data/landing";
+import "@/job-dashboard/styles/pages/fin-command-center.css";
+import { FinancePage } from "@/job-dashboard/components/finance/finance-page";
+import { getFinanceBundle } from "@/job-dashboard/services/finance";
 
-export const metadata: Metadata = { title: "Financial" };
+export const dynamic = "force-dynamic";
 
-export default function FinanceDashboardStub() {
+export const metadata: Metadata = {
+  title: "Finance command center — WORKMO",
+  description: "Wallet, virtual account, loans, advances and SOS fund in one financial cockpit.",
+};
+
+export default async function FinanceHomeRoute() {
+  const bundle = await getFinanceBundle();
+
   return (
-    <>
-      <MarketingNav links={NAV_LINKS} />
-      <StubPage
-        pageClass="page-fin-command-center"
-        code="F-1"
-        title="Financial"
-        blurb="Your wallet, loans and repayment plan open in the dashboard build step. Your sign-in is saved."
-        icon="bi-wallet2"
-      />
-    </>
+    <FinanceFrame>
+    <FinancePage
+      summary={bundle.summary}
+      wallet={bundle.wallet}
+      virtual={bundle.virtual}
+      sosFund={bundle.sosFund}
+      advances={bundle.advances}
+      loans={bundle.loans}
+      transactions={bundle.transactions}
+      alerts={bundle.alerts}
+      repaymentCurve={bundle.repaymentCurve}
+      walletFlow={bundle.walletFlow}
+      source={bundle.source}
+    />
+    </FinanceFrame>
   );
 }

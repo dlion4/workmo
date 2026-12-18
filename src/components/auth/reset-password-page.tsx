@@ -78,7 +78,7 @@ export function ResetPasswordPage() {
           <Link href="/auth/forgot-password" className="wm-btn wm-btn--primary">Start password reset <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
         </div>
       ) : (
-        <form onSubmit={onSubmit} noValidate className="wm-card wm-reset d-flex flex-column gap-4" aria-label="Set a new password">
+        <form method="post" onSubmit={onSubmit} noValidate className="wm-card wm-reset d-flex flex-column gap-4" aria-label="Set a new password">
           <div>
             <label htmlFor="rs-pass" className="form-label fw-semibold">New password</label>
             <input id="rs-pass" type="password" className={`form-control form-control-lg${errors.password ? " is-invalid" : ""}`} autoComplete="new-password" {...register("password")} />
