@@ -1,0 +1,154 @@
+/* F-2 · Transactions & Records — scoped to .page-fin-transactions */
+
+:where(.wm-imported-dashboard) .page-fin-transactions {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-section {
+  scroll-margin-top: 84px;
+}
+
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-kpi-row {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-kpi-value {
+  font-size: 1.375rem;
+}
+
+/* table wrapper */
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-records-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+}
+
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-records-table {
+  min-width: 980px;
+}
+
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-records-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-2);
+  z-index: var(--z-base);
+}
+
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-records-table tbody tr {
+  cursor: pointer;
+}
+
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-records-row--selected {
+  background: color-mix(in srgb, var(--brand-primary) 5%, var(--surface-1));
+}
+
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-tertiary);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-sort-btn:hover {
+  color: var(--brand-primary);
+}
+
+/* charts */
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-os-draw {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-slower) var(--ease-out), transform var(--dur-slower) var(--ease-out);
+}
+
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-os-draw--in {
+  opacity: 1;
+  transform: none;
+}
+
+/* heat grid */
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-heat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+}
+
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-heat-cell {
+  padding: 6px 4px;
+  border-radius: 6px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.625rem;
+  font-family: var(--font-numeric);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-heat-cell--head {
+  background: var(--surface-2);
+  color: var(--text-tertiary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+:where(.wm-imported-dashboard) .page-fin-transactions .wm-heat-cell--row {
+  background: var(--surface-2);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: left;
+  padding-left: 6px;
+}
+
+@media (max-width: 1199.98px) {
+  :where(.wm-imported-dashboard) .page-fin-transactions .wm-kpi-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991.98px) {
+  :where(.wm-imported-dashboard) .page-fin-transactions .wm-chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  :where(.wm-imported-dashboard) .page-fin-transactions .wm-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :where(.wm-imported-dashboard) .page-fin-transactions .wm-heat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  :where(.wm-imported-dashboard) .page-fin-transactions .wm-section-head > div:first-child,
+  :where(.wm-imported-dashboard) .page-fin-transactions .wm-section-head > div:last-child {
+    width: 100%;
+  }
+  :where(.wm-imported-dashboard) .page-fin-transactions .wm-kpi-row {
+    grid-template-columns: 1fr;
+  }
+  :where(.wm-imported-dashboard) .page-fin-transactions .wm-heat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

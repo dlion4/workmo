@@ -1,0 +1,284 @@
+/* F-5 · Advances & Quick Loans — scoped to .page-fin-advances */
+
+:where(.wm-imported-dashboard) .page-fin-advances {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-section {
+  scroll-margin-top: 84px;
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .form-control,
+:where(.wm-imported-dashboard) .page-fin-advances .form-select {
+  font-size: 0.875rem;
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  min-height: 38px;
+  color: var(--text-primary);
+  background-color: var(--surface-1);
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .form-control:focus,
+:where(.wm-imported-dashboard) .page-fin-advances .form-select:focus {
+  border-color: var(--brand-purple);
+  box-shadow: var(--focus-ring);
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-btn--purple {
+  background: var(--brand-purple);
+  color: var(--text-on-primary);
+  box-shadow: var(--shadow-1);
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-btn--purple:hover {
+  background: color-mix(in srgb, var(--brand-purple) 86%, var(--brand-navy));
+  color: var(--text-on-primary);
+  box-shadow: var(--shadow-2);
+}
+
+/* S1 Hero + Eligibility Meter (single subtle purple radial glow) */
+:where(.wm-imported-dashboard) .page-fin-advances .wm-adv-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-adv-hero::before {
+  content: "";
+  position: absolute;
+  top: -150px;
+  right: -90px;
+  width: 420px;
+  height: 310px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--brand-purple-rgb), 0.14), rgba(var(--brand-accent-rgb), 0.06) 52%, transparent 72%);
+  pointer-events: none;
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-adv-hero > * {
+  position: relative;
+  z-index: var(--z-base);
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-adv-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 340px);
+  gap: var(--space-4);
+  align-items: center;
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-adv-headline {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  margin: 0 0 8px;
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-adv-ceiling {
+  color: var(--brand-purple);
+  white-space: nowrap;
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-adv-meter-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--brand-purple) 24%, transparent);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-ring {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-ring-arc {
+  transition: stroke-dashoffset 600ms var(--ease-out);
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-kpi-value {
+  font-size: 1.375rem;
+}
+
+/* S2 Advance Product Cards */
+:where(.wm-imported-dashboard) .page-fin-advances .wm-product-card {
+  border-top: 3px solid var(--brand-purple);
+  min-width: 0;
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-prod-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  font-size: 1rem;
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-prod-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 0.75rem;
+}
+
+/* S3 Quick Quote Strip */
+:where(.wm-imported-dashboard) .page-fin-advances .wm-quick-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-quote-panel {
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-quote-panel .wm-btn--outline {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--text-on-navy);
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-quote-panel .wm-btn--outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text-on-primary);
+}
+
+/* S4 Table helpers */
+:where(.wm-imported-dashboard) .page-fin-advances .wm-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-tertiary);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-sort-btn:hover {
+  color: var(--brand-purple);
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-adv-row {
+  cursor: pointer;
+}
+
+/* S6 Overdue emphasis */
+:where(.wm-imported-dashboard) .page-fin-advances .wm-adv-overdue {
+  border-left: 4px solid var(--brand-danger);
+}
+
+/* S7 Auto-deduct band & switch */
+:where(.wm-imported-dashboard) .page-fin-advances .wm-autodeduct-band {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--brand-purple) 26%, transparent);
+  border-left: 4px solid var(--brand-purple);
+  background: color-mix(in srgb, var(--brand-purple) 4%, var(--surface-1));
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 12px 4px 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-switch-knob {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-switch-btn--on {
+  background: color-mix(in srgb, var(--brand-secondary) 16%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--brand-secondary) 45%, transparent);
+  color: var(--brand-secondary);
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-switch-btn--on .wm-switch-knob {
+  background: var(--brand-secondary);
+  border-color: var(--brand-secondary);
+  transform: translateX(3px);
+}
+
+/* S8 Cross-dashboard quick link strip */
+:where(.wm-imported-dashboard) .page-fin-advances .wm-nav-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--brand-navy);
+  border-radius: var(--radius-md);
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-nav-strip .wm-btn--outline {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: var(--text-on-navy);
+}
+
+:where(.wm-imported-dashboard) .page-fin-advances .wm-nav-strip .wm-btn--outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text-on-primary);
+}
+
+@media (max-width: 991.98px) {
+  :where(.wm-imported-dashboard) .page-fin-advances .wm-adv-hero-grid,
+  :where(.wm-imported-dashboard) .page-fin-advances .wm-quick-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  :where(.wm-imported-dashboard) .page-fin-advances .wm-section-head > div:first-child,
+  :where(.wm-imported-dashboard) .page-fin-advances .wm-section-head > div:last-child {
+    width: 100%;
+  }
+  :where(.wm-imported-dashboard) .page-fin-advances .wm-adv-meter-card {
+    padding: var(--space-3);
+  }
+  :where(.wm-imported-dashboard) .page-fin-advances .wm-quote-panel {
+    padding: var(--space-3);
+  }
+  :where(.wm-imported-dashboard) .page-fin-advances .wm-nav-strip .ms-auto {
+    margin-left: 0;
+    width: 100%;
+  }
+}

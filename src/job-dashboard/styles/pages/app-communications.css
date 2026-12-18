@@ -1,0 +1,233 @@
+/* J-12 · Communications — scoped to .page-app-communications */
+
+.page-app-communications {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.page-app-communications .wm-section {
+  scroll-margin-top: 84px;
+}
+
+.page-app-communications .form-control,
+.page-app-communications .form-select {
+  font-size: 0.875rem;
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  min-height: 38px;
+  color: var(--text-primary);
+  background-color: var(--surface-1);
+}
+
+.page-app-communications .form-control:focus,
+.page-app-communications .form-select:focus {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.page-app-communications .wm-field-error {
+  color: var(--brand-danger);
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+.page-app-communications .wm-comms-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-app-communications .wm-comms-hero::before {
+  content: "";
+  position: absolute;
+  top: -150px;
+  right: -90px;
+  width: 400px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(21, 101, 216, 0.13), rgba(255, 176, 32, 0.07) 45%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-app-communications .wm-comms-hero > * {
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.page-app-communications .wm-kpi-value {
+  font-size: 1.5rem;
+}
+
+/* two-column inbox */
+.page-app-communications .wm-comms-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.page-app-communications .wm-thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 620px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.page-app-communications .wm-thread-row {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.page-app-communications .wm-thread-row:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.page-app-communications .wm-thread-row--active {
+  border-color: var(--brand-primary);
+  background: color-mix(in srgb, var(--brand-primary) 5%, var(--surface-1));
+  box-shadow: inset 3px 0 0 var(--brand-primary);
+}
+
+.page-app-communications .wm-thread-view {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  padding: var(--space-3);
+  min-height: 420px;
+}
+
+.page-app-communications .wm-thread-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  max-height: 420px;
+  padding: 10px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* bubbles */
+.page-app-communications .wm-bubble-wrap {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.page-app-communications .wm-bubble-wrap--out {
+  justify-content: flex-end;
+}
+
+.page-app-communications .wm-bubble {
+  max-width: min(86%, 560px);
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px 14px 14px 4px;
+  padding: 10px 12px;
+  animation: wmFadeSlideUp 240ms var(--ease-out) both;
+}
+
+.page-app-communications .wm-bubble--out {
+  background: color-mix(in srgb, var(--brand-primary) 8%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--brand-primary) 26%, transparent);
+  border-radius: 14px 14px 4px 14px;
+}
+
+/* typing indicator */
+.page-app-communications .wm-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.page-app-communications .wm-typing span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  animation: wmTyping 1.2s ease-in-out infinite;
+}
+
+.page-app-communications .wm-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.page-app-communications .wm-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes wmTyping {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+/* quick action card */
+.page-app-communications .wm-quick-card {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.page-app-communications .wm-quick-card:hover {
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-2);
+}
+
+@media (max-width: 1199.98px) {
+  .page-app-communications .wm-comms-grid {
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .page-app-communications .wm-comms-grid {
+    grid-template-columns: 1fr;
+  }
+  .page-app-communications .wm-thread-list {
+    max-height: 320px;
+  }
+  .page-app-communications .wm-thread-view {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .page-app-communications .wm-section-head > div:first-child,
+  .page-app-communications .wm-section-head > div:last-child {
+    width: 100%;
+  }
+  .page-app-communications .wm-kpi-value {
+    font-size: 1.375rem;
+  }
+  .page-app-communications .wm-bubble {
+    max-width: 100%;
+  }
+  .page-app-communications .wm-thread-view {
+    padding: var(--space-2);
+  }
+}

@@ -174,7 +174,7 @@ export function OnboardWizard() {
       </section>
 
       {/* step body */}
-      <form className="wm-card wm-ob-body" noValidate onSubmit={(e) => e.preventDefault()} aria-labelledby="ob-step-title">
+      <form method="post" className="wm-card wm-ob-body" noValidate onSubmit={(e) => e.preventDefault()} aria-labelledby="ob-step-title">
         <div className="d-flex align-items-center gap-2 mb-1">
           <i className={`bi ${current.icon} wm-ob-body__icon`} aria-hidden="true" />
           <h2 id="ob-step-title" className="h4 mb-0">{current.title}</h2>

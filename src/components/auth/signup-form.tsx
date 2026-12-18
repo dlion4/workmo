@@ -150,7 +150,7 @@ export function SignupForm({ ctx }: SignupFormProps) {
   const busy = mutation.isPending || isSubmitting || submitted;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="wm-card wm-signup-form d-flex flex-column gap-4">
+    <form method="post" onSubmit={onSubmit} noValidate className="wm-card wm-signup-form d-flex flex-column gap-4">
       {/* URL-prefilled context */}
       {chips.length ? (
         <div className="wm-signup-ctx">

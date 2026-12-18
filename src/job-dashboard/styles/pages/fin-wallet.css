@@ -1,0 +1,248 @@
+/* F-6 · Wallet — scoped to .page-fin-wallet */
+
+:where(.wm-imported-dashboard) .page-fin-wallet {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-section {
+  scroll-margin-top: 84px;
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .form-control,
+:where(.wm-imported-dashboard) .page-fin-wallet .form-select {
+  font-size: 0.875rem;
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  min-height: 38px;
+  color: var(--text-primary);
+  background-color: var(--surface-1);
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .form-control:focus,
+:where(.wm-imported-dashboard) .page-fin-wallet .form-select:focus {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+
+/* S1 Hero Wallet Card */
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-wal-hero {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-1);
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-wal-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-wal-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-2);
+  display: flex;
+  flex-direction: column;
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-wal-card::before {
+  content: "";
+  position: absolute;
+  top: -130px;
+  right: -85px;
+  width: 360px;
+  height: 270px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--brand-accent-rgb), 0.2), rgba(var(--brand-primary-rgb), 0.14) 55%, transparent 72%);
+  pointer-events: none;
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-wal-card > * {
+  position: relative;
+  z-index: var(--z-base);
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-wal-card .wm-btn--outline {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--text-on-navy);
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-wal-card .wm-btn--outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text-on-primary);
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-wal-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--brand-accent);
+  font-size: 1.125rem;
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-wal-inline-btn {
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-on-primary);
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-wal-inline-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-wal-balance {
+  font-size: clamp(1.8rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  color: var(--text-on-primary);
+  line-height: 1.15;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: var(--radius-sm);
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-wal-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+/* S2 Goal Rings */
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-ring-arc {
+  transition: stroke-dashoffset 600ms var(--ease-out);
+}
+
+/* S3 Table Sort */
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-tertiary);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-sort-btn:hover {
+  color: var(--brand-primary);
+}
+
+/* S4 Quick Action Tiles */
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-quick-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-1);
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-quick-tile:hover {
+  text-decoration: none;
+  border-color: var(--brand-primary);
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-quick-tile i {
+  font-size: 1.25rem;
+  margin-bottom: 2px;
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-quick-tile strong {
+  font-size: 0.875rem;
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-quick-tile small {
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+}
+
+/* Flash credit */
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-flash-received {
+  animation: fin-import-wmWalFlashReceived 900ms var(--ease-out);
+}
+
+@keyframes fin-import-wmWalFlashReceived {
+  0% {
+    background: var(--flash-received-bg);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+/* Cross-dashboard nav strip */
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-nav-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--brand-navy);
+  border-radius: var(--radius-md);
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-nav-strip .wm-btn--outline {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: var(--text-on-navy);
+}
+
+:where(.wm-imported-dashboard) .page-fin-wallet .wm-nav-strip .wm-btn--outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text-on-primary);
+}
+
+@media (max-width: 991.98px) {
+  :where(.wm-imported-dashboard) .page-fin-wallet .wm-wal-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  :where(.wm-imported-dashboard) .page-fin-wallet .wm-wal-hero,
+  :where(.wm-imported-dashboard) .page-fin-wallet .wm-wal-card {
+    padding: var(--space-3);
+  }
+  :where(.wm-imported-dashboard) .page-fin-wallet .wm-section-head > div:first-child,
+  :where(.wm-imported-dashboard) .page-fin-wallet .wm-section-head > div:last-child {
+    width: 100%;
+  }
+  :where(.wm-imported-dashboard) .page-fin-wallet .wm-nav-strip .ms-auto {
+    margin-left: 0;
+    width: 100%;
+  }
+}

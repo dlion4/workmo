@@ -95,7 +95,7 @@ export function SigninForm() {
 
   return (
     <div className="wm-card wm-signin d-flex flex-column gap-4">
-      <form onSubmit={onSubmit} noValidate className="d-flex flex-column gap-3" aria-label="Sign in">
+      <form method="post" onSubmit={onSubmit} noValidate className="d-flex flex-column gap-3" aria-label="Sign in">
         <div>
           <label htmlFor="si-id" className="form-label fw-semibold">Phone or email</label>
           <input

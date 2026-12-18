@@ -1,0 +1,236 @@
+/* F-1 · Finance command center — scoped to .page-fin-command-center */
+
+:where(.wm-imported-dashboard) .page-fin-command-center {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-section {
+  scroll-margin-top: 84px;
+}
+
+/* state ribbon */
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-ribbon {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--brand-navy);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+  position: relative;
+  overflow: hidden;
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-ribbon::before {
+  content: "";
+  position: absolute;
+  inset: auto -80px -140px auto;
+  width: 320px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 176, 32, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-ribbon-item {
+  position: relative;
+  z-index: var(--z-base);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-width: 0;
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-ribbon-item .wm-label {
+  color: var(--text-on-navy-muted);
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-ribbon-item--accent {
+  background: rgba(255, 176, 32, 0.14);
+  border-color: rgba(255, 176, 32, 0.32);
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-ribbon-value {
+  color: var(--text-on-navy);
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-ribbon-item--accent .wm-fin-ribbon-value {
+  color: var(--brand-accent);
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-ribbon-note {
+  color: var(--text-on-navy-muted);
+  font-size: 0.6875rem;
+  margin-top: 2px;
+}
+
+/* KPI grid */
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+/* movement list */
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-movements {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-movement {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  cursor: pointer;
+  min-width: 0;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-movement:hover {
+  box-shadow: var(--shadow-2);
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-movement-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--brand-primary) 12%, var(--surface-1));
+  color: var(--brand-primary);
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-movement-icon--in {
+  background: color-mix(in srgb, var(--brand-secondary) 14%, var(--surface-1));
+  color: var(--brand-secondary);
+}
+
+/* alerts */
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-alert {
+  border-left: 3px solid var(--border-subtle);
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-alert--unread {
+  border-left-color: var(--brand-primary);
+  background: color-mix(in srgb, var(--brand-primary) 3%, var(--surface-1));
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-alert-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  font-size: 0.9375rem;
+}
+
+/* ring */
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+/* os-draw chart wrapper */
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-os-draw {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-slower) var(--ease-out), transform var(--dur-slower) var(--ease-out);
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-os-draw--in {
+  opacity: 1;
+  transform: none;
+}
+
+/* flash helpers */
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-flash-received {
+  animation: fin-import-wmFlashReceived 800ms var(--ease-out);
+}
+
+@keyframes fin-import-wmFlashReceived {
+  0% {
+    background: var(--flash-received-bg);
+    border-radius: 8px;
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+/* CTA band */
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--brand-navy);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-cta .wm-btn--outline {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--text-on-navy);
+}
+
+:where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-cta .wm-btn--outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text-on-navy);
+}
+
+@media (max-width: 1199.98px) {
+  :where(.wm-imported-dashboard) .page-fin-command-center .wm-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991.98px) {
+  :where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-ribbon {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  :where(.wm-imported-dashboard) .page-fin-command-center .wm-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  :where(.wm-imported-dashboard) .page-fin-command-center .wm-section-head > div:first-child,
+  :where(.wm-imported-dashboard) .page-fin-command-center .wm-section-head > div:last-child {
+    width: 100%;
+  }
+  :where(.wm-imported-dashboard) .page-fin-command-center .wm-fin-ribbon {
+    grid-template-columns: 1fr;
+  }
+  :where(.wm-imported-dashboard) .page-fin-command-center .wm-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
