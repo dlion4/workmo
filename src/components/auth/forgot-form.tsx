@@ -66,7 +66,7 @@ export function ForgotForm() {
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="wm-card wm-forgot d-flex flex-column gap-4" aria-label="Reset your password">
+    <form method="post" onSubmit={onSubmit} noValidate className="wm-card wm-forgot d-flex flex-column gap-4" aria-label="Reset your password">
       {/* S2 identifier */}
       <div>
         <label htmlFor="fp-id" className="form-label fw-semibold">Phone number or email</label>

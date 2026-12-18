@@ -1,0 +1,124 @@
+/* J-9 · Local Jobs — First-Month-Cover — scoped to .page-app-local-jobs */
+
+.page-app-local-jobs {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.page-app-local-jobs .wm-section {
+  scroll-margin-top: 84px;
+}
+
+.page-app-local-jobs .form-control,
+.page-app-local-jobs .form-select {
+  font-size: 0.875rem;
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  min-height: 38px;
+  color: var(--text-primary);
+  background-color: var(--surface-1);
+}
+
+.page-app-local-jobs .form-control:focus,
+.page-app-local-jobs .form-select:focus {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.page-app-local-jobs .wm-local-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-app-local-jobs .wm-local-hero::before {
+  content: "";
+  position: absolute;
+  top: -150px;
+  right: -90px;
+  width: 400px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.14), rgba(255, 176, 32, 0.08) 45%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-app-local-jobs .wm-local-hero > * {
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.page-app-local-jobs .wm-local-card {
+  min-width: 0;
+  border-top: 3px solid color-mix(in srgb, var(--contract-local-first) 45%, transparent);
+}
+
+.page-app-local-jobs .wm-local-card h3 {
+  line-height: 1.25;
+}
+
+.page-app-local-jobs .wm-filter-bar .form-select {
+  min-width: 150px;
+}
+
+.page-app-local-jobs .wm-kpi-value {
+  font-size: 1.5rem;
+}
+
+/* os-draw repayment strip */
+.page-app-local-jobs .wm-os-strip {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-3);
+}
+
+.page-app-local-jobs .wm-os-draw {
+  transition: stroke-dashoffset 1200ms var(--ease-out);
+}
+
+.page-app-local-jobs .wm-os-node {
+  animation: wmFadeSlideUp 400ms var(--ease-out) both;
+}
+
+.page-app-local-jobs .wm-field-error {
+  color: var(--brand-danger);
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+.page-app-local-jobs .wm-cta-card {
+  background: linear-gradient(180deg, rgba(21, 101, 216, 0.06), rgba(255, 255, 255, 0));
+  border-color: rgba(21, 101, 216, 0.24);
+}
+
+.page-app-local-jobs .recharts-default-tooltip {
+  font-family: var(--font-sans);
+}
+
+@media (max-width: 991.98px) {
+  .page-app-local-jobs .wm-os-strip {
+    padding: var(--space-3) var(--space-2);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .page-app-local-jobs .wm-section-head > div:first-child,
+  .page-app-local-jobs .wm-section-head > div:last-child {
+    width: 100%;
+  }
+  .page-app-local-jobs .wm-filter-bar > * {
+    width: 100%;
+  }
+  .page-app-local-jobs .wm-filter-bar .form-select {
+    width: 100%;
+  }
+  .page-app-local-jobs .wm-kpi-value {
+    font-size: 1.375rem;
+  }
+  .page-app-local-jobs .wm-os-strip svg {
+    min-width: 420px;
+  }
+  .page-app-local-jobs .wm-os-strip {
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,212 @@
+/* J-13 · Support — scoped to .page-app-support */
+
+.page-app-support {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.page-app-support .wm-section {
+  scroll-margin-top: 84px;
+}
+
+.page-app-support .form-control,
+.page-app-support .form-select {
+  font-size: 0.875rem;
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  min-height: 38px;
+  color: var(--text-primary);
+  background-color: var(--surface-1);
+}
+
+.page-app-support .form-control:focus,
+.page-app-support .form-select:focus {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.page-app-support .wm-field-error {
+  color: var(--brand-danger);
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+.page-app-support .wm-support-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-app-support .wm-support-hero::before {
+  content: "";
+  position: absolute;
+  top: -150px;
+  right: -90px;
+  width: 400px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(21, 101, 216, 0.12), rgba(14, 166, 98, 0.06) 45%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-app-support .wm-support-hero > * {
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.page-app-support .wm-kpi-value {
+  font-size: 1.5rem;
+}
+
+/* big search */
+.page-app-support .wm-support-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.page-app-support .wm-support-search:focus-within {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.page-app-support .wm-support-search > i {
+  color: var(--text-tertiary);
+  font-size: 1rem;
+}
+
+.page-app-support .wm-support-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.9375rem;
+  padding: 8px 0;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.page-app-support .wm-support-search input::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* topic cards */
+.page-app-support .wm-topic-card {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.page-app-support .wm-topic-card:hover {
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-2);
+}
+
+.page-app-support .wm-topic-card--active {
+  border-color: var(--brand-primary);
+  background: color-mix(in srgb, var(--brand-primary) 5%, var(--surface-1));
+  box-shadow: inset 3px 0 0 var(--brand-primary);
+}
+
+.page-app-support .wm-topic-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  font-size: 1rem;
+  flex: 0 0 auto;
+}
+
+.page-app-support .wm-guide-card {
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+}
+
+.page-app-support .wm-guide-card:hover {
+  border-color: var(--brand-secondary);
+}
+
+/* live chat widget */
+.page-app-support .wm-chat-widget {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--brand-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-1);
+}
+
+.page-app-support .wm-chat-avatar {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--brand-secondary) 12%, var(--surface-1));
+  color: var(--brand-secondary);
+  font-size: 1.25rem;
+  flex: 0 0 auto;
+}
+
+.page-app-support .wm-chat-online {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--brand-success);
+  border: 2px solid var(--surface-1);
+  animation: wmPulse 1.4s ease-in-out infinite;
+}
+
+/* SOS escalate band */
+.page-app-support .wm-sos-escalate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: rgba(225, 29, 72, 0.06);
+  border: 1px solid rgba(225, 29, 72, 0.28);
+}
+
+.page-app-support .wm-sos-escalate > i {
+  font-size: 1.5rem;
+  color: var(--brand-sos);
+}
+
+@media (max-width: 575.98px) {
+  .page-app-support .wm-section-head > div:first-child,
+  .page-app-support .wm-section-head > div:last-child {
+    width: 100%;
+  }
+  .page-app-support .wm-kpi-value {
+    font-size: 1.375rem;
+  }
+  .page-app-support .wm-support-search {
+    padding-left: 12px;
+  }
+  .page-app-support .wm-support-search .wm-btn {
+    padding: 6px 8px;
+  }
+  .page-app-support .wm-sos-escalate .wm-btn {
+    width: 100%;
+  }
+}
