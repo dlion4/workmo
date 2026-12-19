@@ -1,0 +1,426 @@
+/* src/styles/pages/recr-referrals.css — Page-scoped stylesheet for R-5 Referrals (/recruiter/referrals) */
+/* Tokens only from tokens.css — no raw hex, no !important, no new fonts */
+
+.page-recr-referrals .wm-ref-hero {
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--sidebar-border);
+  box-shadow: var(--shadow-2);
+}
+
+.page-recr-referrals .wm-ref-hero::after {
+  content: "";
+  position: absolute;
+  top: -90px;
+  right: -70px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(var(--brand-accent-rgb), 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-recr-referrals .wm-ref-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(var(--brand-accent-rgb), 0.2);
+  color: var(--brand-accent);
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.42);
+}
+
+.page-recr-referrals .wm-code-panel {
+  background: var(--sidebar-bg-2);
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.42);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.page-recr-referrals .wm-code-value {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  letter-spacing: 0.06em;
+  color: var(--brand-accent);
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+}
+
+.page-recr-referrals .wm-link-preview {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  color: var(--text-on-navy-muted);
+  word-break: break-all;
+}
+
+/* S2 — KPI tiles */
+.page-recr-referrals .wm-ref-kpi {
+  background: var(--surface-1);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-referrals .wm-ref-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+  border-color: rgba(var(--brand-primary-rgb), 0.34);
+}
+
+.page-recr-referrals .wm-ref-kpi.is-active {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+.page-recr-referrals .wm-ref-kpi__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.page-recr-referrals .wm-ref-kpi__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.page-recr-referrals .wm-ref-kpi__value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.page-recr-referrals .wm-ref-kpi__sub {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Tool pills bar */
+.page-recr-referrals .wm-tool-pill {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+}
+
+.page-recr-referrals .wm-tool-pill:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+/* S3 — Refer Someone inline strip */
+.page-recr-referrals .wm-refer-strip {
+  background: var(--surface-1);
+  border: 1.5px dashed rgba(var(--brand-accent-rgb), 0.55);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+
+.page-recr-referrals .wm-step-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--brand-accent-soft);
+  color: var(--text-on-accent);
+  font-weight: 700;
+  font-size: 0.74rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+[data-bs-theme="dark"] .page-recr-referrals .wm-step-dot {
+  color: var(--brand-accent);
+}
+
+/* Status chips */
+.page-recr-referrals .wm-rstat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.71rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.page-recr-referrals .wm-rstat--active {
+  background: var(--brand-success-soft);
+  color: var(--brand-success);
+}
+
+.page-recr-referrals .wm-rstat--onboarding {
+  background: var(--brand-info-soft);
+  color: var(--brand-info);
+}
+
+.page-recr-referrals .wm-rstat--inactive {
+  background: var(--surface-2);
+  color: var(--text-tertiary);
+}
+
+.page-recr-referrals .wm-rstat--flagged {
+  background: var(--brand-danger-soft);
+  color: var(--brand-danger);
+}
+
+.page-recr-referrals .wm-rstat--pending {
+  background: var(--brand-warning-soft);
+  color: var(--lead-pending);
+}
+
+.page-recr-referrals .wm-rstat--sim {
+  background: var(--brand-accent-soft);
+  color: var(--text-on-accent);
+}
+
+[data-bs-theme="dark"] .page-recr-referrals .wm-rstat--sim {
+  color: var(--brand-accent);
+}
+
+/* Mini-tabs */
+.page-recr-referrals .wm-mini-tabs {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  flex-wrap: wrap;
+}
+
+.page-recr-referrals .wm-mini-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-referrals .wm-mini-tab.is-active {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-1);
+}
+
+/* Table helpers */
+.page-recr-referrals .wm-ref-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.74rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(var(--brand-primary-rgb), 0.2);
+}
+
+.page-recr-referrals .wm-name-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.page-recr-referrals .wm-name-btn:hover {
+  color: var(--brand-primary);
+  text-decoration: underline;
+}
+
+/* S6 — Referral Chain Visualization */
+.page-recr-referrals .wm-chain-wrap {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.page-recr-referrals .wm-chain-root {
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  border: 2px solid var(--brand-accent);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  text-align: center;
+  max-width: 280px;
+  margin: 0 auto;
+  box-shadow: var(--glow-gold);
+}
+
+.page-recr-referrals .wm-chain-trunk {
+  width: 2px;
+  height: 22px;
+  background: var(--border-strong);
+  margin: 0 auto;
+}
+
+.page-recr-referrals .wm-chain-node {
+  background: var(--surface-1);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 13px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+  height: 100%;
+}
+
+.page-recr-referrals .wm-chain-node:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-2);
+}
+
+.page-recr-referrals .wm-chain-node.is-selected {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  box-shadow: 0 0 0 2px rgba(var(--brand-primary-rgb), 0.14);
+}
+
+.page-recr-referrals .wm-chain-client-pill {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--brand-secondary);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.page-recr-referrals .wm-chain-client-pill--inactive {
+  border-left-color: var(--text-tertiary);
+  opacity: 0.78;
+}
+
+.page-recr-referrals .wm-chain-client-pill--fraud {
+  border-left-color: var(--brand-danger);
+}
+
+/* S7 — Rules Cards & Accordion */
+.page-recr-referrals .wm-rule-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-top-width: 3px;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-1);
+}
+
+.page-recr-referrals .wm-rule-card--green { border-top-color: var(--brand-secondary); }
+.page-recr-referrals .wm-rule-card--gold { border-top-color: var(--brand-accent); }
+.page-recr-referrals .wm-rule-card--danger { border-top-color: var(--brand-danger); }
+
+.page-recr-referrals .wm-accordion-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-1);
+  margin-bottom: 8px;
+}
+
+.page-recr-referrals .wm-accordion-trigger {
+  width: 100%;
+  background: var(--surface-1);
+  border: none;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.page-recr-referrals .wm-accordion-trigger:hover {
+  background: var(--surface-2);
+}
+
+/* S8 — Sweep rows & CSV preview */
+.page-recr-referrals .wm-sweep-row {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.page-recr-referrals .wm-csv-preview {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  max-height: 190px;
+  overflow: auto;
+  white-space: pre;
+  color: var(--text-primary);
+}

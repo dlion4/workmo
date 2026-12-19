@@ -1,0 +1,520 @@
+/* src/styles/pages/recr-wallet.css — Page-scoped stylesheet for R-4 Payment Wallet (/recruiter/wallet) */
+/* Tokens only from tokens.css — no raw hex, no !important, no new fonts */
+
+.page-recr-wallet .wm-wallet-hero {
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--sidebar-border);
+  box-shadow: var(--shadow-2);
+}
+
+.page-recr-wallet .wm-wallet-hero::after {
+  content: "";
+  position: absolute;
+  top: -95px;
+  right: -75px;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(var(--brand-accent-rgb), 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-recr-wallet .wm-wallet-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(var(--brand-accent-rgb), 0.2);
+  color: var(--brand-accent);
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.42);
+}
+
+.page-recr-wallet .wm-wallet-id-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--sidebar-bg-2);
+  border: 1px solid var(--sidebar-border);
+  color: var(--text-on-navy);
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-wallet .wm-wallet-id-btn:hover {
+  border-color: var(--brand-accent);
+  color: var(--brand-accent);
+}
+
+.page-recr-wallet .wm-balance-figure {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-on-primary);
+}
+
+.page-recr-wallet .wm-wallet-subcard {
+  background: var(--sidebar-bg-2);
+  border: 1px solid var(--sidebar-border);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  width: 100%;
+  color: var(--text-on-navy);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-wallet .wm-wallet-subcard:hover {
+  border-color: rgba(var(--brand-accent-rgb), 0.5);
+  transform: translateY(-1px);
+}
+
+.page-recr-wallet .wm-wallet-subcard__label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-on-navy-muted);
+}
+
+.page-recr-wallet .wm-wallet-subcard__value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.page-recr-wallet .wm-wallet-subcard__value--gold {
+  color: var(--brand-accent);
+}
+
+.page-recr-wallet .wm-wallet-subcard__sub {
+  font-size: 0.72rem;
+  color: var(--text-on-navy-muted);
+}
+
+.page-recr-wallet .wm-currency-select {
+  background: var(--sidebar-bg-2);
+  color: var(--text-on-navy);
+  border: 1px solid var(--sidebar-border);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.page-recr-wallet .wm-currency-select:focus {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+/* Sync / Reconciliation Pill */
+.page-recr-wallet .wm-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--brand-success-soft);
+  color: var(--brand-secondary);
+  border: 1px solid rgba(var(--brand-primary-rgb), 0.14);
+  cursor: pointer;
+}
+
+.page-recr-wallet .wm-sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-secondary);
+}
+
+/* S2 — Locked Payment Details */
+.page-recr-wallet .wm-locked-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--brand-navy);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+}
+
+.page-recr-wallet .wm-locked-field {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  height: 100%;
+}
+
+.page-recr-wallet .wm-locked-field__label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.page-recr-wallet .wm-locked-field__val {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  margin-top: 4px;
+  word-break: break-word;
+}
+
+.page-recr-wallet .wm-lock-notice {
+  background: var(--brand-accent-soft);
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.45);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  color: var(--text-on-accent);
+}
+
+[data-bs-theme="dark"] .page-recr-wallet .wm-lock-notice {
+  color: var(--brand-accent);
+}
+
+/* S3 — Earnings Breakdown Stream Cards */
+.page-recr-wallet .wm-stream-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-top-width: 3px;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-wallet .wm-stream-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+.page-recr-wallet .wm-stream-card--head { border-top-color: var(--brand-primary); }
+.page-recr-wallet .wm-stream-card--rec { border-top-color: var(--brand-accent); }
+.page-recr-wallet .wm-stream-card--ref { border-top-color: var(--brand-secondary); }
+
+.page-recr-wallet .wm-stream-card__amount {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.page-recr-wallet .wm-share-bar {
+  display: flex;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--surface-3);
+  gap: 2px;
+}
+
+.page-recr-wallet .wm-share-seg--head { background: var(--brand-primary); }
+.page-recr-wallet .wm-share-seg--rec { background: var(--brand-accent); }
+.page-recr-wallet .wm-share-seg--ref { background: var(--brand-secondary); }
+
+/* S4 — Earnings Curve (os-draw animation) */
+.page-recr-wallet .wm-curve-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 2200;
+  stroke-dashoffset: 2200;
+  animation: wmWalletCurveDraw 1100ms var(--ease-out) forwards;
+}
+
+@keyframes wmWalletCurveDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+.page-recr-wallet .wm-curve-dot {
+  opacity: 0;
+  animation: wmWalletCurveDot 240ms var(--ease-out) forwards;
+}
+
+@keyframes wmWalletCurveDot {
+  to { opacity: 1; }
+}
+
+.page-recr-wallet .wm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.page-recr-wallet .wm-legend__swatch {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.page-recr-wallet .wm-legend__swatch--dashed {
+  background: repeating-linear-gradient(90deg, var(--brand-primary) 0 4px, transparent 4px 8px);
+}
+
+.page-recr-wallet .wm-legend__swatch--gold {
+  background: var(--brand-accent);
+}
+
+/* Mini-tabs */
+.page-recr-wallet .wm-mini-tabs {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  flex-wrap: wrap;
+}
+
+.page-recr-wallet .wm-mini-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-wallet .wm-mini-tab.is-active {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-1);
+}
+
+/* S5 / S6 Status & Channel Pills */
+.page-recr-wallet .wm-st-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.71rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.page-recr-wallet .wm-st-chip--ok {
+  background: var(--brand-success-soft);
+  color: var(--brand-success);
+}
+
+.page-recr-wallet .wm-st-chip--sim {
+  background: var(--brand-accent-soft);
+  color: var(--text-on-accent);
+}
+
+[data-bs-theme="dark"] .page-recr-wallet .wm-st-chip--sim {
+  color: var(--brand-accent);
+}
+
+.page-recr-wallet .wm-st-chip--proc {
+  background: var(--brand-info-soft);
+  color: var(--brand-info);
+}
+
+.page-recr-wallet .wm-st-chip--proj {
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.page-recr-wallet .wm-st-chip--pend {
+  background: var(--brand-warning-soft);
+  color: var(--lead-pending);
+}
+
+.page-recr-wallet .wm-st-chip--disp {
+  background: var(--brand-danger-soft);
+  color: var(--brand-danger);
+}
+
+/* Trigger badges */
+.page-recr-wallet .wm-trig--solid {
+  background: var(--brand-success-soft);
+  color: var(--brand-success);
+}
+
+.page-recr-wallet .wm-trig--recurring {
+  background: var(--brand-accent-soft);
+  color: var(--text-on-accent);
+}
+
+[data-bs-theme="dark"] .page-recr-wallet .wm-trig--recurring {
+  color: var(--brand-accent);
+}
+
+.page-recr-wallet .wm-trig--referral {
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+/* Ref link button */
+.page-recr-wallet .wm-ref-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.page-recr-wallet .wm-ref-btn:hover {
+  text-decoration: underline;
+}
+
+/* S7 — Quick Withdraw Panel */
+.page-recr-wallet .wm-withdraw-card {
+  background: var(--surface-1);
+  border: 1.5px solid rgba(var(--brand-primary-rgb), 0.25);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+
+.page-recr-wallet .wm-rail-tile {
+  width: 100%;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--surface-1);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-wallet .wm-rail-tile:hover {
+  border-color: var(--brand-primary);
+  background: var(--surface-2);
+}
+
+.page-recr-wallet .wm-rail-tile.is-selected {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  box-shadow: 0 0 0 3px rgba(var(--brand-primary-rgb), 0.12);
+}
+
+.page-recr-wallet .wm-preset-btn {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+}
+
+.page-recr-wallet .wm-preset-btn:hover:not(:disabled) {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+.page-recr-wallet .wm-preset-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* S8 — Tax Stub Row */
+.page-recr-wallet .wm-tax-row {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Monospace CSV / Receipt preview */
+.page-recr-wallet .wm-code-preview {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  max-height: 210px;
+  overflow: auto;
+  white-space: pre;
+  color: var(--text-primary);
+}
+
+.page-recr-wallet .wm-receipt-sheet {
+  background: var(--surface-1);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.page-recr-wallet .wm-tool-pill {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+}
+
+.page-recr-wallet .wm-tool-pill:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}

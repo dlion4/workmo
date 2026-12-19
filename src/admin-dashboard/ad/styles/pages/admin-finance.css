@@ -1,0 +1,205 @@
+/* WORKMO AD-6 Page-Scoped Styles — src/styles/pages/admin-finance.css */
+.page-admin-finance {
+  padding-bottom: var(--space-7);
+}
+
+/* S1 — Finance State Ribbon */
+.page-admin-finance .wm-fin-ribbon {
+  background-color: var(--surface-1);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px var(--space-4);
+}
+@media (min-width: 1200px) {
+  .page-admin-finance .wm-fin-ribbon {
+    padding: 10px var(--space-5);
+  }
+}
+.page-admin-finance .wm-fin-ribbon-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.page-admin-finance .wm-fin-ribbon-pills {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.page-admin-finance .wm-fin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-0);
+  color: var(--text-primary);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.page-admin-finance .wm-fin-pill:hover {
+  background-color: var(--surface-2);
+  border-color: var(--border-strong);
+}
+.page-admin-finance .wm-fin-pill--accent {
+  background-color: var(--brand-accent-soft);
+  border-color: var(--brand-accent-border);
+  color: var(--brand-accent-ink);
+}
+.page-admin-finance .wm-fin-pill--success {
+  background-color: var(--brand-success-soft);
+  border-color: var(--brand-success-border);
+  color: var(--brand-success-ink);
+}
+.page-admin-finance .wm-fin-pill--purple {
+  background-color: var(--brand-purple-soft);
+  border-color: var(--brand-purple-border);
+  color: var(--brand-purple-ink);
+}
+.page-admin-finance .wm-fin-pill--sos {
+  background-color: var(--brand-sos-soft);
+  border-color: var(--brand-sos-border);
+  color: var(--brand-sos-ink);
+}
+
+/* S3 — Org Money Curve */
+.page-admin-finance .wm-fin-chart-box {
+  width: 100%;
+  height: 310px;
+}
+
+/* S4 — Portfolio Breakdown Bars & Cards */
+.page-admin-finance .wm-port-card {
+  background-color: var(--surface-0);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.page-admin-finance .wm-port-bar {
+  display: flex;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background-color: var(--surface-3);
+  gap: 2px;
+}
+.page-admin-finance .wm-port-seg {
+  height: 100%;
+  transition: width var(--dur-slow) var(--ease-out);
+}
+.page-admin-finance .wm-port-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  padding: 3px 0;
+}
+.page-admin-finance .wm-port-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* S5 — Treasury & Virtual Account Cards */
+.page-admin-finance .wm-pool-banner {
+  background-color: var(--brand-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.page-admin-finance .wm-pool-banner h3 {
+  color: var(--text-on-primary);
+  margin: 0;
+  font-size: 1.05rem;
+}
+.page-admin-finance .wm-pool-metric {
+  background-color: var(--sidebar-bg-2);
+  border: 1px solid var(--border-on-navy);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  min-width: 150px;
+}
+
+/* S7 — Finance Alert Cards */
+.page-admin-finance .wm-fin-alert {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-left-width: 4px;
+  padding: 14px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: var(--surface-1);
+}
+.page-admin-finance .wm-fin-alert--critical {
+  border-left-color: var(--brand-sos);
+  background-color: color-mix(in srgb, var(--brand-sos) 3%, var(--surface-1));
+}
+.page-admin-finance .wm-fin-alert--warning {
+  border-left-color: var(--brand-warning);
+  background-color: color-mix(in srgb, var(--brand-warning) 4%, var(--surface-1));
+}
+.page-admin-finance .wm-fin-alert--resolved {
+  opacity: 0.65;
+  background-color: var(--surface-2);
+  border-left-color: var(--brand-success);
+}
+
+/* S8 — Finance Quick Action Tiles */
+.page-admin-finance .wm-fin-qa {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-0);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.page-admin-finance .wm-fin-qa:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--brand-primary-border);
+  background-color: var(--surface-1);
+}
+.page-admin-finance .wm-fin-qa-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+
+.page-admin-finance .wm-scope-notice {
+  max-width: 620px;
+  margin: 40px auto;
+  text-align: center;
+}

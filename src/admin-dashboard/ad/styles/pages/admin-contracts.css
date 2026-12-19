@@ -1,0 +1,364 @@
+/* WORKMO AD-5 Page-Scoped Styles — src/styles/pages/admin-contracts.css */
+.page-admin-contracts {
+  padding-bottom: var(--space-7);
+}
+
+/* Keep section labels readable at 6-across KPI density */
+.page-admin-contracts .wm-stat-label {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  min-height: 2.35em;
+  line-height: 1.2;
+}
+.page-admin-contracts .wm-stat-value {
+  font-size: 1.28rem;
+}
+.page-admin-contracts .wm-stat-foot .wm-text-tertiary {
+  overflow-wrap: anywhere;
+}
+
+/* Release banner */
+.page-admin-contracts .wm-release-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--brand-navy);
+  color: var(--text-on-navy);
+  box-shadow: var(--shadow-2);
+}
+.page-admin-contracts .wm-release-banner h3 {
+  color: var(--text-on-primary);
+  font-size: 1.02rem;
+  margin: 0 0 2px;
+  font-weight: 700;
+}
+.page-admin-contracts .wm-release-banner p {
+  font-size: var(--fs-xs);
+  color: var(--text-on-navy-muted);
+  margin: 0;
+}
+.page-admin-contracts .wm-release-version {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--brand-accent);
+  color: var(--text-on-accent);
+}
+
+/* S2 — Product cards */
+.page-admin-contracts .wm-product-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--product-accent, var(--brand-primary));
+  border-radius: var(--radius-md);
+  background-color: var(--surface-1);
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.page-admin-contracts .wm-product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+.page-admin-contracts .wm-product-card--inactive {
+  background-color: var(--surface-0);
+  border-style: dashed;
+}
+.page-admin-contracts .wm-product-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  background-color: color-mix(in srgb, var(--product-accent, var(--brand-primary)) 12%, white);
+  color: color-mix(in srgb, var(--product-accent, var(--brand-primary)) 72%, black);
+  flex-shrink: 0;
+}
+.page-admin-contracts .wm-product-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.page-admin-contracts .wm-product-cover-line {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.page-admin-contracts .wm-product-cover-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+  border: 1px solid var(--border-strong);
+}
+
+/* S4 — Coverage matrix */
+.page-admin-contracts .wm-matrix-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-1);
+}
+.page-admin-contracts .wm-matrix {
+  width: 100%;
+  min-width: 940px;
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+}
+.page-admin-contracts .wm-matrix thead th {
+  position: sticky;
+  top: 0;
+  background-color: var(--surface-2);
+  color: var(--text-tertiary);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+  z-index: 1;
+}
+.page-admin-contracts .wm-matrix thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  min-width: 168px;
+  text-align: left;
+}
+.page-admin-contracts .wm-matrix tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: var(--surface-1);
+  text-align: left;
+  font-weight: 600;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+.page-admin-contracts .wm-matrix tbody td {
+  padding: 6px 4px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.page-admin-contracts .wm-matrix tbody tr:last-child th,
+.page-admin-contracts .wm-matrix tbody tr:last-child td {
+  border-bottom: 0;
+}
+.page-admin-contracts .wm-matrix-cell {
+  width: 100%;
+  min-width: 74px;
+  min-height: 34px;
+  padding: 5px 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  background-color: var(--surface-0);
+  color: var(--text-secondary);
+  font-size: 0.65rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.page-admin-contracts .wm-matrix-cell:hover {
+  border-color: var(--brand-primary);
+}
+.page-admin-contracts .wm-matrix-cell--workmo {
+  background-color: var(--brand-secondary-soft);
+  color: var(--brand-success-ink);
+  border-color: var(--brand-secondary-border);
+}
+.page-admin-contracts .wm-matrix-cell--split {
+  background-color: var(--brand-accent-soft);
+  color: var(--brand-accent-ink);
+  border-color: var(--brand-accent-border);
+}
+.page-admin-contracts .wm-matrix-cell--sponsor {
+  background-color: var(--brand-purple-soft);
+  color: var(--brand-purple-ink);
+  border-color: var(--brand-purple-border);
+}
+.page-admin-contracts .wm-matrix-cell--worker {
+  background-color: var(--surface-2);
+  color: var(--text-secondary);
+}
+.page-admin-contracts .wm-matrix-cell--none {
+  background-color: var(--surface-0);
+  color: var(--text-muted);
+  border-style: dashed;
+}
+.page-admin-contracts .wm-matrix-static {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 74px;
+  padding: 7px 4px;
+  border-radius: var(--radius-xs);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+}
+.page-admin-contracts .wm-matrix-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* S5 — Repayment defaults */
+.page-admin-contracts .wm-repay-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-1);
+  box-shadow: var(--shadow-1);
+}
+.page-admin-contracts .wm-repay-meter {
+  display: flex;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-3);
+  overflow: hidden;
+}
+.page-admin-contracts .wm-repay-meter > span {
+  background-color: var(--brand-primary);
+  border-radius: var(--radius-pill);
+}
+
+/* S6 — Eligibility rules */
+.page-admin-contracts .wm-elig-card {
+  height: 100%;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-0);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.page-admin-contracts .wm-elig-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.page-admin-contracts .wm-elig-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+}
+
+/* S7 — Templates */
+.page-admin-contracts .wm-tpl-card {
+  height: 100%;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-1);
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.page-admin-contracts .wm-tpl-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+.page-admin-contracts .wm-tpl-card--draft {
+  border-left: 3px solid var(--brand-warning);
+}
+.page-admin-contracts .wm-tpl-card--archived {
+  background-color: var(--surface-2);
+  border-style: dashed;
+}
+
+/* S8 — Audit */
+.page-admin-contracts .wm-audit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-0);
+}
+
+/* Editor overlays */
+.page-admin-contracts .wm-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 575.98px) {
+  .page-admin-contracts .wm-editor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.page-admin-contracts .wm-editor-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-0);
+}
+.page-admin-contracts .wm-editor-gate {
+  border-top: 1px dashed var(--brand-warning-border);
+  background-color: var(--brand-warning-soft);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Public preview */
+.page-admin-contracts .wm-preview-shell {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-0);
+  padding: 16px;
+}
+.page-admin-contracts .wm-preview-hero {
+  border-radius: var(--radius-sm);
+  background-color: var(--brand-navy);
+  color: var(--text-on-primary);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 767.98px) {
+  .page-admin-contracts .wm-matrix {
+    min-width: 820px;
+  }
+}

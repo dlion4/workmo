@@ -1,0 +1,206 @@
+/* WORKMO AD-7 Page-Scoped Styles — src/styles/pages/admin-loans.css */
+.page-admin-loans {
+  padding-bottom: var(--space-7);
+}
+
+/* 6-across KPI density: readable wrapped labels, compact figures */
+.page-admin-loans .wm-stat-label {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  min-height: 2.35em;
+  line-height: 1.2;
+}
+.page-admin-loans .wm-stat-value {
+  font-size: 1.28rem;
+}
+.page-admin-loans .wm-stat-foot .wm-text-tertiary {
+  overflow-wrap: anywhere;
+}
+
+/* Defer layout/paint of below-the-fold sections until they approach the viewport.
+   Content stays in the DOM and fully interactive; only rendering work is deferred. */
+.page-admin-loans section.wm-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 780px;
+}
+
+/* S4 — Approval queue cards */
+.page-admin-loans .wm-approval-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-1);
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.page-admin-loans .wm-approval-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+.page-admin-loans .wm-approval-card--cosign {
+  border-top-color: var(--brand-accent);
+}
+
+/* S5 — Collection monitoring risk chips */
+.page-admin-loans .wm-coll-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+.page-admin-loans .wm-coll-chip--collected { background-color: var(--brand-success-soft); color: var(--brand-success-ink); border-color: var(--brand-success-border); }
+.page-admin-loans .wm-coll-chip--scheduled { background-color: var(--brand-primary-soft); color: var(--brand-primary-hover); border-color: var(--brand-primary-border); }
+.page-admin-loans .wm-coll-chip--retrying { background-color: var(--brand-warning-soft); color: var(--brand-warning-ink); border-color: var(--brand-warning-border); }
+.page-admin-loans .wm-coll-chip--missed { background-color: var(--brand-sos-soft); color: var(--brand-sos-ink); border-color: var(--brand-sos-border); }
+.page-admin-loans .wm-coll-chip--grace { background-color: var(--brand-info-soft); color: var(--brand-info-ink); border-color: var(--brand-info-border); }
+.page-admin-loans .wm-coll-chip--not-started { background-color: var(--surface-2); color: var(--text-secondary); border-color: var(--border-strong); }
+
+.page-admin-loans .wm-coll-row--missed { background-color: color-mix(in srgb, var(--brand-sos) 3%, var(--surface-1)); }
+.page-admin-loans .wm-coll-row--grace { background-color: color-mix(in srgb, var(--brand-info) 3%, var(--surface-1)); }
+
+/* S6 — Restructure / write-off tiles */
+.page-admin-loans .wm-action-tile {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-0);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.page-admin-loans .wm-action-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--brand-primary-border);
+  background-color: var(--surface-1);
+}
+.page-admin-loans .wm-action-tile-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+
+/* S7 — Loan-free certification */
+.page-admin-loans .wm-callout--between {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.page-admin-loans .wm-cert-banner {
+  background-color: var(--brand-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.page-admin-loans .wm-cert-banner h3 {
+  color: var(--text-on-primary);
+  font-size: 1rem;
+  margin: 0;
+}
+.page-admin-loans .wm-cert-card {
+  height: 100%;
+  padding: 14px;
+  border: 1px dashed var(--brand-success-border);
+  border-radius: var(--radius-md);
+  background-color: var(--brand-success-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.page-admin-loans .wm-cert-no {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--brand-success-ink);
+}
+
+/* S8 — Analytics */
+.page-admin-loans .wm-loan-chart-box {
+  width: 100%;
+  height: 280px;
+}
+.page-admin-loans .wm-breakdown-bar {
+  display: flex;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background-color: var(--surface-3);
+  gap: 2px;
+  margin-bottom: 10px;
+}
+.page-admin-loans .wm-breakdown-seg {
+  height: 100%;
+  transition: width var(--dur-slow) var(--ease-out);
+}
+.page-admin-loans .wm-breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  padding: 3px 0;
+}
+.page-admin-loans .wm-breakdown-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Scope guard */
+.page-admin-loans .wm-scope-notice {
+  max-width: 620px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+/* 4-eyes / threshold chip for tiles */
+.page-admin-loans .wm-risk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: var(--radius-xs);
+  font-size: 0.65rem;
+  font-weight: 700;
+  background-color: var(--brand-sos-soft);
+  color: var(--brand-sos-ink);
+  border: 1px solid var(--brand-sos-border);
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .page-admin-loans .wm-loan-chart-box {
+    height: 230px;
+  }
+}

@@ -1,0 +1,587 @@
+/* src/styles/pages/recr-communications.css — Page-scoped stylesheet for R-7 Communications */
+/* Tokens only from tokens.css — no raw hex, no !important, no new fonts */
+
+.page-recr-communications .wm-comms-hero {
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-lg);
+  padding: 22px 26px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--sidebar-border);
+  box-shadow: var(--shadow-2);
+}
+
+.page-recr-communications .wm-comms-hero::after {
+  content: "";
+  position: absolute;
+  top: -85px;
+  right: -70px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(var(--brand-accent-rgb), 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-recr-communications .wm-comms-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(var(--brand-accent-rgb), 0.2);
+  color: var(--brand-accent);
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.42);
+}
+
+.page-recr-communications .wm-hero-stat {
+  background: var(--sidebar-bg-2);
+  border: 1px solid var(--sidebar-border);
+  border-radius: var(--radius-md);
+  padding: 9px 14px;
+  min-width: 112px;
+  text-align: left;
+}
+
+/* Tool pills */
+.page-recr-communications .wm-tool-pill {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+}
+
+.page-recr-communications .wm-tool-pill:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+/* Mini tabs */
+.page-recr-communications .wm-mini-tabs {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  flex-wrap: wrap;
+}
+
+.page-recr-communications .wm-mini-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-communications .wm-mini-tab.is-active {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-1);
+}
+
+.page-recr-communications .wm-mini-tab__count {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+}
+
+.page-recr-communications .wm-mini-tab__count--unread {
+  background: var(--brand-accent);
+  color: var(--text-on-accent);
+}
+
+/* S2 — Thread list */
+.page-recr-communications .wm-thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 620px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.page-recr-communications .wm-thread-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-left-width: 3px;
+  background: var(--surface-1);
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-communications .wm-thread-item:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-2);
+}
+
+.page-recr-communications .wm-thread-item.is-active {
+  background: var(--brand-primary-soft);
+  border-color: var(--brand-primary);
+}
+
+.page-recr-communications .wm-thread-item.is-unread .wm-thread-name {
+  font-weight: 700;
+}
+
+.page-recr-communications .wm-cat--recruit { border-left-color: var(--brand-primary); }
+.page-recr-communications .wm-cat--support { border-left-color: var(--brand-info); }
+.page-recr-communications .wm-cat--finance { border-left-color: var(--brand-accent); }
+.page-recr-communications .wm-cat--broadcast { border-left-color: var(--brand-purple); }
+
+.page-recr-communications .wm-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.74rem;
+  flex-shrink: 0;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  border: 1.5px solid rgba(var(--brand-primary-rgb), 0.2);
+}
+
+.page-recr-communications .wm-avatar--support { background: var(--brand-info-soft); color: var(--brand-info); }
+.page-recr-communications .wm-avatar--finance { background: var(--brand-accent-soft); color: var(--text-on-accent); }
+.page-recr-communications .wm-avatar--broadcast { background: var(--brand-purple-soft); color: var(--brand-purple); }
+
+[data-bs-theme="dark"] .page-recr-communications .wm-avatar--finance {
+  color: var(--brand-accent);
+}
+
+.page-recr-communications .wm-unread-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--brand-accent);
+  flex-shrink: 0;
+  animation: rdPulse 1.4s ease-in-out infinite;
+}
+
+.page-recr-communications .wm-unread-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-accent);
+  color: var(--text-on-accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* S3 — Thread view */
+.page-recr-communications .wm-thread-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+}
+
+.page-recr-communications .wm-bubbles {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 440px;
+  min-height: 260px;
+  padding: 14px;
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.page-recr-communications .wm-bubble {
+  max-width: 82%;
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  box-shadow: var(--shadow-1);
+  animation: wmReveal 240ms var(--ease-out) both;
+  word-break: break-word;
+}
+
+.page-recr-communications .wm-bubble--in {
+  align-self: flex-start;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-bottom-left-radius: 4px;
+}
+
+.page-recr-communications .wm-bubble--out {
+  align-self: flex-end;
+  background: var(--brand-primary);
+  color: var(--text-on-primary);
+  border-bottom-right-radius: 4px;
+}
+
+.page-recr-communications .wm-bubble--system {
+  align-self: center;
+  max-width: 92%;
+  background: var(--brand-accent-soft);
+  color: var(--text-on-accent);
+  font-size: 0.74rem;
+  text-align: center;
+  border: 1px dashed rgba(var(--brand-accent-rgb), 0.5);
+  box-shadow: none;
+}
+
+[data-bs-theme="dark"] .page-recr-communications .wm-bubble--system {
+  color: var(--brand-accent);
+}
+
+.page-recr-communications .wm-bubble__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.66rem;
+  opacity: 0.82;
+  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+}
+
+.page-recr-communications .wm-bubble--out .wm-bubble__meta {
+  justify-content: flex-end;
+}
+
+.page-recr-communications .wm-att-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  margin-top: 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.page-recr-communications .wm-att-chip:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.page-recr-communications .wm-quick-reply {
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--dur-fast);
+}
+
+.page-recr-communications .wm-quick-reply:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+/* Channel chip */
+.page-recr-communications .wm-chan-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.page-recr-communications .wm-chan-chip--whatsapp { background: var(--brand-success-soft); color: var(--brand-secondary); }
+.page-recr-communications .wm-chan-chip--sms { background: var(--brand-primary-soft); color: var(--brand-primary); }
+.page-recr-communications .wm-chan-chip--inapp { background: var(--brand-purple-soft); color: var(--brand-purple); }
+.page-recr-communications .wm-chan-chip--email { background: var(--brand-info-soft); color: var(--brand-info); }
+.page-recr-communications .wm-chan-chip--call { background: var(--surface-3); color: var(--text-primary); }
+
+/* S4 — Broadcast cards */
+.page-recr-communications .wm-bcast-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-top-width: 3px;
+  border-radius: var(--radius-md);
+  padding: 15px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  box-shadow: var(--shadow-1);
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.page-recr-communications .wm-bcast-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.page-recr-communications .wm-bcast-card.is-unread {
+  background: var(--brand-primary-soft);
+}
+
+.page-recr-communications .wm-bc--commission { border-top-color: var(--brand-accent); }
+.page-recr-communications .wm-bc--policy { border-top-color: var(--brand-primary); }
+.page-recr-communications .wm-bc--jobs { border-top-color: var(--brand-secondary); }
+.page-recr-communications .wm-bc--training { border-top-color: var(--brand-purple); }
+.page-recr-communications .wm-bc--safety { border-top-color: var(--brand-sos); }
+
+.page-recr-communications .wm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.page-recr-communications .wm-pill--commission { background: var(--brand-accent-soft); color: var(--text-on-accent); }
+.page-recr-communications .wm-pill--policy { background: var(--brand-primary-soft); color: var(--brand-primary); }
+.page-recr-communications .wm-pill--jobs { background: var(--brand-success-soft); color: var(--brand-secondary); }
+.page-recr-communications .wm-pill--training { background: var(--brand-purple-soft); color: var(--brand-purple); }
+.page-recr-communications .wm-pill--safety { background: var(--brand-sos-soft); color: var(--brand-sos); }
+.page-recr-communications .wm-pill--muted { background: var(--surface-2); color: var(--text-tertiary); }
+.page-recr-communications .wm-pill--sim { background: var(--brand-accent-soft); color: var(--text-on-accent); }
+
+[data-bs-theme="dark"] .page-recr-communications .wm-pill--commission,
+[data-bs-theme="dark"] .page-recr-communications .wm-pill--sim {
+  color: var(--brand-accent);
+}
+
+/* S5 — Quick actions */
+.page-recr-communications .wm-quick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 15px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-1);
+  text-align: left;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transition: all 160ms var(--ease-out);
+}
+
+.page-recr-communications .wm-quick:hover {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.page-recr-communications .wm-quick__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* S6 — Templates */
+.page-recr-communications .wm-tpl-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-1);
+}
+
+.page-recr-communications .wm-tpl-body {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  flex: 1;
+}
+
+.page-recr-communications .wm-merge-chip {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-1);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--brand-primary);
+  cursor: pointer;
+}
+
+.page-recr-communications .wm-merge-chip:hover {
+  background: var(--brand-primary-soft);
+}
+
+/* S7 — Channel preference matrix */
+.page-recr-communications .wm-pref-matrix {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.82rem;
+}
+
+.page-recr-communications .wm-pref-matrix th {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  padding: 9px 10px;
+  background: var(--surface-2);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.page-recr-communications .wm-pref-matrix th:first-child,
+.page-recr-communications .wm-pref-matrix td:first-child {
+  text-align: left;
+}
+
+.page-recr-communications .wm-pref-matrix td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.page-recr-communications .wm-chain-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+}
+
+.page-recr-communications .wm-chain-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* S8 — Search + archive */
+.page-recr-communications .wm-search-hit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.page-recr-communications .wm-search-hit:hover {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+.page-recr-communications mark.wm-hl {
+  background: var(--brand-accent-soft);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.page-recr-communications .wm-code-preview {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  white-space: pre-wrap;
+  color: var(--text-primary);
+}
+
+.page-recr-communications .wm-pick-tile {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--surface-1);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-communications .wm-pick-tile:hover {
+  border-color: var(--brand-primary);
+  background: var(--surface-2);
+}
+
+.page-recr-communications .wm-pick-tile.is-selected {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  box-shadow: 0 0 0 2px rgba(var(--brand-primary-rgb), 0.14);
+}
