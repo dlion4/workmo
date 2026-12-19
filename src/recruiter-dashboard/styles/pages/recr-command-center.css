@@ -1,0 +1,363 @@
+/* src/styles/pages/recr-command-center.css — Page-scoped stylesheet for R-2 Command Center */
+
+.page-recr-command-center .wm-cc-header {
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--sidebar-border);
+}
+
+.page-recr-command-center .wm-cc-header::after {
+  content: "";
+  position: absolute;
+  top: -90px;
+  right: -70px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255, 176, 32, 0.17) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* S2 — KPI tiles */
+.page-recr-command-center .wm-kpi {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 16px 14px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.page-recr-command-center .wm-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+  border-color: rgba(var(--brand-primary-rgb), 0.28);
+}
+
+.page-recr-command-center .wm-kpi__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.page-recr-command-center .wm-kpi__value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-size: 1.35rem;
+}
+
+.page-recr-command-center .wm-kpi__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.page-recr-command-center .wm-kpi__delta {
+  font-size: 0.74rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* S3 — Kanban board */
+.page-recr-command-center .wm-kanban {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 1199.98px) {
+  .page-recr-command-center .wm-kanban {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .page-recr-command-center .wm-kanban {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.page-recr-command-center .wm-kanban__col {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 132px;
+}
+
+.page-recr-command-center .wm-kanban__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--surface-3);
+}
+
+.page-recr-command-center .wm-kanban__count {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.page-recr-command-center .wm-kanban__card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-left-width: 3px;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+}
+
+.page-recr-command-center .wm-kanban__card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-2);
+}
+
+/* S4 — Earnings curve */
+.page-recr-command-center .wm-curve-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.page-recr-command-center .wm-curve-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: wmCurveDraw 1200ms var(--ease-out) forwards;
+}
+
+@keyframes wmCurveDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+.page-recr-command-center .wm-curve-dot {
+  opacity: 0;
+  animation: wmCurveDot 240ms var(--ease-out) forwards;
+}
+
+@keyframes wmCurveDot {
+  to { opacity: 1; }
+}
+
+.page-recr-command-center .wm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.page-recr-command-center .wm-legend__swatch {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.page-recr-command-center .wm-legend__swatch--dashed {
+  background: repeating-linear-gradient(90deg, var(--brand-primary) 0 4px, transparent 4px 8px);
+}
+
+/* S5 — Referrals */
+.page-recr-command-center .wm-ref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.page-recr-command-center .wm-ref-row:last-child {
+  border-bottom: none;
+}
+
+/* S6 — Quota + bonus tiers */
+.page-recr-command-center .wm-tier {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  font-size: 0.8rem;
+}
+
+.page-recr-command-center .wm-tier.is-reached {
+  border-color: var(--brand-secondary);
+  background: var(--brand-secondary-soft);
+}
+
+.page-recr-command-center .wm-tier.is-current {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  box-shadow: 0 0 0 1px rgba(var(--brand-primary-rgb), 0.3);
+}
+
+/* S7 — Alerts */
+.page-recr-command-center .wm-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-command-center .wm-alert:hover {
+  background: var(--surface-2);
+}
+
+.page-recr-command-center .wm-alert__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.page-recr-command-center .wm-alert--credit {
+  border-left: 3px solid var(--brand-accent);
+}
+
+.page-recr-command-center .wm-alert--solid {
+  border-left: 3px solid var(--brand-secondary);
+}
+
+.page-recr-command-center .wm-alert--blocked {
+  border-left: 3px solid var(--brand-danger);
+}
+
+.page-recr-command-center .wm-alert--info {
+  border-left: 3px solid var(--brand-primary);
+}
+
+/* S8 — Quick actions */
+.page-recr-command-center .wm-quick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-1);
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  transition: all 160ms var(--ease-out);
+  height: 100%;
+}
+
+.page-recr-command-center .wm-quick:hover {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.page-recr-command-center .wm-quick__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Rank ribbon in S1 */
+.page-recr-command-center .wm-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 176, 32, 0.18);
+  color: var(--brand-accent);
+  border: 1px solid rgba(255, 176, 32, 0.42);
+}
+
+.page-recr-command-center .wm-mini-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+}
+
+.page-recr-command-center .wm-mini-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-command-center .wm-mini-tab.is-active {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-1);
+}
+
+.page-recr-command-center .wm-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}

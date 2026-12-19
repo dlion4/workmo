@@ -1,22 +1,13 @@
 import type { Metadata } from "next";
-import "@/styles/pages/recruiter-command-center.css";
-import { MarketingNav } from "@/components/marketing/marketing-nav";
-import { StubPage } from "@/components/marketing/stub-page";
-import { NAV_LINKS } from "@/data/landing";
+import { Suspense } from "react";
+import RdHost from "@/recruiter-dashboard/RdHost";
 
-export const metadata: Metadata = { title: "Recruiter" };
+export const metadata: Metadata = { title: "Recruiter Dashboard" };
 
-export default function RecruiterDashboardStub() {
+export default function RecruiterDashboardPage() {
   return (
-    <>
-      <MarketingNav links={NAV_LINKS} />
-      <StubPage
-        pageClass="page-recruiter-command-center"
-        code="R-2"
-        title="Recruiter"
-        blurb="Your leads, earnings and referrals open in the dashboard build step. Your sign-in is saved."
-        icon="bi-people"
-      />
-    </>
+    <Suspense fallback={<div className="rd-loading">Loading Recruiter Dashboard…</div>}>
+      <RdHost />
+    </Suspense>
   );
 }

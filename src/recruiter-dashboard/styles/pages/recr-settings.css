@@ -1,0 +1,513 @@
+/* src/styles/pages/recr-settings.css — Page-scoped stylesheet for R-9 Account & Settings */
+/* Tokens only from tokens.css — no raw hex, no !important, no new fonts */
+
+.page-recr-settings .wm-set-hero {
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--sidebar-border);
+  box-shadow: var(--shadow-2);
+}
+
+.page-recr-settings .wm-set-hero::after {
+  content: "";
+  position: absolute;
+  top: -90px;
+  right: -70px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(var(--brand-accent-rgb), 0.19) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-recr-settings .wm-set-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(var(--brand-accent-rgb), 0.2);
+  color: var(--brand-accent);
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.42);
+}
+
+.page-recr-settings .wm-hero-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--sidebar-bg-2);
+  color: var(--brand-accent);
+  border: 2.5px solid var(--brand-accent);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.page-recr-settings .wm-hero-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Frozen / Deletion status banner */
+.page-recr-settings .wm-status-banner {
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.84rem;
+}
+
+.page-recr-settings .wm-status-banner--frozen {
+  background: var(--brand-warning-soft);
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.5);
+  border-left: 4px solid var(--brand-warning);
+  color: var(--text-on-accent);
+}
+
+[data-bs-theme="dark"] .page-recr-settings .wm-status-banner--frozen {
+  color: var(--brand-accent);
+}
+
+.page-recr-settings .wm-status-banner--danger {
+  background: var(--brand-danger-soft);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  border-left: 4px solid var(--brand-danger);
+  color: var(--brand-danger);
+}
+
+/* Section jump nav pills */
+.page-recr-settings .wm-jump-pill {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-settings .wm-jump-pill:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+/* S1 — Profile avatar upload */
+.page-recr-settings .wm-avatar-lg {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--brand-navy);
+  color: var(--brand-accent);
+  border: 3px solid var(--brand-accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.page-recr-settings .wm-avatar-lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-recr-settings .wm-county-chip {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+}
+
+.page-recr-settings .wm-county-chip:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.page-recr-settings .wm-county-chip.is-selected {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--text-on-primary);
+  font-weight: 600;
+}
+
+/* S2 — Security tiles & session row */
+.page-recr-settings .wm-sec-tile {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page-recr-settings .wm-sec-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.page-recr-settings .wm-sec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.page-recr-settings .wm-sec-pill--ok {
+  background: var(--brand-success-soft);
+  color: var(--brand-success);
+}
+
+.page-recr-settings .wm-sec-pill--warn {
+  background: var(--brand-warning-soft);
+  color: var(--lead-pending);
+}
+
+.page-recr-settings .wm-sec-pill--info {
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.page-recr-settings .wm-sec-pill--danger {
+  background: var(--brand-danger-soft);
+  color: var(--brand-danger);
+}
+
+.page-recr-settings .wm-session-row {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.page-recr-settings .wm-session-row--current {
+  border-left: 3px solid var(--brand-secondary);
+}
+
+/* S3 — Locked payment details */
+.page-recr-settings .wm-locked-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--brand-navy);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+}
+
+.page-recr-settings .wm-locked-field {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  height: 100%;
+}
+
+.page-recr-settings .wm-locked-field__label {
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.page-recr-settings .wm-locked-field__val {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  margin-top: 3px;
+  word-break: break-word;
+}
+
+.page-recr-settings .wm-lock-notice {
+  background: var(--brand-accent-soft);
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.45);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  color: var(--text-on-accent);
+}
+
+[data-bs-theme="dark"] .page-recr-settings .wm-lock-notice {
+  color: var(--brand-accent);
+}
+
+/* S4 — Commission model cards */
+.page-recr-settings .wm-model-box {
+  background: var(--surface-2);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  height: 100%;
+}
+
+.page-recr-settings .wm-model-box--active {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+/* S5 — Notification matrix */
+.page-recr-settings .wm-pref-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.82rem;
+}
+
+.page-recr-settings .wm-pref-table th {
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  background: var(--surface-2);
+  padding: 9px 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.page-recr-settings .wm-pref-table th:first-child,
+.page-recr-settings .wm-pref-table td:first-child {
+  text-align: left;
+}
+
+.page-recr-settings .wm-pref-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* S6 — Appearance swatch pickers */
+.page-recr-settings .wm-theme-tile {
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-subtle);
+  background: var(--surface-1);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
+  height: 100%;
+}
+
+.page-recr-settings .wm-theme-tile:hover {
+  border-color: rgba(var(--brand-primary-rgb), 0.45);
+}
+
+.page-recr-settings .wm-theme-tile.is-selected {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  box-shadow: 0 0 0 3px rgba(var(--brand-primary-rgb), 0.12);
+}
+
+.page-recr-settings .wm-theme-preview {
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.page-recr-settings .wm-theme-preview__rail {
+  width: 24%;
+  background: var(--brand-navy);
+}
+
+.page-recr-settings .wm-theme-preview__body--light {
+  flex: 1;
+  background: var(--bs-gray-100);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.page-recr-settings .wm-theme-preview__body--dark {
+  flex: 1;
+  background: var(--bs-gray-900);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.page-recr-settings .wm-theme-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--brand-primary);
+  width: 55%;
+}
+
+.page-recr-settings .wm-theme-bar--gold {
+  background: var(--brand-accent);
+  width: 35%;
+}
+
+/* S7 — Consent accordion */
+.page-recr-settings .wm-acc-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.page-recr-settings .wm-acc-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.page-recr-settings .wm-acc-trigger:hover {
+  background: var(--surface-2);
+}
+
+/* S8 — Danger zone */
+.page-recr-settings .wm-danger-card {
+  background: var(--surface-1);
+  border: 1.5px solid rgba(220, 38, 38, 0.35);
+  border-left: 4px solid var(--brand-danger);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+}
+
+.page-recr-settings .wm-danger-row {
+  padding: 13px 15px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Password strength bar & backup codes */
+.page-recr-settings .wm-code-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.page-recr-settings .wm-backup-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+
+.page-recr-settings .wm-code-preview {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  max-height: 200px;
+  overflow: auto;
+  white-space: pre;
+  color: var(--text-primary);
+}
+
+.page-recr-settings .wm-audit-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.page-recr-settings .wm-audit-row:last-child {
+  border-bottom: none;
+}
+
+.page-recr-settings .wm-pick-tile {
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--surface-1);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-settings .wm-pick-tile:hover {
+  border-color: var(--brand-primary);
+  background: var(--surface-2);
+}
+
+.page-recr-settings .wm-pick-tile.is-selected {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  box-shadow: 0 0 0 2px rgba(var(--brand-primary-rgb), 0.14);
+}

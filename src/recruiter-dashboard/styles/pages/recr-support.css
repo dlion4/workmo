@@ -1,0 +1,439 @@
+/* src/styles/pages/recr-support.css — Page-scoped stylesheet for R-8 Support (/recruiter/support) */
+/* Tokens only from tokens.css — no raw hex, no !important, no new fonts */
+
+.page-recr-support .wm-sup-hero {
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--sidebar-border);
+  box-shadow: var(--shadow-2);
+}
+
+.page-recr-support .wm-sup-hero::after {
+  content: "";
+  position: absolute;
+  top: -90px;
+  right: -70px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(var(--brand-accent-rgb), 0.19) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-recr-support .wm-sup-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(var(--brand-accent-rgb), 0.2);
+  color: var(--brand-accent);
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.42);
+}
+
+.page-recr-support .wm-hero-stat {
+  background: var(--sidebar-bg-2);
+  border: 1px solid var(--sidebar-border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  min-width: 112px;
+  text-align: left;
+}
+
+/* S1 — Quick topic cards */
+.page-recr-support .wm-topic-card {
+  background: var(--surface-1);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 15px;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-support .wm-topic-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+  border-color: rgba(var(--brand-primary-rgb), 0.35);
+}
+
+.page-recr-support .wm-topic-card.is-active {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  box-shadow: 0 0 0 3px rgba(var(--brand-primary-rgb), 0.12);
+}
+
+.page-recr-support .wm-topic-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+/* Tool pill bar */
+.page-recr-support .wm-tool-pill {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+}
+
+.page-recr-support .wm-tool-pill:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+/* Mini-tabs */
+.page-recr-support .wm-mini-tabs {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  flex-wrap: wrap;
+}
+
+.page-recr-support .wm-mini-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-support .wm-mini-tab.is-active {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-1);
+}
+
+/* Ticket status & priority pills */
+.page-recr-support .wm-tkt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.page-recr-support .wm-tkt-pill--open {
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.page-recr-support .wm-tkt-pill--in-progress {
+  background: var(--brand-info-soft);
+  color: var(--brand-info);
+}
+
+.page-recr-support .wm-tkt-pill--waiting {
+  background: var(--brand-warning-soft);
+  color: var(--lead-pending);
+}
+
+.page-recr-support .wm-tkt-pill--escalated {
+  background: var(--brand-danger-soft);
+  color: var(--brand-danger);
+}
+
+.page-recr-support .wm-tkt-pill--resolved {
+  background: var(--brand-success-soft);
+  color: var(--brand-success);
+}
+
+.page-recr-support .wm-tkt-pill--closed {
+  background: var(--surface-2);
+  color: var(--text-tertiary);
+}
+
+.page-recr-support .wm-prio--urgent {
+  background: var(--brand-danger-soft);
+  color: var(--brand-danger);
+}
+
+.page-recr-support .wm-prio--high {
+  background: var(--brand-accent-soft);
+  color: var(--text-on-accent);
+}
+
+[data-bs-theme="dark"] .page-recr-support .wm-prio--high {
+  color: var(--brand-accent);
+}
+
+.page-recr-support .wm-prio--normal {
+  background: var(--surface-2);
+  color: var(--text-secondary);
+}
+
+.page-recr-support .wm-ref-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  cursor: pointer;
+}
+
+.page-recr-support .wm-ref-btn:hover {
+  text-decoration: underline;
+}
+
+/* S4 — FAQ accordion */
+.page-recr-support .wm-faq-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  overflow: hidden;
+  margin-bottom: 8px;
+  transition: border-color var(--dur-fast);
+}
+
+.page-recr-support .wm-faq-item.is-open {
+  border-color: rgba(var(--brand-primary-rgb), 0.35);
+}
+
+.page-recr-support .wm-faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.87rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.page-recr-support .wm-faq-trigger:hover {
+  background: var(--surface-2);
+}
+
+/* S5 — Field Guides */
+.page-recr-support .wm-guide-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-top-width: 3px;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-support .wm-guide-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.page-recr-support .wm-guide-card--primary { border-top-color: var(--brand-primary); }
+.page-recr-support .wm-guide-card--accent { border-top-color: var(--brand-accent); }
+.page-recr-support .wm-guide-card--success { border-top-color: var(--brand-secondary); }
+.page-recr-support .wm-guide-card--purple { border-top-color: var(--brand-purple); }
+.page-recr-support .wm-guide-card--navy { border-top-color: var(--brand-navy); }
+.page-recr-support .wm-guide-card--info { border-top-color: var(--brand-info); }
+
+.page-recr-support .wm-guide-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* S6 — Live Chat card */
+.page-recr-support .wm-livechat-card {
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  border: 1px solid var(--sidebar-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-recr-support .wm-livechat-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--brand-secondary);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.page-recr-support .wm-chat-preview {
+  background: var(--sidebar-bg-2);
+  border: 1px solid var(--sidebar-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+/* S7 — Locked payment details change request section */
+.page-recr-support .wm-locked-section {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--brand-navy);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+}
+
+.page-recr-support .wm-locked-field {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  height: 100%;
+}
+
+.page-recr-support .wm-locked-field__label {
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.page-recr-support .wm-locked-field__val {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  margin-top: 3px;
+  word-break: break-word;
+}
+
+.page-recr-support .wm-lock-notice {
+  background: var(--brand-accent-soft);
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.45);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  color: var(--text-on-accent);
+}
+
+[data-bs-theme="dark"] .page-recr-support .wm-lock-notice {
+  color: var(--brand-accent);
+}
+
+/* S8 — Escalation tiers */
+.page-recr-support .wm-esc-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  padding: 15px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-1);
+}
+
+.page-recr-support .wm-esc-card--t1 { border-left-color: var(--brand-primary); }
+.page-recr-support .wm-esc-card--t2 { border-left-color: var(--brand-accent); }
+.page-recr-support .wm-esc-card--t3 { border-left-color: var(--brand-purple); }
+.page-recr-support .wm-esc-card--sos { border-left-color: var(--brand-sos); }
+
+.page-recr-support .wm-ticket-msg {
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.page-recr-support .wm-ticket-msg--agent {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.page-recr-support .wm-ticket-msg--recruiter {
+  background: var(--brand-primary-soft);
+  border: 1px solid rgba(var(--brand-primary-rgb), 0.22);
+}
+
+.page-recr-support .wm-ticket-msg--system {
+  background: var(--brand-accent-soft);
+  border: 1px dashed rgba(var(--brand-accent-rgb), 0.45);
+  color: var(--text-on-accent);
+  font-size: 0.76rem;
+}
+
+[data-bs-theme="dark"] .page-recr-support .wm-ticket-msg--system {
+  color: var(--brand-accent);
+}
+
+.page-recr-support .wm-pick-tile {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--surface-1);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-support .wm-pick-tile:hover {
+  border-color: var(--brand-primary);
+  background: var(--surface-2);
+}
+
+.page-recr-support .wm-pick-tile.is-selected {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  box-shadow: 0 0 0 2px rgba(var(--brand-primary-rgb), 0.14);
+}

@@ -1,0 +1,225 @@
+/* WORKMO AD-8 Page-Scoped Styles — src/styles/pages/admin-treasury.css */
+.page-admin-treasury {
+  padding-bottom: var(--space-7);
+}
+
+/* S1 — Treasury state ribbon */
+.page-admin-treasury .wm-tre-ribbon {
+  background-color: var(--surface-1);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px var(--space-4);
+}
+@media (min-width: 1200px) {
+  .page-admin-treasury .wm-tre-ribbon {
+    padding: 10px var(--space-5);
+  }
+}
+.page-admin-treasury .wm-tre-ribbon-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.page-admin-treasury .wm-tre-pills {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.page-admin-treasury .wm-tre-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-0);
+  color: var(--text-primary);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.page-admin-treasury .wm-tre-pill:hover {
+  background-color: var(--surface-2);
+  border-color: var(--border-strong);
+}
+.page-admin-treasury .wm-tre-pill--warn {
+  background-color: var(--brand-warning-soft);
+  border-color: var(--brand-warning-border);
+  color: var(--brand-warning-ink);
+}
+.page-admin-treasury .wm-tre-pill--success {
+  background-color: var(--brand-success-soft);
+  border-color: var(--brand-success-border);
+  color: var(--brand-success-ink);
+}
+
+/* S3 — Settlement queue */
+.page-admin-treasury .wm-queue-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 12px;
+  overflow-x: auto;
+}
+.page-admin-treasury .wm-spin-job {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--brand-primary-border);
+  border-top-color: var(--brand-primary);
+  animation: wmTreSpin 0.9s linear infinite;
+  vertical-align: middle;
+}
+@keyframes wmTreSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* S4 — Virtual account tiles */
+.page-admin-treasury .wm-vac-tile {
+  height: 100%;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-1);
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.page-admin-treasury .wm-vac-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--brand-primary-border);
+}
+.page-admin-treasury .wm-vac-tile--frozen {
+  background-color: var(--surface-2);
+  border-style: dashed;
+}
+
+/* S5 — Partner bank cards & reconciliation */
+.page-admin-treasury .wm-bank-card {
+  height: 100%;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-0);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.page-admin-treasury .wm-bank-card--drift {
+  border-left: 3px solid var(--brand-warning);
+  background-color: color-mix(in srgb, var(--brand-warning) 4%, var(--surface-1));
+}
+.page-admin-treasury .wm-bank-card--stale {
+  border-left: 3px solid var(--brand-sos);
+  background-color: color-mix(in srgb, var(--brand-sos) 3%, var(--surface-1));
+}
+.page-admin-treasury .wm-bank-card--synced {
+  border-left: 3px solid var(--brand-success);
+}
+.page-admin-treasury .wm-recon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--brand-warning);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-0);
+}
+.page-admin-treasury .wm-recon-row--resolved {
+  border-left-color: var(--brand-success);
+  opacity: 0.7;
+}
+
+/* S6 — Float & liquidity bars */
+.page-admin-treasury .wm-float-card {
+  height: 100%;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.page-admin-treasury .wm-float-bar {
+  position: relative;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-3);
+  overflow: hidden;
+}
+.page-admin-treasury .wm-float-bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--brand-primary);
+  transition: width var(--dur-slow) var(--ease-out);
+}
+.page-admin-treasury .wm-float-bar > span.wm-float-committed {
+  background-color: var(--brand-accent);
+}
+.page-admin-treasury .wm-float-floor {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background-color: var(--brand-sos);
+}
+.page-admin-treasury .wm-float-card--low {
+  border-left: 3px solid var(--brand-sos);
+}
+
+/* S8 — Flow chart */
+.page-admin-treasury .wm-tre-chart-box {
+  width: 100%;
+  height: 280px;
+}
+
+.page-admin-treasury .wm-scope-notice {
+  max-width: 620px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+/* 6-across KPI density */
+.page-admin-treasury .wm-stat-label {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  min-height: 2.35em;
+  line-height: 1.2;
+}
+.page-admin-treasury .wm-stat-value {
+  font-size: 1.28rem;
+}
+.page-admin-treasury .wm-stat-foot .wm-text-tertiary {
+  overflow-wrap: anywhere;
+}
+
+/* Defer below-the-fold section paint */
+.page-admin-treasury section.wm-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 780px;
+}
+
+@media (max-width: 575.98px) {
+  .page-admin-treasury .wm-tre-chart-box {
+    height: 230px;
+  }
+}

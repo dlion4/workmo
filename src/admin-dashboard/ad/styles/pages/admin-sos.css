@@ -1,0 +1,152 @@
+/* AD-9 SOS Operations — page styles (rooted at .page-admin-sos only) */
+
+/* ── S5 state ribbon ─────────────────────────────────────────── */
+.page-admin-sos .wm-sos-ribbon {
+  background-color: var(--surface-1);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px var(--space-4);
+}
+@media (min-width: 1200px) {
+  .page-admin-sos .wm-sos-ribbon {
+    padding: 10px var(--space-5);
+  }
+}
+.page-admin-sos .wm-sos-ribbon-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.page-admin-sos .wm-sos-ribbon-pills {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.page-admin-sos .wm-sos-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--brand-sos-soft);
+  border: 1px solid var(--brand-sos-border);
+  color: var(--brand-sos-ink);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+}
+.page-admin-sos .wm-sos-pill i {
+  color: var(--brand-sos);
+}
+.page-admin-sos .wm-sos-pill strong {
+  color: var(--brand-sos);
+}
+.page-admin-sos .wm-sos-pill--alert {
+  background-color: var(--brand-danger-soft);
+  border-color: var(--brand-danger-border);
+  color: var(--brand-danger-ink);
+}
+.page-admin-sos .wm-sos-pill--alert i,
+.page-admin-sos .wm-sos-pill--alert strong {
+  color: var(--brand-danger);
+}
+.page-admin-sos .wm-sos-pill--gold {
+  background-color: var(--brand-accent-soft);
+  border-color: var(--brand-accent-border);
+  color: var(--brand-accent-ink);
+}
+.page-admin-sos .wm-sos-pill--gold i,
+.page-admin-sos .wm-sos-pill--gold strong {
+  color: var(--brand-accent);
+}
+
+/* ── Active incident mix ──────────────────────────────────────── */
+.page-admin-sos .wm-sos-mix {
+  display: grid;
+  gap: var(--space-3);
+}
+.page-admin-sos .wm-sos-mix-row {
+  display: grid;
+  gap: 6px;
+}
+.page-admin-sos .wm-sos-mix-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.page-admin-sos .wm-sos-bar {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-2);
+  overflow: hidden;
+}
+.page-admin-sos .wm-sos-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--brand-sos), var(--brand-danger));
+  transition: width var(--dur-base) var(--ease-out);
+}
+.page-admin-sos .wm-sos-bar-fill--passport-seized {
+  background: linear-gradient(90deg, var(--brand-accent), var(--brand-danger));
+}
+.page-admin-sos .wm-sos-bar-fill--workplace-distress {
+  background: linear-gradient(90deg, var(--brand-sos), var(--brand-accent));
+}
+.page-admin-sos .wm-sos-bar-fill--stranded-transport {
+  background: linear-gradient(90deg, var(--brand-purple), var(--brand-sos));
+}
+.page-admin-sos .wm-sos-bar-fill--contract-breach {
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-purple));
+}
+
+/* ── Command SOP ──────────────────────────────────────────────── */
+.page-admin-sos .wm-sos-sop {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.page-admin-sos .wm-sos-sop li {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-1);
+}
+.page-admin-sos .wm-sos-sop-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--brand-sos), var(--brand-danger));
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex: none;
+}
+.page-admin-sos .wm-sos-sop-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background-color: var(--brand-sos-soft);
+  color: var(--brand-sos);
+  font-size: 0.9rem;
+  flex: none;
+}
+.page-admin-sos .wm-sos-sop li p {
+  margin-top: 2px;
+}

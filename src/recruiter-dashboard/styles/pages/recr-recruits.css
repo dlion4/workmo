@@ -1,0 +1,493 @@
+/* src/styles/pages/recr-recruits.css — Page-scoped stylesheet for R-3 Recruits (/recruiter/recruits) */
+/* Tokens only from tokens.css — no raw hex, no !important, no new fonts */
+
+.page-recr-recruits .wm-recr-hero {
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--sidebar-border);
+}
+
+.page-recr-recruits .wm-recr-hero::after {
+  content: "";
+  position: absolute;
+  top: -85px;
+  right: -65px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(var(--brand-accent-rgb), 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-recr-recruits .wm-recr-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(var(--brand-accent-rgb), 0.2);
+  color: var(--brand-accent);
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.42);
+}
+
+.page-recr-recruits .wm-recr-hero__stat {
+  background: var(--sidebar-bg-2);
+  border: 1px solid var(--sidebar-border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  min-width: 140px;
+}
+
+/* S1 — KPI Grid (interactive filter tiles) */
+.page-recr-recruits .wm-rkpi {
+  background: var(--surface-1);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-recruits .wm-rkpi:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+  border-color: rgba(var(--brand-primary-rgb), 0.34);
+}
+
+.page-recr-recruits .wm-rkpi.is-active {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  box-shadow: 0 0 0 3px rgba(var(--brand-primary-rgb), 0.14);
+}
+
+.page-recr-recruits .wm-rkpi__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.page-recr-recruits .wm-rkpi__value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.page-recr-recruits .wm-rkpi__sub {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.page-recr-recruits .wm-rkpi__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* S2 — Filter Bar */
+.page-recr-recruits .wm-filter-bar {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-1);
+}
+
+.page-recr-recruits .wm-status-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-recruits .wm-status-pill-btn:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+.page-recr-recruits .wm-status-pill-btn.is-active {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: var(--text-on-primary);
+}
+
+.page-recr-recruits .wm-status-pill-btn__count {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+
+.page-recr-recruits .wm-status-pill-btn.is-active .wm-status-pill-btn__count {
+  background: rgba(var(--brand-accent-rgb), 0.25);
+  color: var(--brand-accent);
+}
+
+/* Bulk Action Bar */
+.page-recr-recruits .wm-bulk-bar {
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: var(--shadow-2);
+}
+
+/* S3 — Table cell refinements */
+.page-recr-recruits .wm-lead-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.74rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(var(--brand-primary-rgb), 0.22);
+}
+
+.page-recr-recruits .wm-lead-name-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: color var(--dur-fast);
+}
+
+.page-recr-recruits .wm-lead-name-btn:hover {
+  color: var(--brand-primary);
+  text-decoration: underline;
+}
+
+.page-recr-recruits .wm-phone-btn {
+  background: transparent;
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 2px 7px;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: all var(--dur-fast);
+}
+
+.page-recr-recruits .wm-phone-btn:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+.page-recr-recruits .wm-comm-yes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--brand-success-soft);
+  color: var(--brand-success);
+}
+
+.page-recr-recruits .wm-comm-wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--brand-warning-soft);
+  color: var(--lead-pending);
+}
+
+.page-recr-recruits .wm-comm-none {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--text-tertiary);
+}
+
+.page-recr-recruits .wm-role-trunc {
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 767.98px) {
+  .page-recr-recruits .wm-role-trunc {
+    max-width: 210px;
+  }
+}
+
+/* S4 — Add Recruit inline banner */
+.page-recr-recruits .wm-add-strip {
+  background: var(--surface-1);
+  border: 1.5px dashed rgba(var(--brand-primary-rgb), 0.35);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+
+.page-recr-recruits .wm-add-step-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  font-weight: 700;
+  font-size: 0.74rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* S5 — Drawer timeline & comms */
+.page-recr-recruits .wm-timeline {
+  position: relative;
+  padding-left: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.page-recr-recruits .wm-timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--surface-3);
+}
+
+.page-recr-recruits .wm-timeline-node {
+  position: relative;
+}
+
+.page-recr-recruits .wm-timeline-dot {
+  position: absolute;
+  left: -26px;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--surface-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: var(--text-on-primary);
+}
+
+.page-recr-recruits .wm-stage-rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+@media (max-width: 575.98px) {
+  .page-recr-recruits .wm-stage-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.page-recr-recruits .wm-stage-node {
+  text-align: center;
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.page-recr-recruits .wm-stage-node.is-done {
+  background: var(--brand-success-soft);
+  border-color: var(--brand-success);
+  color: var(--brand-success);
+}
+
+.page-recr-recruits .wm-stage-node.is-current {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--text-on-primary);
+}
+
+/* S6 — Follow-ups */
+.page-recr-recruits .wm-mini-tabs {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  flex-wrap: wrap;
+}
+
+.page-recr-recruits .wm-mini-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-recruits .wm-mini-tab.is-active {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-1);
+}
+
+.page-recr-recruits .wm-fu-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page-recr-recruits .wm-fu-card--overdue {
+  border-left-color: var(--brand-danger);
+}
+
+.page-recr-recruits .wm-fu-card--today {
+  border-left-color: var(--brand-warning);
+}
+
+.page-recr-recruits .wm-fu-card--upcoming {
+  border-left-color: var(--brand-info);
+}
+
+.page-recr-recruits .wm-fu-card--done {
+  border-left-color: var(--brand-success);
+  opacity: 0.78;
+}
+
+/* S7 — Status Legend */
+.page-recr-recruits .wm-legend-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-top-width: 3px;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-recruits .wm-legend-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+.page-recr-recruits .wm-flow-arrow {
+  color: var(--text-tertiary);
+  font-size: 0.9rem;
+}
+
+/* Sector/Region option tiles in Add Wizard */
+.page-recr-recruits .wm-pick-tile {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--surface-1);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.page-recr-recruits .wm-pick-tile:hover {
+  border-color: var(--brand-primary);
+  background: var(--surface-2);
+}
+
+.page-recr-recruits .wm-pick-tile.is-selected {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  box-shadow: 0 0 0 2px rgba(var(--brand-primary-rgb), 0.14);
+}
+
+/* Export preview box */
+.page-recr-recruits .wm-csv-preview {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  max-height: 180px;
+  overflow: auto;
+  white-space: pre;
+  color: var(--text-primary);
+}

@@ -1,0 +1,226 @@
+/* WORKMO AD-1 Page-Scoped Styles — src/styles/pages/admin-command-center.css */
+.page-admin-command-center {
+  padding-bottom: var(--space-7);
+}
+
+.page-admin-command-center .wm-ribbon {
+  background-color: var(--surface-1);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px var(--space-4);
+}
+@media (min-width: 1200px) {
+  .page-admin-command-center .wm-ribbon {
+    padding: 10px var(--space-5);
+  }
+}
+
+.page-admin-command-center .wm-ribbon-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.page-admin-command-center .wm-ribbon-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.page-admin-command-center .wm-ribbon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-0);
+  color: var(--text-primary);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.page-admin-command-center .wm-ribbon-pill:hover {
+  background-color: var(--surface-2);
+  border-color: var(--border-strong);
+}
+.page-admin-command-center .wm-ribbon-pill--warn {
+  background-color: var(--brand-warning-soft);
+  border-color: var(--brand-warning-border);
+  color: var(--brand-warning-ink);
+}
+.page-admin-command-center .wm-ribbon-pill--success {
+  background-color: var(--brand-success-soft);
+  border-color: var(--brand-success-border);
+  color: var(--brand-success-ink);
+}
+.page-admin-command-center .wm-ribbon-pill--sos {
+  background-color: var(--brand-sos-soft);
+  border-color: var(--brand-sos-border);
+  color: var(--brand-sos);
+}
+.page-admin-command-center .wm-ribbon-pill--info {
+  background-color: var(--brand-primary-soft);
+  border-color: var(--brand-primary-border);
+  color: var(--brand-primary);
+  cursor: default;
+}
+
+/* Kanban Board */
+.page-admin-command-center .wm-kanban-track {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  scroll-snap-type: x proximity;
+}
+
+.page-admin-command-center .wm-kanban-col {
+  flex: 1 0 272px;
+  max-width: 310px;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-top-width: 3px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+}
+.page-admin-command-center .wm-kanban-col--submitted { border-top-color: var(--app-applied); }
+.page-admin-command-center .wm-kanban-col--verifying { border-top-color: var(--app-verifying); }
+.page-admin-command-center .wm-kanban-col--approved { border-top-color: var(--app-approved); }
+.page-admin-command-center .wm-kanban-col--contracted { border-top-color: var(--app-contracted); }
+.page-admin-command-center .wm-kanban-col--secured { border-top-color: var(--app-secured); }
+
+.page-admin-command-center .wm-kanban-head {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.page-admin-command-center .wm-kanban-sub {
+  padding: 6px 12px;
+  background-color: var(--surface-1);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+}
+.page-admin-command-center .wm-kanban-list {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 280px;
+  max-height: 490px;
+  overflow-y: auto;
+}
+.page-admin-command-center .wm-kanban-card {
+  background-color: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.page-admin-command-center .wm-kanban-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--brand-primary-border);
+}
+.page-admin-command-center .wm-kanban-card--rejected {
+  border-color: var(--brand-danger-border);
+  background-color: color-mix(in srgb, var(--brand-danger) 4%, var(--surface-1));
+}
+
+/* Chart container */
+.page-admin-command-center .wm-chart-box {
+  width: 100%;
+  height: 300px;
+}
+
+/* Alert Cards */
+.page-admin-command-center .wm-alert-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  padding: 14px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--surface-1);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.page-admin-command-center .wm-alert-card--critical {
+  border-color: var(--brand-sos-border);
+  background-color: color-mix(in srgb, var(--brand-sos) 4%, var(--surface-1));
+}
+.page-admin-command-center .wm-alert-card--warning {
+  border-color: var(--brand-warning-border);
+  background-color: color-mix(in srgb, var(--brand-warning) 5%, var(--surface-1));
+}
+.page-admin-command-center .wm-alert-card--resolved {
+  opacity: 0.62;
+  background-color: var(--surface-2);
+}
+
+/* Quick Action Tiles */
+.page-admin-command-center .wm-qa-tile {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-0);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.page-admin-command-center .wm-qa-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--brand-primary-border);
+  background-color: var(--surface-1);
+}
+.page-admin-command-center .wm-qa-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+/* Team Roster */
+.page-admin-command-center .wm-roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.page-admin-command-center .wm-roster-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-0);
+  border: 1px solid var(--border-subtle);
+}

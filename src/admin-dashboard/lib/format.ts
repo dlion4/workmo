@@ -82,7 +82,12 @@ const cssVarCache = new Map<string, string>();
 export function cssVar(name: string): string {
   const hit = cssVarCache.get(name);
   if (hit) return hit;
-  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  // Server render has no DOM — fall back to the neutral default (client
+  // re-render hydrates the real token value; charts paint client-side anyway).
+  const v =
+    typeof document === "undefined"
+      ? ""
+      : getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   cssVarCache.set(name, v);
   return v || "#94a3b8";
 }
