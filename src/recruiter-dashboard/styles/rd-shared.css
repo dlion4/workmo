@@ -3,8 +3,10 @@
    EVERY selector is scoped under .rd-orig so the original zip design applies
    exclusively inside recruiter pages and cannot alter any other page's appearance.
    :root / html / body rules are re-rooted to .rd-orig (tokens + bg/font inherit).
-   Keyframes whose names collide with the already-global AD sheet (rdPulse,
-   wmFlash*) are renamed to rd* — no TSX references them, CSS-only rename. */
+   html-attribute conditions (data-bs-theme / data-wm-*) are keyed off :root —
+   applyAppearanceToDom() sets them on <html>, so light/dark/density/text-scale
+   follow the toggle; the bare light palette block is the .rd-orig base.
+   Keyframes colliding with the AD sheet (rdPulse, wmFlash*) are renamed rd*. */
 
 /* ===== from zip src/styles/tokens.css ===== */
 /* src/styles/tokens.css — WORKMO §2.1 Design Tokens (Single Source of Truth) */
@@ -155,7 +157,7 @@
   --bs-border-color: var(--border-subtle);
 }
 
-.rd-orig {
+:root[data-bs-theme="dark"] .rd-orig {
   --surface-0: #0B1220;
   --surface-1: #141C2B;
   --surface-2: #1B2435;
@@ -195,21 +197,21 @@
 }
 
 /* Appearance density & text-scale preferences controlled from R-9 S6 */
-.rd-orig [data-wm-text="large"] body {
+:root[data-wm-text="large"] .rd-orig {
   font-size: 16.5px;
   line-height: 1.62;
 }
 
-.rd-orig [data-wm-density="compact"] .wm-content {
+:root[data-wm-density="compact"] .rd-orig .wm-content {
   padding-top: 16px;
   padding-bottom: 36px;
 }
 
-.rd-orig [data-wm-density="compact"] .wm-datatable tbody td {
+:root[data-wm-density="compact"] .rd-orig .wm-datatable tbody td {
   padding: 8px 10px;
 }
 
-.rd-orig [data-wm-density="compact"] .wm-nav-btn {
+:root[data-wm-density="compact"] .rd-orig .wm-nav-btn {
   padding: 7px 12px;
 }
 
@@ -569,38 +571,102 @@
 }
 
 /* Dropdown panel */
+/* ===== Row-actions / shell dropdown menu (portaled inside .rd-orig) ===== */
 .rd-orig .wm-dropdown-panel {
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
-  min-width: 240px;
+  min-width: 268px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
   background: var(--surface-1);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
   box-shadow: var(--shadow-3);
-  padding: 6px;
   z-index: var(--z-drawer);
+  animation: rdDropIn 140ms var(--ease-out);
 }
 
 .rd-orig .wm-dropdown-item {
   width: 100%;
-  background: transparent;
-  border: none;
-  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 11px;
-  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  color: var(--text-primary);
   font-size: 0.855rem;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--dur-fast);
+  transition: background-color var(--dur-fast), color var(--dur-fast);
 }
 
 .rd-orig .wm-dropdown-item:hover {
   background: var(--surface-2);
+}
+
+.rd-orig .wm-dropdown-item:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: -2px;
+}
+
+/* Icon chip */
+.rd-orig .wm-dropdown-item > i {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 0.82rem;
+  transition: background-color var(--dur-fast);
+}
+
+.rd-orig .wm-dropdown-item:hover > i {
+  background: var(--surface-3);
+}
+
+/* Tones */
+.rd-orig .wm-dropdown-item.is-primary {
+  color: var(--brand-primary);
+}
+.rd-orig .wm-dropdown-item.is-primary > i {
+  background: rgba(21, 101, 216, 0.1);
+}
+.rd-orig .wm-dropdown-item.is-primary:hover,
+.rd-orig .wm-dropdown-item.is-primary:hover > i {
+  background: rgba(21, 101, 216, 0.12);
+}
+
+.rd-orig .wm-dropdown-item.is-danger {
+  color: var(--brand-danger);
+}
+.rd-orig .wm-dropdown-item.is-danger > i {
+  background: rgba(225, 29, 72, 0.1);
+}
+.rd-orig .wm-dropdown-item.is-danger:hover,
+.rd-orig .wm-dropdown-item.is-danger:hover > i {
+  background: rgba(225, 29, 72, 0.1);
+}
+
+.rd-orig .wm-dropdown-item__note {
+  display: block;
+  margin-top: 1px;
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+@keyframes rdDropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 
@@ -850,7 +916,7 @@
   border: 1px solid rgba(255, 176, 32, 0.45);
 }
 
-.rd-orig .wm-simulated-badge {
+:root[data-bs-theme="dark"] .rd-orig .wm-simulated-badge {
   color: var(--brand-accent);
 }
 
@@ -869,7 +935,7 @@
   border: 1px solid rgba(var(--brand-navy-rgb), 0.22);
 }
 
-.rd-orig .wm-lock-badge {
+:root[data-bs-theme="dark"] .rd-orig .wm-lock-badge {
   color: #E2E8F0;
   border-color: rgba(255, 255, 255, 0.22);
 }
@@ -1387,7 +1453,6 @@
   border-bottom-color: var(--brand-primary);
 }
 
-
 /* ===== integration bridge (project page <-> zip layout) ===== */
 .rd-orig { min-height: 100vh; }
 
@@ -1400,3 +1465,20 @@
 .rd-orig .rd-skel-grid { display: grid; gap: var(--space-4, 16px); grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 .rd-orig .rd-skel-card { height: 108px; border-radius: var(--radius-md, 12px); }
 .rd-orig .rd-skel-block { height: 300px; border-radius: var(--radius-md, 12px); }
+
+/* ---- Drawer: half-screen panel + light scrim (project adjustment) ---- */
+.rd-orig .wm-drawer-backdrop {
+  background: rgba(15, 23, 42, 0.16);
+  backdrop-filter: blur(2px);
+}
+@media (min-width: 992px) {
+  .rd-orig .wm-drawer-panel {
+    width: 50vw;
+    max-width: 50vw;
+    border-radius: 18px 0 0 18px;
+  }
+  .rd-orig .wm-drawer-panel.wm-drawer-wide {
+    width: 66vw;
+    max-width: 66vw;
+  }
+}
