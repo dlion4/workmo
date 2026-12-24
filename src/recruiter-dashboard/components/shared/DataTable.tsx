@@ -113,14 +113,13 @@ export function ActionsMenu({
                   key={item.label}
                   type="button"
                   role="menuitem"
-                  className="wm-dropdown-item"
-                  style={
+                  className={`wm-dropdown-item${
                     item.tone === "danger"
-                      ? { color: "var(--brand-danger)" }
+                      ? " is-danger"
                       : item.tone === "primary"
-                      ? { color: "var(--brand-primary)" }
-                      : undefined
-                  }
+                      ? " is-primary"
+                      : ""
+                  }`}
                   onClick={() => {
                     setOpen(false);
                     item.onClick();
@@ -129,17 +128,14 @@ export function ActionsMenu({
                   <i className={`bi ${item.icon} flex-shrink-0`} />
                   <div className="min-w-0">
                     <div>{item.label}</div>
-                    {item.note && (
-                      <div className="text-secondary" style={{ fontSize: "0.7rem" }}>
-                        {item.note}
-                      </div>
-                    )}
+                    {item.note && <div className="wm-dropdown-item__note">{item.note}</div>}
                   </div>
                 </button>
               ))}
             </div>
           </>,
-          document.body
+          /* Portal inside the .rd-orig scope root so scoped rules + CSS vars resolve. */
+          document.querySelector(".rd-orig") ?? document.body
         )}
     </div>
   );
