@@ -3,6 +3,9 @@ import React, { useEffect, useState } from "react";
 import { memberInitials, relativeTime } from "../../data/format";
 import { useToast } from "../../hooks/useToast";
 import { applyAppearanceToDom, loadAppearance, saveAppearance } from "../../services/settingsStore";
+import { recruiterService } from "../../services/recruiterService";
+import { SidebarControls, useSidebarState, useSidebarDesktop, sidebarMainStyle } from "@/components/sidebar/sidebar-kit";
+import { MasterDrawer, useMasterPromptCount } from "@/components/header/master-drawer";
 import type { AppearancePrefs, OnboardingDraft, RecruiterRoute } from "../../types/workmo";
 
 export interface NavItem {
@@ -48,8 +51,28 @@ export function RecruiterShell({
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">(() => loadAppearance().theme);
+  const sb = useSidebarState();
+  const sbDesktop = useSidebarDesktop();
+  const [unreadComms, setUnreadComms] = useState(0);
+  const [masterOpen, setMasterOpen] = useState(false);
+  const promptsPending = useMasterPromptCount();
 
   const activeNav = RECRUITER_NAV.find((n) => n.route === activeRoute) ?? RECRUITER_NAV[0];
+
+  useEffect(() => {
+    let alive = true;
+    recruiterService
+      .listThreads()
+      .then((threads) => {
+        if (alive) {
+          setUnreadComms(threads.reduce((s, t) => (t.archived ? s : s + t.unread), 0));
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [activeRoute]);
 
   useEffect(() => {
     applyAppearanceToDom(loadAppearance());
@@ -98,7 +121,7 @@ export function RecruiterShell({
         )}
       </div>
 
-      <div className="wm-sidebar-section-label">Ground Team · R-1 → R-9</div>
+      <div className="wm-sidebar-section-label">Ground Team</div>
 
       <ul className="wm-nav-list" role="navigation" aria-label="Recruiter navigation">
         {RECRUITER_NAV.map((item) => {
@@ -113,28 +136,25 @@ export function RecruiterShell({
                   if (isMobile) setMobileNavOpen(false);
                 }}
                 aria-current={isActive ? "page" : undefined}
+                title={sb.collapsed ? item.label : undefined}
               >
                 <i className={`bi ${item.icon}`} aria-hidden="true" />
-                <span className="text-truncate">
-                  <span className="opacity-50 me-1" style={{ fontSize: "0.72rem" }}>
-                    {item.code}
-                  </span>
-                  {item.label}
-                </span>
-                {item.badge && (
-                  <span
-                    className={`wm-nav-badge wm-nav-badge--${
-                      item.route === "/recruiter/onboard" && draft.submittedAt ? "green" : item.badgeTone
-                    }`}
-                  >
-                    {item.route === "/recruiter/onboard" && draft.submittedAt ? "DONE" : item.badge}
-                  </span>
+                <span className="text-truncate">{item.label}</span>
+                {item.route === "/recruiter/communications" && unreadComms > 0 && (
+                  <span className="wm-sb-count">{unreadComms > 99 ? "99+" : unreadComms}</span>
                 )}
               </button>
             </li>
           );
         })}
       </ul>
+
+      <SidebarControls
+        theme={sb.theme}
+        collapsed={sb.collapsed}
+        onTheme={sb.setTheme}
+        onToggle={sb.toggleCollapsed}
+      />
 
       <div className="wm-sidebar-footer">
         <div className="wm-sidebar-recruiter-card">
@@ -192,9 +212,13 @@ export function RecruiterShell({
   );
 
   return (
-    <div className="wm-shell">
+    <div className={`wm-shell${sb.collapsed ? " wm-shell--sb-collapsed" : ""}`}>
       {/* Desktop fixed navy sidebar */}
-      <aside className="wm-sidebar d-none d-xl-flex" aria-label="Sidebar">
+      <aside
+        className={`wm-sidebar d-none d-xl-flex${sb.collapsed ? " is-collapsed" : ""}`}
+        data-sb-theme={sb.theme}
+        aria-label="Sidebar"
+      >
         {renderSidebarContent(false)}
       </aside>
 
@@ -205,12 +229,17 @@ export function RecruiterShell({
           onClick={() => setMobileNavOpen(false)}
         />
       )}
-      <aside className={`wm-sidebar wm-sidebar--mobile d-xl-none ${mobileNavOpen ? "is-open" : ""}`}>
+      <aside
+        className={`wm-sidebar wm-sidebar--mobile d-xl-none ${mobileNavOpen ? "is-open" : ""}${
+          sb.collapsed ? " is-collapsed" : ""
+        }`}
+        data-sb-theme={sb.theme}
+      >
         {renderSidebarContent(true)}
       </aside>
 
-      {/* Main content */}
-      <div className="wm-main">
+      {/* Main content — inline margin so the body always follows the rail */}
+      <div className="wm-main" style={sidebarMainStyle(sb.collapsed, sbDesktop)}>
         <header className="wm-topbar">
           <div className="wm-topbar-left">
             <button
@@ -224,17 +253,6 @@ export function RecruiterShell({
 
             <div className="min-w-0">
               <div className="d-flex align-items-center gap-2">
-                <span
-                  className="badge rounded-pill d-none d-sm-inline-block"
-                  style={{
-                    background: "var(--brand-primary-soft)",
-                    color: "var(--brand-primary)",
-                    fontSize: "0.68rem",
-                    fontWeight: 700,
-                  }}
-                >
-                  {activeNav.code}
-                </span>
                 <span className="fw-bold text-truncate" style={{ fontFamily: "var(--font-display)", fontSize: "0.98rem" }}>
                   {activeNav.label}
                 </span>
@@ -306,6 +324,47 @@ export function RecruiterShell({
                 </>
               )}
             </div>
+
+            {/* Quick-efficiency extras: pipeline · wallet · referrals */}
+            <button
+              type="button"
+              className="wm-topbar-icon-btn d-none d-sm-inline-flex"
+              aria-label="Users recruited pipeline"
+              title="Pipeline"
+              onClick={() => onNavigate("/recruiter/recruits")}
+            >
+              <i className="bi bi-people-fill" />
+            </button>
+            <button
+              type="button"
+              className="wm-topbar-icon-btn d-none d-sm-inline-flex"
+              aria-label="Payment wallet"
+              title="Wallet"
+              onClick={() => onNavigate("/recruiter/wallet")}
+            >
+              <i className="bi bi-wallet2" />
+            </button>
+            <button
+              type="button"
+              className="wm-topbar-icon-btn d-none d-sm-inline-flex"
+              aria-label="Referrals"
+              title="Referrals"
+              onClick={() => onNavigate("/recruiter/referrals")}
+            >
+              <i className="bi bi-share-fill" />
+            </button>
+
+            {/* Super-master quick access */}
+            <button
+              type="button"
+              className="wm-topbar-icon-btn wm-hdr-master"
+              aria-label="Open super-master quick access"
+              title="Quick access — calendar, pending, durations, safety, integrity"
+              onClick={() => setMasterOpen(true)}
+            >
+              <i className="bi bi-command" />
+              {promptsPending > 0 ? <span className="wm-hdr-master__dot" aria-hidden="true" /> : null}
+            </button>
 
             {/* Theme toggle */}
             <button
@@ -383,6 +442,16 @@ export function RecruiterShell({
 
         <main className="wm-content">{children}</main>
       </div>
+
+      <MasterDrawer
+        dashboard="recruiter"
+        open={masterOpen}
+        onClose={() => setMasterOpen(false)}
+        onNavigate={(p) => {
+          setMasterOpen(false);
+          onNavigate(p as RecruiterRoute);
+        }}
+      />
     </div>
   );
 }

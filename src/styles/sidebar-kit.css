@@ -1,0 +1,354 @@
+/* ==========================================================================
+   WORKMO sidebar kit — shared by all four dashboards (Jobs & Services,
+   Financial, Recruiter, Admin). Imported once from the root layout.
+   1) Sidebar-only theme presets  (data-sb-theme on the sidebar element)
+   2) Bright-mode repairs for white-on-light hardcodes inside sidebars
+   3) Collapse-to-icons (desktop ≥1200px) — page layout untouched
+   4) Notification counters (.wm-sb-count) + control bar (swatches + toggle)
+   ========================================================================== */
+
+/* ---- 1. Theme presets ---------------------------------------------------
+   Only variables consumed by the sidebars are re-declared, and only on the
+   sidebar element itself, so page content never sees these values.
+   "dark" intentionally declares nothing: it restores each dashboard's own
+   original navy tokens. ---------------------------------------------------- */
+
+[data-sb-theme="mid"] {
+  --sidebar-bg: #1e293b;
+  --sidebar-bg-2: #2b3a4f;
+  --sidebar-text: #d8e1ee;
+  --sidebar-text-dim: #94a3b8;
+  --text-on-navy: #e2e8f0;
+  --text-on-navy-muted: #94a3b8;
+  --text-on-primary: #e2e8f0;
+}
+
+[data-sb-theme="bright"] {
+  --sidebar-bg: #f6f8fb;
+  --sidebar-bg-2: #e7eef8;
+  --sidebar-text: #0f172a;
+  --sidebar-text-dim: #64748b;
+  --text-on-navy: #0f172a;
+  --text-on-navy-muted: #64748b;
+  --text-on-primary: #0f172a;
+}
+
+[data-sb-theme="clear"] {
+  --sidebar-bg: rgba(8, 20, 38, 0.72);
+  --sidebar-bg-2: rgba(255, 255, 255, 0.1);
+  --sidebar-text: #e6edf7;
+  --sidebar-text-dim: #9fb3ce;
+  --text-on-navy: #e6edf7;
+  --text-on-navy-muted: #9fb3ce;
+  --text-on-primary: #e6edf7;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ---- 2. Bright-mode repairs --------------------------------------------
+   White text/colors hardcoded by the original navy sidebars. The extra
+   `.wm-sidebar[...]` / `.wm-side[...]` prefix out-specifies every original
+   rule regardless of stylesheet order. ------------------------------------- */
+
+.wm-sidebar[data-sb-theme="bright"] .wm-nav-btn:hover,
+.wm-sidebar[data-sb-theme="bright"] .wm-nav-btn.is-active,
+.wm-sidebar[data-sb-theme="bright"] .wm-nav-item:hover,
+.wm-sidebar[data-sb-theme="bright"] .wm-nav-item.is-active {
+  color: #0f172a;
+}
+
+.wm-sidebar[data-sb-theme="bright"] .wm-nav-count {
+  background: rgba(15, 23, 42, 0.08);
+  color: #334155;
+}
+
+.wm-sidebar[data-sb-theme="bright"] .wm-nav-count.is-hot {
+  background: rgba(225, 29, 72, 0.12);
+  color: #be123c;
+}
+
+.wm-sidebar[data-sb-theme="bright"] .wm-nav-item.is-sos {
+  color: #e11d48;
+}
+
+.wm-sidebar[data-sb-theme="bright"] .wm-logo-text,
+.wm-sidebar[data-sb-theme="bright"] .wm-brand-name {
+  color: #0f172a;
+}
+
+.wm-sidebar[data-sb-theme="bright"] .wm-brand-sub,
+.wm-sidebar[data-sb-theme="bright"] .wm-sidebar-section-label,
+.wm-sidebar[data-sb-theme="bright"] .wm-sidebar-label,
+.wm-sidebar[data-sb-theme="bright"] .wm-sys-row {
+  color: #64748b;
+}
+
+.wm-sidebar[data-sb-theme="bright"] .btn-close-white {
+  filter: none;
+}
+
+/* Recruiter profile card (bootstrap white utilities + inline white fills) */
+.wm-sidebar[data-sb-theme="bright"] .wm-sidebar-recruiter-card .text-white {
+  color: #0f172a !important;
+}
+.wm-sidebar[data-sb-theme="bright"] .wm-sidebar-recruiter-card .text-white-50 {
+  color: rgba(15, 23, 42, 0.55) !important;
+}
+.wm-sidebar[data-sb-theme="bright"] .wm-sidebar-recruiter-card .progress {
+  background: rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Jobs & Services sidebar */
+.wm-side[data-sb-theme="bright"] .wm-side__link[aria-current="page"] {
+  color: #0f172a;
+}
+.wm-side[data-sb-theme="bright"] .wm-side__foot {
+  color: #334155;
+}
+
+/* ---- 3. Control bar (theme swatches + collapse toggle) ------------------- */
+
+.wm-sb-ctl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.wm-sb-ctl-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.wm-sb-swatch {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wm-sb-swatch:hover {
+  transform: scale(1.18);
+}
+
+.wm-sb-swatch.is-active {
+  box-shadow: 0 0 0 2px var(--brand-accent, #ffb020);
+  border-color: transparent;
+}
+
+.wm-sb-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.wm-sb-toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+[data-sb-theme="bright"] .wm-sb-ctl {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+[data-sb-theme="bright"] .wm-sb-swatch {
+  border-color: rgba(15, 23, 42, 0.22);
+}
+[data-sb-theme="bright"] .wm-sb-toggle {
+  border-color: rgba(15, 23, 42, 0.14);
+  background: rgba(15, 23, 42, 0.04);
+}
+[data-sb-theme="bright"] .wm-sb-toggle:hover {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+/* Collapsed: control bar becomes a vertical strip */
+.wm-sb-ctl.is-collapsed {
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 0;
+}
+.wm-sb-ctl.is-collapsed .wm-sb-ctl-row {
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ---- 4. Notification counters ------------------------------------------- */
+
+.wm-sb-count {
+  margin-left: auto;
+  flex-shrink: 0;
+  min-width: 20px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  line-height: 1.55;
+  text-align: center;
+  background: rgba(21, 101, 216, 0.3);
+  color: #93c5fd;
+}
+
+[data-sb-theme="bright"] .wm-sb-count {
+  background: rgba(21, 101, 216, 0.14);
+  color: #1565d8;
+}
+
+/* ==========================================================================
+   Collapse-to-icons — desktop only (≥1200px, matches each dashboard's xl
+   breakpoint). Mobile offcanvas sidebars are unaffected.
+   ========================================================================== */
+
+@media (min-width: 1200px) {
+  /* Smooth expand/collapse — the body wrapper adapts on every dashboard */
+  .rd-orig .wm-sidebar,
+  .rd-orig .wm-main,
+  .wm-side,
+  :where(.wm-shell-admin) .wm-sidebar,
+  :where(.wm-shell-admin) .wm-shell-main,
+  :where(.wm-finance-scope) .wm-sidebar,
+  :where(.wm-finance-scope) .wm-main {
+    transition: width 0.28s ease, margin-left 0.28s ease;
+  }
+
+  /* Keep the control bar pinned to the bottom when footers are hidden */
+  .rd-orig .wm-sidebar.is-collapsed .wm-sb-ctl,
+  :where(.wm-shell-admin) .wm-sidebar.is-collapsed .wm-sb-ctl,
+  .wm-side.is-collapsed .wm-sb-ctl,
+  :where(.wm-finance-scope) .wm-sidebar.is-collapsed .wm-sb-ctl {
+    margin-top: auto;
+  }
+
+  /* Corner position for counters on icon-only links */
+  .rd-orig .wm-sidebar.is-collapsed .wm-sb-count,
+  :where(.wm-shell-admin) .wm-sidebar.is-collapsed .wm-sb-count,
+  :where(.wm-shell-admin) .wm-sidebar.is-collapsed .wm-nav-count,
+  .wm-side.is-collapsed .wm-sb-count,
+  :where(.wm-finance-scope) .wm-sidebar.is-collapsed .wm-sb-count {
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    margin-left: 3px;
+    min-width: 15px;
+    padding: 0 4px;
+    font-size: 0.6rem;
+    line-height: 1.5;
+  }
+
+  /* — Recruiter (fixed rail + main offset) — */
+  .rd-orig .wm-sidebar.is-collapsed {
+    width: 78px;
+  }
+  /* Body wrapper follows the rail: shrink the offset when collapsed.
+     Two mechanisms so it always wins the cascade:
+     1. React-driven modifier class on the shell root (beats both the
+        prefixed .rd-orig .wm-main rule and the bare .wm-main one)
+     2. :has() fallback for any state that misses the class */
+  .rd-orig .wm-shell.wm-shell--sb-collapsed .wm-main,
+  .wm-shell.wm-shell--sb-collapsed .wm-main,
+  .rd-orig .wm-shell:has(.wm-sidebar.is-collapsed) .wm-main {
+    margin-left: 78px;
+  }
+  .rd-orig .wm-sidebar.is-collapsed .wm-brand-wrap > .d-flex {
+    justify-content: center;
+    width: 100%;
+  }
+  .rd-orig .wm-sidebar.is-collapsed .wm-brand-name,
+  .rd-orig .wm-sidebar.is-collapsed .wm-brand-sub,
+  .rd-orig .wm-sidebar.is-collapsed .wm-sidebar-section-label,
+  .rd-orig .wm-sidebar.is-collapsed .wm-nav-btn .text-truncate,
+  .rd-orig .wm-sidebar.is-collapsed .wm-sidebar-footer {
+    display: none;
+  }
+  .rd-orig .wm-sidebar.is-collapsed .wm-nav-btn {
+    position: relative;
+    justify-content: center;
+    padding: 10px 6px;
+  }
+
+  /* — Admin (fixed + main margin) — */
+  :where(.wm-shell-admin) .wm-sidebar.is-collapsed {
+    width: 78px;
+  }
+  .wm-shell-admin:has(.wm-sidebar.is-collapsed) .wm-shell-main,
+  .wm-shell-admin.wm-shell--sb-collapsed .wm-shell-main {
+    margin-left: 78px;
+  }
+  :where(.wm-shell-admin) .wm-sidebar.is-collapsed .wm-sidebar-head {
+    justify-content: center;
+    padding: 14px 8px;
+  }
+  :where(.wm-shell-admin) .wm-sidebar.is-collapsed .wm-logo-text,
+  :where(.wm-shell-admin) .wm-sidebar.is-collapsed .wm-sidebar-label,
+  :where(.wm-shell-admin) .wm-sidebar.is-collapsed .wm-sb-text,
+  :where(.wm-shell-admin) .wm-sidebar.is-collapsed .wm-sidebar-foot {
+    display: none;
+  }
+  :where(.wm-shell-admin) .wm-sidebar.is-collapsed .wm-nav-item {
+    justify-content: center;
+    padding: 10px 6px;
+  }
+
+  /* — Jobs & Services (flex child) — */
+  .wm-side.is-collapsed {
+    width: 78px;
+  }
+  .wm-side.is-collapsed .wm-sb-text,
+  .wm-side.is-collapsed .wm-side__foot {
+    display: none;
+  }
+  .wm-side.is-collapsed .wm-side__list {
+    padding: 0 6px;
+  }
+  .wm-side.is-collapsed .wm-side__link {
+    position: relative;
+    justify-content: center;
+    padding: 10px 4px;
+  }
+  .wm-side.is-collapsed .wm-side__link i {
+    width: auto;
+  }
+  .wm-side.is-collapsed .wm-side__link[aria-current="page"]::before {
+    left: -2px;
+  }
+
+  /* — Financial (fixed + main margin/width) — */
+  :where(.wm-finance-scope) .wm-sidebar.is-collapsed {
+    width: 78px;
+  }
+  .wm-finance-scope:has(.wm-sidebar.is-collapsed) .wm-main,
+  .wm-finance-scope.wm-shell--sb-collapsed .wm-main {
+    margin-left: 78px;
+    width: calc(100% - 78px);
+  }
+  :where(.wm-finance-scope) .wm-sidebar.is-collapsed .wm-sidebar__brand {
+    justify-content: center;
+  }
+  :where(.wm-finance-scope) .wm-sidebar.is-collapsed .wm-brand-name,
+  :where(.wm-finance-scope) .wm-sidebar.is-collapsed .wm-brand-caption,
+  :where(.wm-finance-scope) .wm-sidebar.is-collapsed .wm-sidebar__label,
+  :where(.wm-finance-scope) .wm-sidebar.is-collapsed .wm-sb-text,
+  :where(.wm-finance-scope) .wm-sidebar.is-collapsed .wm-sidebar__footer {
+    display: none;
+  }
+  :where(.wm-finance-scope) .wm-sidebar.is-collapsed .wm-sidebar__link {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 10px 4px;
+  }
+}

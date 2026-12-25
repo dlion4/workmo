@@ -5,12 +5,13 @@
    unread count · SOS (always visible) · profile menu with sign-out. */
 
 import { useRouter } from "next/navigation";
-import type { MouseEvent } from "react";
+import { useState, type MouseEvent } from "react";
 import Link from "@/components/ui/wm-link";
 import type { Role } from "@/data/members";
 import { DASHBOARDS, dashboardsFor, type DashboardId } from "@/data/onboarding";
 import { useToast } from "@/components/providers";
 import { useCommandCenter, useDismissedAlerts, useSosLine } from "@/services/hooks";
+import { MasterDrawer, useMasterPromptCount } from "@/components/header/master-drawer";
 import { clearSession } from "@/lib/storage";
 
 /** close the <details> menu a link or button lives in */
@@ -32,6 +33,8 @@ export function TopBar({ memberId, name, role, current, onMenu }: TopBarProps) {
   const sos = useSosLine();
   const cc = useCommandCenter(memberId);
   const dismissed = useDismissedAlerts();
+  const [masterOpen, setMasterOpen] = useState(false);
+  const promptsPending = useMasterPromptCount();
 
   const unread = (cc.data?.alerts ?? []).filter((a) => !(dismissed.data ?? []).includes(a.id)).length;
   const options = dashboardsFor(role);
@@ -70,6 +73,17 @@ export function TopBar({ memberId, name, role, current, onMenu }: TopBarProps) {
       </details>
 
       <div className="wm-top__actions">
+        {/* Quick-efficiency extras: schedule · messages · contracts */}
+        <Link href="/app/timeline" className="wm-top__icon" aria-label="Schedule and timeline" title="Schedule & timeline">
+          <i className="bi bi-calendar3" aria-hidden="true" />
+        </Link>
+        <Link href="/app/communications" className="wm-top__icon" aria-label="Messages" title="Messages">
+          <i className="bi bi-chat-dots" aria-hidden="true" />
+        </Link>
+        <Link href="/app/contracts" className="wm-top__icon" aria-label="Contracts and payouts" title="Contracts & payouts">
+          <i className="bi bi-cash-coin" aria-hidden="true" />
+        </Link>
+
         <Link href="/app#alerts" className="wm-top__icon" aria-label={`Alerts, ${unread} unread`}>
           <i className="bi bi-bell" aria-hidden="true" />
           {unread > 0 ? <span className="wm-top__badge wm-num" aria-hidden="true">{unread}</span> : null}
@@ -86,6 +100,17 @@ export function TopBar({ memberId, name, role, current, onMenu }: TopBarProps) {
           }
         >
           <span className="wm-pulse" aria-hidden="true" /> {sos.isPending ? "Opening…" : "SOS"}
+        </button>
+
+        <button
+          type="button"
+          className="wm-hdr-master"
+          aria-label="Open super-master quick access"
+          title="Quick access — calendar, pending matters, time & permits, safety, account integrity"
+          onClick={() => setMasterOpen(true)}
+        >
+          <i className="bi bi-command" aria-hidden="true" />
+          {promptsPending > 0 ? <span className="wm-hdr-master__dot" aria-hidden="true" /> : null}
         </button>
 
         <details className="wm-dd wm-top__profile">
@@ -115,6 +140,8 @@ export function TopBar({ memberId, name, role, current, onMenu }: TopBarProps) {
           </div>
         </details>
       </div>
+
+      <MasterDrawer dashboard="jobs" open={masterOpen} onClose={() => setMasterOpen(false)} memberId={memberId} onNavigate={(p) => router.push(p)} />
     </header>
   );
 }

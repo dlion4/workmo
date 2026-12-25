@@ -9,6 +9,7 @@ import { SessionProvider, useSessionState } from "@/lib/session";
 import { TopBar } from "@/components/dashboard/top-bar";
 import { SideNav } from "@/components/dashboard/side-nav";
 import { SignInGate } from "@/components/dashboard/sign-in-gate";
+import { useSidebarState } from "@/components/sidebar/sidebar-kit";
 import type { NavId } from "@/components/dashboard/nav";
 
 export function JobsShell({ active, pageClass, children }: { active: NavId; pageClass: string; children: ReactNode }) {
@@ -22,6 +23,7 @@ export function JobsShell({ active, pageClass, children }: { active: NavId; page
 function ShellFrame({ active, pageClass, children }: { active: NavId; pageClass: string; children: ReactNode }) {
   const { ready, session } = useSessionState();
   const [open, setOpen] = useState(false);
+  const sb = useSidebarState();
 
   if (!ready) {
     return (
@@ -50,8 +52,20 @@ function ShellFrame({ active, pageClass, children }: { active: NavId; pageClass:
         onMenu={() => setOpen(true)}
       />
       <div className="wm-shell__body">
-        <aside className={`wm-side${open ? " is-open" : ""}`} aria-label="Dashboard sidebar">
-          <SideNav active={active} onNavigate={() => setOpen(false)} />
+        <aside
+          className={`wm-side${open ? " is-open" : ""}${sb.collapsed ? " is-collapsed" : ""}`}
+          data-sb-theme={sb.theme}
+          aria-label="Dashboard sidebar"
+        >
+          <SideNav
+            active={active}
+            onNavigate={() => setOpen(false)}
+            memberId={session.memberId}
+            theme={sb.theme}
+            collapsed={sb.collapsed}
+            onTheme={sb.setTheme}
+            onToggle={sb.toggleCollapsed}
+          />
         </aside>
         {open ? <button type="button" className="wm-side-scrim" aria-label="Close navigation" onClick={() => setOpen(false)} /> : null}
         <main id="wm-main" className="wm-shell__main" tabIndex={-1}>

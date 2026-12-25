@@ -3,13 +3,15 @@
  * Same shell pattern as Jobs/Finance dashboards; for AD-10 the active item is
  * Recruiters and the role chip carries the RBAC role-switcher mock.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "@/admin-dashboard/router";
 import { ACCOUNTS, SOS_INCIDENTS } from "@/admin-dashboard/data/mock";
 import { TEAMS } from "@/admin-dashboard/data/teams";
 import { relativeTime } from "@/admin-dashboard/lib/format";
 import { useData, useRole } from "@/admin-dashboard/state/store";
+import { SidebarControls, useSidebarState, useSidebarDesktop, sidebarMainStyle } from "@/components/sidebar/sidebar-kit";
+import { MasterDrawer, useMasterPromptCount, type AdminStats } from "@/components/header/master-drawer";
 import { Avatar, useToast } from "./ui";
 
 export const EXTERNAL_DASHBOARDS = {
@@ -79,16 +81,32 @@ const HIDDEN_BY_ROLE: Record<string, string> = {
 
 export default function AdminShell({ children }: { children: ReactNode }) {
   const [navOpen, setNavOpen] = useState(false);
+  const sb = useSidebarState();
+  const sbDesktop = useSidebarDesktop();
+  const [masterOpen, setMasterOpen] = useState(false);
+  const promptsPending = useMasterPromptCount();
   const location = useLocation();
   const navigate = useNavigate();
   const { db, act } = useData();
   const { role, account, active, signIn } = useRole();
   const toast = useToast();
 
-  useEffect(() => setNavOpen(false), [location.pathname]);
+  const [lastPath, setLastPath] = useState(location.pathname);
+  if (location.pathname !== lastPath) {
+    setLastPath(location.pathname);
+    setNavOpen(false);
+  }
 
   const unread = db.notis.filter((n) => !n.read).length;
   const pendingAccess = db.accessRequests.filter((r) => r.status === "pending").length;
+  const adminStats: AdminStats = {
+    unread,
+    pendingReq: pendingAccess,
+    recruiters: db.recruiters.length,
+    recruits: db.recruits.length,
+    commissionsKes: db.commissions.reduce((s, c) => s + c.amountKes, 0),
+    payoutsPending: db.payouts.length,
+  };
   const roleTeam = role === "super" ? "All teams" : role === "verification" ? "Verification Team"
     : role === "sos" ? "SOS Ops" : `${role[0]!.toUpperCase()}${role.slice(1)} Team`;
 
@@ -103,9 +121,13 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   const search = useMemo(() => <TopbarSearch />, []);
 
   return (
-    <div className="wm-shell-admin">
+    <div className={`wm-shell-admin${sb.collapsed ? " wm-shell--sb-collapsed" : ""}`}>
       {/* Sidebar (fixed xl+, offcanvas < xl) */}
-      <aside className={`wm-sidebar ${navOpen ? "is-open" : ""}`} aria-label="Admin navigation">
+      <aside
+        className={`wm-sidebar ${navOpen ? "is-open" : ""}${sb.collapsed ? " is-collapsed" : ""}`}
+        data-sb-theme={sb.theme}
+        aria-label="Admin navigation"
+      >
         <div className="wm-sidebar-head">
           <div className="wm-logo-mark"><span>W</span></div>
           <div className="wm-logo-text">WORKMO</div>
@@ -129,9 +151,10 @@ export default function AdminShell({ children }: { children: ReactNode }) {
                     key={it.label}
                     to={it.to!}
                     className={`wm-nav-item ${active ? "is-active" : ""} ${it.sos ? "is-sos" : ""}`}
+                    title={sb.collapsed ? it.label : undefined}
                   >
                     <i className={`bi ${it.icon}`} />
-                    {it.label}
+                    <span className="wm-sb-text">{it.label}</span>
                     {(it.count || (it.to === "/admin/teams" && pendingAccess > 0)) && (
                       <span className={`wm-nav-count ${it.hot ? "is-hot" : ""}`}>
                         {it.hot && <span className="wm-dot wm-dot--red wm-pulse me-1" style={{ width: 6, height: 6 }} />}
@@ -144,6 +167,12 @@ export default function AdminShell({ children }: { children: ReactNode }) {
             </div>
           ))}
         </nav>
+        <SidebarControls
+          theme={sb.theme}
+          collapsed={sb.collapsed}
+          onTheme={sb.setTheme}
+          onToggle={sb.toggleCollapsed}
+        />
         <div className="wm-sidebar-foot">
           <div className="wm-sys-card">
             <div className="wm-sys-row"><span className="wm-dot wm-dot--green" /> Ledger synced · double-entry OK</div>
@@ -157,7 +186,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       </aside>
       {navOpen && <div className="wm-scrim" onClick={() => setNavOpen(false)} />}
 
-      <div className="wm-shell-main">
+      <div className="wm-shell-main" style={sidebarMainStyle(sb.collapsed, sbDesktop)}>
         {/* Topbar */}
         <header className="wm-topbar">
           <button
@@ -321,6 +350,30 @@ export default function AdminShell({ children }: { children: ReactNode }) {
             </ul>
           </div>
 
+          {/* Quick-efficiency extras: approvals · treasury · reports */}
+          <Link to="/admin/applications" className="wm-icon-btn" aria-label="Applications approval queue" title="Approvals queue">
+            <i className="bi bi-check2-square" />
+            <span className="wm-bell-count">24</span>
+          </Link>
+          <Link to="/admin/treasury" className="wm-icon-btn d-none d-md-inline-flex" aria-label="Treasury float" title="Treasury">
+            <i className="bi bi-safe2" />
+          </Link>
+          <Link to="/admin/reports" className="wm-icon-btn d-none d-md-inline-flex" aria-label="Reports and audit export" title="Reports & audit">
+            <i className="bi bi-graph-up-arrow" />
+          </Link>
+
+          {/* Super-master quick access */}
+          <button
+            type="button"
+            className="wm-icon-btn wm-hdr-master"
+            aria-label="Open super-master quick access"
+            title="Quick access — approvals, sessions, RBAC, security, SOS, regions"
+            onClick={() => setMasterOpen(true)}
+          >
+            <i className="bi bi-command" />
+            {promptsPending > 0 ? <span className="wm-hdr-master__dot" aria-hidden="true" /> : null}
+          </button>
+
           {/* Profile */}
           <div className="dropdown">
             <button className="btn p-0 border-0" data-bs-toggle="dropdown" aria-expanded="false" aria-label={`${account.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()} profile for ${account.name}`}>
@@ -375,6 +428,17 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           {active ? children : <SuspendedAccess />}
         </main>
       </div>
+
+      <MasterDrawer
+        dashboard="admin"
+        open={masterOpen}
+        onClose={() => setMasterOpen(false)}
+        adminStats={adminStats}
+        onNavigate={(p) => {
+          setMasterOpen(false);
+          void navigate({ to: p });
+        }}
+      />
     </div>
   );
 }

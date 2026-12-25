@@ -1,0 +1,287 @@
+/* ============================================================
+   WORKMO header kit — super-master quick-access drawer + topbar
+   extra quick icons. Neutral "command console" scheme so the
+   drawer looks identical on all four dashboards without touching
+   each page's own theme.
+   ============================================================ */
+
+/* ---------- master button (per-shell classes stay local) ---------- */
+.wm-hdr-master {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--wm-master-accent, #1565d8) 45%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--wm-master-accent, #1565d8) 18%, transparent), transparent);
+  color: inherit;
+  cursor: pointer;
+}
+.wm-hdr-master i { font-size: 1rem; }
+.wm-hdr-master:hover { background: color-mix(in srgb, var(--wm-master-accent, #1565d8) 26%, transparent); }
+.wm-hdr-master__dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e11d48;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- drawer shell ---------- */
+.wm-mdraw-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.32);
+  backdrop-filter: blur(2px);
+  z-index: 1080;
+}
+.wm-mdraw {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100dvh;
+  width: min(600px, 100vw);
+  background: #f8fafc;
+  color: #0f172a;
+  z-index: 1081;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -18px 0 48px rgba(2, 6, 23, 0.35);
+  animation: wm-mdraw-in 0.22s ease-out;
+}
+@keyframes wm-mdraw-in {
+  from { transform: translateX(24px); opacity: 0.6; }
+  to { transform: none; opacity: 1; }
+}
+
+.wm-mdraw__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 10px;
+  background: linear-gradient(135deg, #10214d, #1565d8);
+  color: #fff;
+}
+.wm-mdraw__eyebrow {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.wm-mdraw__title { display: block; font-size: 1.05rem; line-height: 1.2; }
+.wm-mdraw__sub { display: block; font-size: 0.72rem; opacity: 0.8; }
+.wm-mdraw__close {
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.wm-mdraw__close:hover { background: rgba(255, 255, 255, 0.26); }
+
+.wm-mdraw__tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 14px;
+  background: #eef2f7;
+  border-bottom: 1px solid #dde5ef;
+  scrollbar-width: thin;
+  flex: 0 0 auto;
+}
+.wm-mdraw-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #475569;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.wm-mdraw-tab i { font-size: 0.85rem; }
+.wm-mdraw-tab:hover { background: #fff; color: #10214d; }
+.wm-mdraw-tab.is-active {
+  background: #10214d;
+  color: #fff;
+  border-color: #10214d;
+}
+
+.wm-mdraw__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 16px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.wm-mdraw-toast {
+  position: sticky;
+  bottom: 0;
+  margin: 0 16px 12px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: #10214d;
+  color: #fff;
+  font-size: 0.78rem;
+  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.3);
+}
+
+/* ---------- hero clock ---------- */
+.wm-mdraw-hero {
+  background: linear-gradient(135deg, #10214d, #1d4ed8);
+  color: #fff;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.wm-mdraw-hero--row { display: flex; align-items: center; gap: 12px; }
+.wm-mdraw-hero__flag { font-size: 1.6rem; line-height: 1; }
+.wm-mdraw-hero__clock {
+  display: block;
+  font-size: 1.65rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+.wm-mdraw-hero__sub { display: block; font-size: 0.74rem; opacity: 0.85; margin-top: 2px; }
+.wm-mdraw-hero strong { font-size: 0.92rem; }
+
+.wm-mdraw-note { font-size: 0.76rem; color: #64748b; margin: 2px 0; }
+
+/* ---------- stat cards ---------- */
+.wm-mdraw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 8px; }
+.wm-mdraw-stat {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.wm-mdraw-stat > i { color: #1565d8; font-size: 1.05rem; margin-top: 2px; }
+.wm-mdraw-stat--ok > i { color: #15803d; }
+.wm-mdraw-stat--warn > i { color: #b45309; }
+.wm-mdraw-stat--bad > i { color: #e11d48; }
+.wm-mdraw-stat__label { display: block; font-size: 0.7rem; color: #64748b; font-weight: 600; }
+.wm-mdraw-stat__value { display: block; font-size: 0.86rem; font-weight: 700; color: #0f172a; }
+.wm-mdraw-stat__hint { display: block; font-size: 0.68rem; color: #94a3b8; margin-top: 1px; }
+
+/* ---------- rows (list actions) ---------- */
+.wm-mdraw-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 9px 12px;
+  cursor: pointer;
+  color: #0f172a;
+  font: inherit;
+}
+.wm-mdraw-row > i { color: #1565d8; }
+.wm-mdraw-row:hover { border-color: #1565d8; background: #f0f6ff; }
+.wm-mdraw-row__main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.wm-mdraw-row__title { font-size: 0.82rem; font-weight: 600; }
+.wm-mdraw-row__sub { font-size: 0.7rem; color: #64748b; }
+
+/* ---------- chips, bars, calendar ---------- */
+.wm-mdraw-chip {
+  flex: 0 0 auto;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+}
+.wm-mdraw-chip--ok { background: #dcfce7; color: #166534; }
+.wm-mdraw-chip--warn { background: #fef3c7; color: #92400e; }
+.wm-mdraw-chip--bad { background: #ffe4e6; color: #9f1239; }
+.wm-mdraw-chip--info { background: #dbeafe; color: #1e40af; }
+.wm-mdraw-num { font-variant-numeric: tabular-nums; }
+
+.wm-mdraw-bar { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; }
+.wm-mdraw-bar__head { display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 600; color: #334155; margin-bottom: 6px; }
+.wm-mdraw-bar__track { height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+.wm-mdraw-bar__fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #1565d8, #38bdf8); }
+
+.wm-mdraw-cal { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; }
+.wm-mdraw-cal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.wm-mdraw-cal__head strong { font-size: 0.86rem; }
+.wm-mdraw-cal__head button {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  color: #334155;
+}
+.wm-mdraw-cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.wm-mdraw-cal__dow { font-size: 0.62rem; font-weight: 700; color: #94a3b8; text-align: center; text-transform: uppercase; }
+.wm-mdraw-cal__day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+.wm-mdraw-cal__day.is-today { background: #10214d; color: #fff; font-weight: 700; }
+.wm-mdraw-cal__day.has-event { box-shadow: inset 0 -3px 0 #38bdf8; }
+.wm-mdraw-cal__events { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
+
+/* ---------- verify prompts ---------- */
+.wm-mdraw-verify {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 14px;
+  padding: 11px 13px;
+}
+.wm-mdraw-verify__main { display: flex; gap: 10px; align-items: flex-start; }
+.wm-mdraw-verify__main > i { color: #b45309; font-size: 1.05rem; margin-top: 2px; }
+.wm-mdraw-verify__main strong { display: block; font-size: 0.82rem; color: #78350f; }
+.wm-mdraw-verify__main span { display: block; font-size: 0.72rem; color: #92400e; margin-top: 2px; }
+.wm-mdraw-verify__actions { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+.wm-mdraw-btn {
+  border: 0;
+  background: #10214d;
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.wm-mdraw-btn--alt { background: #fff; color: #10214d; border: 1px solid #cbd5e1; }
+.wm-mdraw-btn:hover { filter: brightness(1.08); }
+
+/* ---------- mobile ---------- */
+@media (max-width: 640px) {
+  .wm-mdraw { width: 100vw; }
+  .wm-mdraw-grid { grid-template-columns: 1fr; }
+}
