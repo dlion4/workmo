@@ -211,7 +211,7 @@ export function RecruiterShell({
   );
 
   return (
-    <div className="wm-shell">
+    <div className={`wm-shell${sb.collapsed ? " wm-shell--sb-collapsed" : ""}`}>
       {/* Desktop fixed navy sidebar */}
       <aside
         className={`wm-sidebar d-none d-xl-flex${sb.collapsed ? " is-collapsed" : ""}`}

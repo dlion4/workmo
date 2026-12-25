@@ -253,7 +253,13 @@
   .rd-orig .wm-sidebar.is-collapsed {
     width: 78px;
   }
-  /* Body wrapper follows the rail: shrink the offset when collapsed */
+  /* Body wrapper follows the rail: shrink the offset when collapsed.
+     Two mechanisms so it always wins the cascade:
+     1. React-driven modifier class on the shell root (beats both the
+        prefixed .rd-orig .wm-main rule and the bare .wm-main one)
+     2. :has() fallback for any state that misses the class */
+  .rd-orig .wm-shell.wm-shell--sb-collapsed .wm-main,
+  .wm-shell.wm-shell--sb-collapsed .wm-main,
   .rd-orig .wm-shell:has(.wm-sidebar.is-collapsed) .wm-main {
     margin-left: 78px;
   }
@@ -278,7 +284,8 @@
   :where(.wm-shell-admin) .wm-sidebar.is-collapsed {
     width: 78px;
   }
-  .wm-shell-admin:has(.wm-sidebar.is-collapsed) .wm-shell-main {
+  .wm-shell-admin:has(.wm-sidebar.is-collapsed) .wm-shell-main,
+  .wm-shell-admin.wm-shell--sb-collapsed .wm-shell-main {
     margin-left: 78px;
   }
   :where(.wm-shell-admin) .wm-sidebar.is-collapsed .wm-sidebar-head {
@@ -323,7 +330,8 @@
   :where(.wm-finance-scope) .wm-sidebar.is-collapsed {
     width: 78px;
   }
-  .wm-finance-scope:has(.wm-sidebar.is-collapsed) .wm-main {
+  .wm-finance-scope:has(.wm-sidebar.is-collapsed) .wm-main,
+  .wm-finance-scope.wm-shell--sb-collapsed .wm-main {
     margin-left: 78px;
     width: calc(100% - 78px);
   }

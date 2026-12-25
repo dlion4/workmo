@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "framer-motion";
+import { useSidebarState } from "@/components/sidebar/sidebar-kit";
 import { FinanceShell } from "@/finance-dashboard/components/FinanceShell";
 import { ToastProvider } from "@/finance-dashboard/components/ToastProvider";
 import { FinanceWithdrawalsPage } from "@/finance-dashboard/pages/FinanceWithdrawalsPage";
@@ -56,7 +57,18 @@ export default function FinanceApp() {
     if (scope) scope.dataset.bsTheme = localStorage.getItem("wm-theme") === "dark" ? "dark" : "light";
     document.querySelector(".wm-finance-scope .wm-app-shell")?.classList.toggle("wm-density-compact", localStorage.getItem("wm-density") === "compact");
   }, []);
-  return <MotionConfig reducedMotion="user"><QueryClientProvider client={financeQueryClient}><div className="wm-finance-scope" data-bs-theme="light"><ToastProvider><FinanceShell>
+  return <MotionConfig reducedMotion="user"><QueryClientProvider client={financeQueryClient}><FinanceScope><ToastProvider><FinanceShell>
     {Page ? <Page /> : <ModulePreviewPage {...(preview ?? { title: "Page not found", code: "Finance", description: "This finance page is not available in this preview." })} />}
-  </FinanceShell></ToastProvider></div></QueryClientProvider></MotionConfig>;
+  </FinanceShell></ToastProvider></FinanceScope></QueryClientProvider></MotionConfig>;
+}
+
+/* Scope wrapper that also mirrors the sidebar collapse state onto the root,
+   so the body wrapper (margin/width) follows the rail without :has(). */
+function FinanceScope({ children }: { children: React.ReactNode }) {
+  const sb = useSidebarState();
+  return (
+    <div className={`wm-finance-scope${sb.collapsed ? " wm-shell--sb-collapsed" : ""}`} data-bs-theme="light">
+      {children}
+    </div>
+  );
 }

@@ -120,7 +120,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   const search = useMemo(() => <TopbarSearch />, []);
 
   return (
-    <div className="wm-shell-admin">
+    <div className={`wm-shell-admin${sb.collapsed ? " wm-shell--sb-collapsed" : ""}`}>
       {/* Sidebar (fixed xl+, offcanvas < xl) */}
       <aside
         className={`wm-sidebar ${navOpen ? "is-open" : ""}${sb.collapsed ? " is-collapsed" : ""}`}
