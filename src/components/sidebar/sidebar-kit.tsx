@@ -7,7 +7,7 @@
    Presentation only: each shell renders <SidebarControls /> where it fits
    and applies `is-collapsed` + `data-sb-theme` to its own <aside>. */
 
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore, type CSSProperties } from "react";
 
 export type SidebarTheme = "dark" | "mid" | "bright" | "clear";
 
@@ -69,6 +69,28 @@ export function useSidebarState() {
   }, []);
 
   return { theme, collapsed, setTheme, toggleCollapsed };
+}
+
+const DESKTOP_MQ = "(min-width: 1200px)";
+function subscribeMq(onChange: () => void): () => void {
+  const mq = window.matchMedia(DESKTOP_MQ);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+function readMq(): boolean {
+  return window.matchMedia(DESKTOP_MQ).matches;
+}
+
+/** True when the viewport is desktop-width (≥1200px) — collapse only exists there. */
+export function useSidebarDesktop(): boolean {
+  return useSyncExternalStore(subscribeMq, readMq, () => false);
+}
+
+/** Inline style that forces the body wrapper to follow a collapsed rail.
+     Beats every stylesheet rule (no :has(), no specificity fight). */
+export function sidebarMainStyle(collapsed: boolean, isDesktop: boolean): CSSProperties | undefined {
+  if (!collapsed || !isDesktop) return undefined;
+  return { marginLeft: 78, width: "calc(100% - 78px)" };
 }
 
 const SWATCHES: Array<{ id: SidebarTheme; label: string; swatch: string }> = [

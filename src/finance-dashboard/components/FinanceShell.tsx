@@ -2,7 +2,7 @@ import { Link, useRouterState } from "@/finance-dashboard/router";
 import { useState, type ReactNode } from "react";
 import { Overlay } from "@/finance-dashboard/components/Overlay";
 import { useToast } from "@/finance-dashboard/components/ToastProvider";
-import { SidebarControls, useSidebarState } from "@/components/sidebar/sidebar-kit";
+import { SidebarControls, useSidebarState, useSidebarDesktop, sidebarMainStyle } from "@/components/sidebar/sidebar-kit";
 import { MasterDrawer, useMasterPromptCount } from "@/components/header/master-drawer";
 import { useNavigate } from "@/finance-dashboard/router";
 import { financeNotifications } from "@/finance-dashboard/data/notifications";
@@ -81,6 +81,7 @@ export function FinanceShell({ children }: { children: ReactNode }) {
   const [overlay, setOverlay] = useState<ShellOverlay>(null);
   const [sosReviewed, setSosReviewed] = useState(false);
   const sb = useSidebarState();
+  const sbDesktop = useSidebarDesktop();
   const [masterOpen, setMasterOpen] = useState(false);
   const promptsPending = useMasterPromptCount();
   const navigate = useNavigate();
@@ -161,7 +162,7 @@ export function FinanceShell({ children }: { children: ReactNode }) {
         </div>
       </aside>
 
-      <div className="wm-main">
+      <div className="wm-main" style={sidebarMainStyle(sb.collapsed, sbDesktop)}>
         <header className="wm-topbar">
           <div className="wm-topbar__left">
             <button

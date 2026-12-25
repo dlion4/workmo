@@ -4,7 +4,7 @@ import { memberInitials, relativeTime } from "../../data/format";
 import { useToast } from "../../hooks/useToast";
 import { applyAppearanceToDom, loadAppearance, saveAppearance } from "../../services/settingsStore";
 import { recruiterService } from "../../services/recruiterService";
-import { SidebarControls, useSidebarState } from "@/components/sidebar/sidebar-kit";
+import { SidebarControls, useSidebarState, useSidebarDesktop, sidebarMainStyle } from "@/components/sidebar/sidebar-kit";
 import { MasterDrawer, useMasterPromptCount } from "@/components/header/master-drawer";
 import type { AppearancePrefs, OnboardingDraft, RecruiterRoute } from "../../types/workmo";
 
@@ -52,6 +52,7 @@ export function RecruiterShell({
   const [notifOpen, setNotifOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">(() => loadAppearance().theme);
   const sb = useSidebarState();
+  const sbDesktop = useSidebarDesktop();
   const [unreadComms, setUnreadComms] = useState(0);
   const [masterOpen, setMasterOpen] = useState(false);
   const promptsPending = useMasterPromptCount();
@@ -237,8 +238,8 @@ export function RecruiterShell({
         {renderSidebarContent(true)}
       </aside>
 
-      {/* Main content */}
-      <div className="wm-main">
+      {/* Main content — inline margin so the body always follows the rail */}
+      <div className="wm-main" style={sidebarMainStyle(sb.collapsed, sbDesktop)}>
         <header className="wm-topbar">
           <div className="wm-topbar-left">
             <button

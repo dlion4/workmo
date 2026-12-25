@@ -10,7 +10,7 @@ import { ACCOUNTS, SOS_INCIDENTS } from "@/admin-dashboard/data/mock";
 import { TEAMS } from "@/admin-dashboard/data/teams";
 import { relativeTime } from "@/admin-dashboard/lib/format";
 import { useData, useRole } from "@/admin-dashboard/state/store";
-import { SidebarControls, useSidebarState } from "@/components/sidebar/sidebar-kit";
+import { SidebarControls, useSidebarState, useSidebarDesktop, sidebarMainStyle } from "@/components/sidebar/sidebar-kit";
 import { MasterDrawer, useMasterPromptCount, type AdminStats } from "@/components/header/master-drawer";
 import { Avatar, useToast } from "./ui";
 
@@ -82,6 +82,7 @@ const HIDDEN_BY_ROLE: Record<string, string> = {
 export default function AdminShell({ children }: { children: ReactNode }) {
   const [navOpen, setNavOpen] = useState(false);
   const sb = useSidebarState();
+  const sbDesktop = useSidebarDesktop();
   const [masterOpen, setMasterOpen] = useState(false);
   const promptsPending = useMasterPromptCount();
   const location = useLocation();
@@ -185,7 +186,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       </aside>
       {navOpen && <div className="wm-scrim" onClick={() => setNavOpen(false)} />}
 
-      <div className="wm-shell-main">
+      <div className="wm-shell-main" style={sidebarMainStyle(sb.collapsed, sbDesktop)}>
         {/* Topbar */}
         <header className="wm-topbar">
           <button
