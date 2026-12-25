@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "./globals.css";
+import "@/styles/sidebar-kit.css";
+import "@/styles/header-kit.css";
 import { Providers } from "@/components/providers";
 
 export const metadata: Metadata = {

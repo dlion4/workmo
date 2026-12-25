@@ -2,6 +2,11 @@ import { Link, useRouterState } from "@/finance-dashboard/router";
 import { useState, type ReactNode } from "react";
 import { Overlay } from "@/finance-dashboard/components/Overlay";
 import { useToast } from "@/finance-dashboard/components/ToastProvider";
+import { SidebarControls, useSidebarState } from "@/components/sidebar/sidebar-kit";
+import { MasterDrawer, useMasterPromptCount } from "@/components/header/master-drawer";
+import { useNavigate } from "@/finance-dashboard/router";
+import { financeNotifications } from "@/finance-dashboard/data/notifications";
+import { commsThreads } from "@/finance-dashboard/data/communications";
 
 const financeLinks = [
   { label: "Finance center", code: "F-1", icon: "bi-speedometer2", path: "/finance" },
@@ -75,6 +80,16 @@ export function FinanceShell({ children }: { children: ReactNode }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [overlay, setOverlay] = useState<ShellOverlay>(null);
   const [sosReviewed, setSosReviewed] = useState(false);
+  const sb = useSidebarState();
+  const [masterOpen, setMasterOpen] = useState(false);
+  const promptsPending = useMasterPromptCount();
+  const navigate = useNavigate();
+  const goDrawer = (p: string) => {
+    setMasterOpen(false);
+    navigate({ to: p });
+  };
+  const unreadNotifs = financeNotifications.filter((n) => !n.read && !n.archived).length;
+  const unreadComms = commsThreads.reduce((s, t) => s + t.unread, 0);
   const pageTitle = routeTitles[pathname] ?? (pathname.startsWith("/auth/") ? "Account access" : "WORKMO preview");
 
   const closeOverlay = () => setOverlay(null);
@@ -88,7 +103,12 @@ export function FinanceShell({ children }: { children: ReactNode }) {
         aria-label="Close navigation"
         onClick={() => setMobileNavOpen(false)}
       />
-      <aside className="wm-sidebar" data-open={mobileNavOpen} aria-label="Financial dashboard navigation">
+      <aside
+        className={`wm-sidebar${sb.collapsed ? " is-collapsed" : ""}`}
+        data-sb-theme={sb.theme}
+        data-open={mobileNavOpen}
+        aria-label="Financial dashboard navigation"
+      >
         <Link to="/finance/sos-fund" className="wm-sidebar__brand" onClick={() => setMobileNavOpen(false)}>
           <span className="wm-brand-mark" aria-hidden="true">W</span>
           <span>
@@ -98,7 +118,7 @@ export function FinanceShell({ children }: { children: ReactNode }) {
         </Link>
 
         <div className="wm-sidebar__scroll">
-          <div className="wm-sidebar__label">Financial · 16 pages</div>
+          <div className="wm-sidebar__label">Financial</div>
           <nav className="wm-sidebar__nav" aria-label="Financial pages">
             {financeLinks.map((item) => (
               <Link
@@ -108,14 +128,27 @@ export function FinanceShell({ children }: { children: ReactNode }) {
                 data-active={pathname === item.path}
                 aria-current={pathname === item.path ? "page" : undefined}
                 onClick={() => setMobileNavOpen(false)}
+                title={sb.collapsed ? item.label : undefined}
               >
                 <i className={`bi ${item.icon}`} aria-hidden="true" />
-                <span>{item.label}</span>
+                <span className="wm-sb-text">{item.label}</span>
+                {item.path === "/finance/notifications" && unreadNotifs > 0 && (
+                  <span className="wm-sb-count">{unreadNotifs > 99 ? "99+" : unreadNotifs}</span>
+                )}
+                {item.path === "/finance/communications" && unreadComms > 0 && (
+                  <span className="wm-sb-count">{unreadComms > 99 ? "99+" : unreadComms}</span>
+                )}
               </Link>
             ))}
           </nav>
         </div>
 
+        <SidebarControls
+          theme={sb.theme}
+          collapsed={sb.collapsed}
+          onTheme={sb.setTheme}
+          onToggle={sb.toggleCollapsed}
+        />
         <div className="wm-sidebar__footer">
           <button className="wm-user-switcher" type="button" onClick={() => setOverlay("profile")}>
             <span className="wm-user-avatar" aria-hidden="true">BO</span>
@@ -154,12 +187,32 @@ export function FinanceShell({ children }: { children: ReactNode }) {
             <button type="button" className="wm-topbar__button wm-finance-tag" onClick={() => setOverlay("access")}>
               <i className="bi bi-wallet2" aria-hidden="true" /> Finance <i className="bi bi-chevron-down" aria-hidden="true" />
             </button>
+            {/* Quick-efficiency extras: send · statements · due dates */}
+            <Link to="/finance/pay" className="wm-topbar__button wm-topbar__button--icon" aria-label="Quick send money" title="Quick send">
+              <i className="bi bi-qr-code" aria-hidden="true" />
+            </Link>
+            <Link to="/finance/statements" className="wm-topbar__button wm-topbar__button--icon" aria-label="Statements" title="Statements">
+              <i className="bi bi-file-earmark-bar-graph" aria-hidden="true" />
+            </Link>
+            <Link to="/finance/repayment" className="wm-topbar__button wm-topbar__button--icon" aria-label="Due dates and repayment" title="Due dates">
+              <i className="bi bi-calendar2-check" aria-hidden="true" />
+            </Link>
             <button type="button" className="wm-topbar__button wm-topbar__button--icon" aria-label="Open notifications, 4 unread" onClick={() => setOverlay("notifications")}>
               <i className="bi bi-bell" aria-hidden="true" />
               <span className="wm-topbar__count" aria-hidden="true">4</span>
             </button>
             <button type="button" className="wm-topbar__button wm-topbar__button--sos" aria-label="SOS" onClick={() => setOverlay("sos")}>
               <i className="bi bi-shield-exclamation" aria-hidden="true" /> <span>SOS</span>
+            </button>
+            <button
+              type="button"
+              className="wm-topbar__button wm-topbar__button--icon wm-hdr-master"
+              aria-label="Open super-master quick access"
+              title="Quick access — money calendar, pending, durations, safety, integrity"
+              onClick={() => setMasterOpen(true)}
+            >
+              <i className="bi bi-command" aria-hidden="true" />
+              {promptsPending > 0 ? <span className="wm-hdr-master__dot" aria-hidden="true" /> : null}
             </button>
             <button type="button" className="wm-topbar__button wm-profile-button" onClick={() => setOverlay("profile")}>
               <span className="wm-profile-initials" aria-hidden="true">BO</span>
@@ -257,7 +310,7 @@ export function FinanceShell({ children }: { children: ReactNode }) {
           <div className="wm-notification-row"><span className="wm-notification-dot wm-notification-dot--blue" /><div><strong>Withdrawal settled</strong><p>KES 6,500 · M-Pesa ending 980</p><small>Today, 09:19 EAT</small></div></div>
           <div className="wm-notification-row"><span className="wm-notification-dot wm-notification-dot--gold" /><div><strong>Bank transfer processing</strong><p>KES 15,000 · Equity account ending 4190</p><small>10 Dec, 15:46 EAT</small></div></div>
           <div className="wm-notification-row"><span className="wm-notification-dot wm-notification-dot--green" /><div><strong>Wallet protection active</strong><p>KES 15,000 remains protected for your next instalment.</p><small>10 Dec, 08:00 EAT</small></div></div>
-          <div className="wm-notification-row"><span className="wm-notification-dot wm-notification-dot--red" /><div><strong>Destination review needed</strong><p>Zawadi Mutua's Equity account awaits a first-use review.</p><small>9 Dec, 11:42 EAT</small></div></div>
+          <div className="wm-notification-row"><span className="wm-notification-dot wm-notification-dot--red" /><div><strong>Destination review needed</strong><p>Zawadi Mutua&apos;s Equity account awaits a first-use review.</p><small>9 Dec, 11:42 EAT</small></div></div>
         </div>
         <button type="button" className="btn btn-outline-primary w-100 mt-4" onClick={() => { closeOverlay(); notify("Notifications marked as read in this local preview.", "success"); }}>
           <i className="bi bi-check2-all me-2" />Mark all as read
@@ -304,6 +357,8 @@ export function FinanceShell({ children }: { children: ReactNode }) {
           <i className="bi bi-whatsapp me-2" />Preview support handoff
         </button>
       </Overlay>
+
+      <MasterDrawer dashboard="finance" open={masterOpen} onClose={() => setMasterOpen(false)} onNavigate={goDrawer} />
     </div>
   );
 }
