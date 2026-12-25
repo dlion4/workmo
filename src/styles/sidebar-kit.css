@@ -214,6 +214,17 @@
    ========================================================================== */
 
 @media (min-width: 1200px) {
+  /* Smooth expand/collapse — the body wrapper adapts on every dashboard */
+  .rd-orig .wm-sidebar,
+  .rd-orig .wm-main,
+  .wm-side,
+  :where(.wm-shell-admin) .wm-sidebar,
+  :where(.wm-shell-admin) .wm-shell-main,
+  :where(.wm-finance-scope) .wm-sidebar,
+  :where(.wm-finance-scope) .wm-main {
+    transition: width 0.28s ease, margin-left 0.28s ease;
+  }
+
   /* Keep the control bar pinned to the bottom when footers are hidden */
   .rd-orig .wm-sidebar.is-collapsed .wm-sb-ctl,
   :where(.wm-shell-admin) .wm-sidebar.is-collapsed .wm-sb-ctl,
@@ -238,9 +249,13 @@
     line-height: 1.5;
   }
 
-  /* — Recruiter (flex child) — */
+  /* — Recruiter (fixed rail + main offset) — */
   .rd-orig .wm-sidebar.is-collapsed {
     width: 78px;
+  }
+  /* Body wrapper follows the rail: shrink the offset when collapsed */
+  .rd-orig .wm-shell:has(.wm-sidebar.is-collapsed) .wm-main {
+    margin-left: 78px;
   }
   .rd-orig .wm-sidebar.is-collapsed .wm-brand-wrap > .d-flex {
     justify-content: center;
