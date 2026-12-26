@@ -10,9 +10,13 @@ import { SiteFooter } from "@/components/marketing/site-footer";
 import { Hero } from "@/components/home/hero";
 import { StatsSection } from "@/components/home/stats-section";
 import { HowItWorks } from "@/components/home/how-it-works";
+import { WhoWePlace } from "@/components/home/who-we-place";
 import { ContractsTeaser } from "@/components/home/contracts-teaser";
 import { FeaturedJobs } from "@/components/home/featured-jobs";
+import { MoneyFlow } from "@/components/home/money-flow";
 import { ServicesTeaser } from "@/components/home/services-teaser";
+import { SafetyBand } from "@/components/home/safety-band";
+import { CorridorsStrip } from "@/components/home/corridors-strip";
 import { Testimonials } from "@/components/home/testimonials";
 import { CtaBand } from "@/components/home/cta-band";
 import dynamic from "@/compat/dynamic";
@@ -104,6 +108,9 @@ export function Landing() {
           </section>
         )}
 
+        {/* S3b — who we place (photo wall) */}
+        <WhoWePlace />
+
         {/* S4 — contracts teaser */}
         {contracts.data ? (
           <ContractsTeaser
@@ -137,6 +144,9 @@ export function Landing() {
           </section>
         )}
 
+        {/* S5b — how the money moves */}
+        <MoneyFlow />
+
         {/* S6 — services teaser */}
         {services.data ? (
           <ServicesTeaser services={services.data} />
@@ -148,7 +158,11 @@ export function Landing() {
           </section>
         )}
 
-        {/* S7 — testimonials + CTA */}
+        {/* S6b — safety & protection band */}
+        <SafetyBand />
+
+        {/* S7 — corridors + testimonials + CTA */}
+        <CorridorsStrip />
         {testimonials.data ? <Testimonials items={testimonials.data} /> : null}
         <CtaBand onContact={() => setModal({ kind: "contact" })} />
       </main>

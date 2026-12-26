@@ -30,8 +30,7 @@ export function Hero() {
               Work now. <span className="wm-hero__gold">Pay later.</span> Go further.
             </h1>
             <p className="wm-enter wm-hero__sub" style={enterDelay(2)}>
-              WORKMO covers your upfront job costs — visa, passport, medical, air ticket, training — so you can take
-              the job today (abroad or locally) and repay affordably once you're earning.
+              We cover your visa, medical, ticket and training — you take the job now and repay once you&apos;re earning.
             </p>
             <div className="wm-enter d-flex flex-wrap gap-2 mb-4" style={enterDelay(3)}>
               <Link href="/jobs" className="wm-btn wm-btn--primary wm-btn--lg">

@@ -22,7 +22,7 @@ export function ServicesTeaser({ services }: ServicesTeaserProps) {
               Everything around the job, handled
             </h2>
             <p className="text-secondary mb-0" style={{ maxWidth: 640 }}>
-              Transport, training, accommodation, documents and a 24/7 SOS line — bundled with your contract or standalone.
+              Transport, training, accommodation, documents, SOS — bundled or standalone.
             </p>
           </div>
           <Link href="/services" className="wm-btn wm-btn--primary">

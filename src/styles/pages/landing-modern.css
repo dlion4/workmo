@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Landing modernization pass — soft edges, dotted-line motifs, airier
+   spacing, icon-led new sections. Page-scoped under .page-landing so no
+   other page shifts. Tokens only.
+   ========================================================================== */
+
+/* ---- global softening on this page ---------------------------------------- */
+.page-landing .wm-card,
+.page-landing .wm-chip,
+.page-landing .wm-btn { border-radius: 18px; }
+.page-landing .wm-btn { border-radius: 999px; }
+.page-landing .wm-section { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.page-landing .wm-band { border-radius: 32px; margin-left: max(var(--space-4), 2vw); margin-right: max(var(--space-4), 2vw); }
+
+/* dotted texture used by hero + bands */
+.page-landing .wm-dots-bg {
+  background-image: radial-gradient(color-mix(in srgb, var(--brand-primary) 26%, transparent) 1.3px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+
+/* ---- hero refinements ------------------------------------------------------ */
+.page-landing .wm-hero { border-radius: 0 0 40px 40px; overflow: hidden; position: relative; }
+.page-landing .wm-hero::before {
+  content: "";
+  position: absolute;
+  inset: auto -10% -40% auto;
+  width: 55%;
+  height: 70%;
+  background-image: radial-gradient(color-mix(in srgb, var(--brand-primary) 22%, transparent) 1.4px, transparent 1.4px);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(closest-side, #000 30%, transparent);
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
+  pointer-events: none;
+}
+.page-landing .wm-hero__card { border-radius: 24px; }
+.page-landing .wm-hero__sub { max-width: 560px; }
+
+/* ---- steps: dotted connector + rounder nodes ------------------------------- */
+.page-landing .wm-steps__line {
+  background: none;
+  border-top: 2px dotted color-mix(in srgb, var(--brand-primary) 55%, transparent);
+  height: 0;
+}
+.page-landing .wm-step,
+.page-landing .wm-step--outcome { border-radius: 22px; }
+
+/* ---- who we place (photo wall) ---------------------------------------------- */
+.page-landing .wm-who__count {
+  font-weight: 700;
+  color: var(--brand-primary);
+  background: color-mix(in srgb, var(--brand-primary) 8%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 22%, transparent);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+}
+.page-landing .wm-who__card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-1);
+  background: var(--surface-1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.page-landing .wm-who__card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s var(--ease-out);
+}
+.page-landing .wm-who__card:hover img { transform: scale(1.045); }
+.page-landing .wm-who__card figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px;
+}
+.page-landing .wm-who__card figcaption strong { font-size: var(--fs-md, 0.95rem); }
+.page-landing .wm-who__chip { flex: none; font-size: var(--fs-label); }
+.page-landing .wm-who__chip--ok { background: color-mix(in srgb, #15803d 12%, var(--surface-1)); color: #15803d; }
+.page-landing .wm-who__chip--info { background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1)); color: var(--brand-primary); }
+.page-landing .wm-who__chip--warn { background: color-mix(in srgb, #b45309 12%, var(--surface-1)); color: #b45309; }
+.page-landing .wm-who__mini {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px dashed color-mix(in srgb, var(--brand-primary) 35%, transparent);
+  border-radius: 18px;
+  background: var(--surface-1);
+  padding: 14px 16px;
+  height: 100%;
+}
+.page-landing .wm-who__mini-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1));
+  color: var(--brand-primary);
+  font-size: 1.15rem;
+}
+
+/* ---- safety band ------------------------------------------------------------ */
+.page-landing .wm-safety__panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  background:
+    radial-gradient(1200px 480px at 85% -10%, color-mix(in srgb, var(--brand-accent) 16%, transparent), transparent 60%),
+    linear-gradient(135deg, #0d1b3e, #14306b 55%, #0d1b3e);
+  padding: clamp(24px, 4vw, 56px);
+}
+.page-landing .wm-safety__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(720px 380px at 12% 110%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(720px 380px at 12% 110%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+.page-landing .wm-safety__label { color: var(--brand-accent); }
+.page-landing .wm-safety__item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 14px 16px;
+  height: 100%;
+  backdrop-filter: blur(4px);
+}
+.page-landing .wm-safety__icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--brand-accent) 22%, transparent);
+  color: var(--brand-accent);
+  font-size: 1.1rem;
+}
+
+/* ---- money flow --------------------------------------------------------------- */
+.page-landing .wm-moneyflow__node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 26px;
+  padding: 26px 22px;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+.page-landing .wm-moneyflow__icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1));
+  color: var(--brand-primary);
+  font-size: 1.5rem;
+  border: 1.5px dashed color-mix(in srgb, var(--brand-primary) 45%, transparent);
+}
+.page-landing .wm-moneyflow__line {
+  position: absolute;
+  top: 88px;
+  left: 16%;
+  right: 16%;
+  border-top: 2px dotted color-mix(in srgb, var(--brand-primary) 45%, transparent);
+}
+@media (max-width: 767.98px) {
+  .page-landing .wm-moneyflow__line { display: none; }
+}
+
+/* ---- corridors rail ------------------------------------------------------------ */
+.page-landing .wm-corridors__rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 6px 2px 14px;
+  scrollbar-width: thin;
+  border-bottom: 2px dotted color-mix(in srgb, var(--brand-primary) 30%, transparent);
+}
+.page-landing .wm-corridors__chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 9px 16px 9px 10px;
+  box-shadow: var(--shadow-1);
+}
+.page-landing .wm-corridors__flag {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  font-size: 1.15rem;
+}
+.page-landing .wm-corridors__chip strong { font-size: var(--fs-sm); }
+
+/* ---- CTA band rounder ------------------------------------------------------------ */
+.page-landing .wm-cta { border-radius: 32px; }

@@ -25,8 +25,7 @@ export function ContractsTeaser({ contracts, onPreview }: ContractsTeaserProps) 
               Pick how the upfront costs get covered
             </h2>
             <p className="text-secondary mb-0" style={{ maxWidth: 640 }}>
-              Six Work-Now-Pay-Later contracts (plus Local First-Month-Cover for Kenyan jobs). Tap one to preview
-              exactly what WORKMO covers on a sample placement.
+              Six contracts + local First-Month-Cover. Tap one to preview what WORKMO covers.
             </p>
           </div>
           <Link href="/contracts" className="wm-btn wm-btn--primary">
