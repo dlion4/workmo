@@ -19,6 +19,12 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
+  // Arena previews proxy port 3000 on *.e2b.app hosts.
+  server: {
+    host: "0.0.0.0",
+    port: 3000,
+    allowedHosts: [".e2b.app"],
+  },
   plugins: [
     tailwindcss(),
     tanstackStart(), // MUST come before react()
