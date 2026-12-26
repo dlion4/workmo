@@ -4,8 +4,8 @@
    sections via TanStack Query, and wires the job-detail + signup-gate modals. */
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import dynamic from "next/dynamic";
+import { useRouter, useSearchParams } from "@/compat/navigation";
+import dynamic from "@/compat/dynamic";
 import type { JobFilters, JobWithEmployer } from "@/types";
 import { MarketingNav } from "@/components/marketing/marketing-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";

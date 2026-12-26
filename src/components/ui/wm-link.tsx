@@ -7,8 +7,8 @@
    on POINTER-DOWN instead — the user is committing to the click, so the
    preloaded CSS is consumed immediately and navigation still gets a head start. */
 
-import NextLink from "next/link";
-import { useRouter } from "next/navigation";
+import NextLink from "@/compat/link";
+import { useRouter } from "@/compat/navigation";
 import type { ComponentProps } from "react";
 
 type LinkProps = ComponentProps<typeof NextLink>;

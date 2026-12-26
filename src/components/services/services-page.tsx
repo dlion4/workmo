@@ -3,7 +3,7 @@
 /* H-4 Services (`/services`) — orchestrates all 7 sections via TanStack Query.
    The contact modal is lazy-loaded on first open (RHF + Zod stay out of the first bundle). */
 
-import dynamic from "next/dynamic";
+import dynamic from "@/compat/dynamic";
 import { useMemo, useState } from "react";
 import { MarketingNav } from "@/components/marketing/marketing-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";

@@ -10,7 +10,7 @@ import type {
   MpesaLinkage,
 } from "@/finance-dashboard/types/finance";
 
-let dashboard: LinkedAccountsDashboardData = structuredClone(initialLinkedDashboard);
+const dashboard: LinkedAccountsDashboardData = structuredClone(initialLinkedDashboard);
 let idCounter = 12;
 let verifyCounter = 412;
 let mpesaCounter = 0;

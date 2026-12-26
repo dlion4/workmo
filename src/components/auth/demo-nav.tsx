@@ -4,7 +4,7 @@
    dashboard. Dashboard buttons sign in as the matching demo account (session
    written to this browser only). The sign-in link pre-fills the credentials. */
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/compat/navigation";
 import Link from "@/components/ui/wm-link";
 import { useToast } from "@/components/providers";
 import { demoAccount, startDemoSession } from "@/lib/demo";

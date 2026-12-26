@@ -6,7 +6,7 @@ import type {
   StatementsDashboardData,
 } from "@/finance-dashboard/types/finance";
 
-let dashboard: StatementsDashboardData = structuredClone(initialStatementsDashboard);
+const dashboard: StatementsDashboardData = structuredClone(initialStatementsDashboard);
 let statementNumber = 112;
 
 const latency = (ms = 480) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));

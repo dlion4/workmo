@@ -3,18 +3,42 @@
 /* App providers: TanStack Query (all server state) + WORKMO toast system.
    Phase-1 services are local async mocks — same query keys the API will use. */
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider, type QueryClient, type Query } from "@tanstack/react-query";
+import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
+import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persister";
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
+import { getQueryClient } from "@/lib/query-client";
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 30_000,
-      refetchOnWindowFocus: false,
-      retry: 1,
-    },
-  },
-});
+const fallbackQueryClient = getQueryClient();
+
+/* Persist only public reference/catalog data to localStorage — repeat visits
+   render instantly with zero network. Auth, session, wallet, SOS and member
+   data are deliberately excluded. */
+const PERSISTED_ROOT_KEYS = new Set([
+  "landing", "jobs", "employers", "contracts", "services",
+  "testimonials", "about", "company", "contact", "terms", "sos",
+]);
+
+const persister =
+  typeof window === "undefined"
+    ? undefined
+    : createSyncStoragePersister({
+        storage: window.localStorage,
+        key: "workmo-rq-cache",
+        throttleTime: 1000,
+      });
+
+const persistOptions = persister
+  ? {
+      persister,
+      maxAge: 1000 * 60 * 60 * 24, // 24h
+      dehydrateOptions: {
+        shouldDehydrateQuery: (query: Query) =>
+          query.state.status === "success" &&
+          PERSISTED_ROOT_KEYS.has(String(query.queryKey[0])),
+      },
+    }
+  : undefined;
 
 /* ------------------------------- toasts ---------------------------------- */
 
@@ -68,7 +92,7 @@ function ToastStack({ items, onDismiss }: { items: ToastItem[]; onDismiss: (id: 
   );
 }
 
-export function Providers({ children }: { children: ReactNode }) {
+export function Providers({ children, client }: { children: ReactNode; client?: QueryClient }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const idRef = useRef(0);
   const timers = useRef<Map<number, ReturnType<typeof setTimeout>>>(new Map());
@@ -93,12 +117,18 @@ export function Providers({ children }: { children: ReactNode }) {
 
   const toastCtx = useMemo<ToastCtx>(() => ({ push, dismiss }), [push, dismiss]);
 
-  return (
-    <QueryClientProvider client={queryClient}>
-      <ToastContext.Provider value={toastCtx}>
-        {children}
-        <ToastStack items={toasts} onDismiss={dismiss} />
-      </ToastContext.Provider>
-    </QueryClientProvider>
+  const qc = client ?? fallbackQueryClient;
+  const inner = (
+    <ToastContext.Provider value={toastCtx}>
+      {children}
+      <ToastStack items={toasts} onDismiss={dismiss} />
+    </ToastContext.Provider>
+  );
+  return persistOptions ? (
+    <PersistQueryClientProvider client={qc} persistOptions={persistOptions}>
+      {inner}
+    </PersistQueryClientProvider>
+  ) : (
+    <QueryClientProvider client={qc}>{inner}</QueryClientProvider>
   );
 }

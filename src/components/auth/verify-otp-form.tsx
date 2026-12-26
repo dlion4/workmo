@@ -5,7 +5,7 @@
    forgot → reset password, wallet → release. Phase 1 demo code: 123456. */
 
 import { useEffect, useMemo, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "@/compat/navigation";
 import Link from "@/components/ui/wm-link";
 import { AuthShell, AuthLegalLinks } from "@/components/auth/auth-shell";
 import { OTPInput } from "@/components/ui/otp-input";

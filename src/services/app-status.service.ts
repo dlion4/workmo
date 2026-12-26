@@ -16,7 +16,7 @@ import { employerById } from "@/data/employers";
 import { fakeLatency, simRef } from "@/data/format";
 
 let placement: PlacementSummary = { ...PLACEMENT };
-let financing: FinancingSummary = { ...FINANCING };
+const financing: FinancingSummary = { ...FINANCING };
 let progress: RepaymentProgress = { ...PROGRESS };
 let auditTrail: StatusAuditEntry[] = [...AUDIT_TRAIL];
 

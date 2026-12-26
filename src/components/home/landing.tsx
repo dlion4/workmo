@@ -15,7 +15,7 @@ import { FeaturedJobs } from "@/components/home/featured-jobs";
 import { ServicesTeaser } from "@/components/home/services-teaser";
 import { Testimonials } from "@/components/home/testimonials";
 import { CtaBand } from "@/components/home/cta-band";
-import dynamic from "next/dynamic";
+import dynamic from "@/compat/dynamic";
 import { ModalLoading } from "@/components/ui/modal-loading";
 import {
   useEmployers,

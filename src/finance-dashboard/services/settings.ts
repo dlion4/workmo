@@ -10,7 +10,7 @@ import type {
   SettingsChannelPref,
 } from "@/finance-dashboard/types/finance";
 
-let settings: FinanceSettingsData = structuredClone(initialSettingsData);
+const settings: FinanceSettingsData = structuredClone(initialSettingsData);
 let auditCounter = 9110;
 const OTP = "123456";
 

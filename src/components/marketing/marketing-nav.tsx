@@ -5,7 +5,7 @@
    Active route is highlighted via usePathname (aria-current="page"). */
 
 import Link from "@/components/ui/wm-link";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/compat/navigation";
 import { useEffect, useState } from "react";
 import type { NavLink } from "@/types";
 

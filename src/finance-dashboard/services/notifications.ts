@@ -10,7 +10,7 @@ import type {
   QuietHoursSettings,
 } from "@/finance-dashboard/types/finance";
 
-let dashboard: NotifDashboardData = structuredClone(initialNotifDashboard);
+const dashboard: NotifDashboardData = structuredClone(initialNotifDashboard);
 let auditCounter = 3210;
 
 const latency = (ms = 460) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));

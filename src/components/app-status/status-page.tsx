@@ -6,7 +6,7 @@
    early repayment and restructure wizards. */
 
 import { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "@/compat/navigation";
 import Link from "@/components/ui/wm-link";
 import type { RepaymentModelType } from "@/types/app-status";
 import { CountUp } from "@/components/ui/count-up";

@@ -40,7 +40,7 @@ const col = createColumnHelper<ContractInfo>();
 
 export function ContractsMatrix({ contracts }: { contracts: ContractInfo[] }) {
   const download = useDownloadText();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   const columns = useMemo<ColumnDef<ContractInfo, any>[]>(
     () => [
       col.accessor("label", {

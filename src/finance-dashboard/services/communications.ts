@@ -8,7 +8,7 @@ import type {
   CommsThread,
 } from "@/finance-dashboard/types/finance";
 
-let dashboard: CommsDashboardData = structuredClone(initialCommsDashboard);
+const dashboard: CommsDashboardData = structuredClone(initialCommsDashboard);
 let msgCounter = 4020;
 let auditCounter = 8110;
 

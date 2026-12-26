@@ -4,7 +4,7 @@
    drawer and 17 overlays. Filters live in the URL so every view is shareable. */
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "@/compat/navigation";
 import { createColumnHelper, type ColumnDef } from "@tanstack/react-table";
 import Link from "@/components/ui/wm-link";
 import type { ContractType } from "@/types";
@@ -137,7 +137,7 @@ export function JobListingsPage() {
   };
 
   const col = createColumnHelper<AppJobRow>();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   const columns = useMemo<ColumnDef<AppJobRow, any>[]>(() => [
     col.display({
       id: "select", header: "", enableSorting: false,

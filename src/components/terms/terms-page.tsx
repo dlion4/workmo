@@ -55,7 +55,7 @@ export function TermsPage() {
     return () => io.disconnect();
   }, [d]);
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   const columns = useMemo<ColumnDef<TermDef, any>[]>(
     () => [
       col.accessor("term", { header: "Term", enableSorting: false, cell: (c) => <span className="fw-semibold">{c.getValue()}</span> }),

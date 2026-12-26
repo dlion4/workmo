@@ -5,7 +5,7 @@
    see exactly what WORKMO covers before the job is secured. */
 
 import { useState, useMemo } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "@/compat/navigation";
 import Link from "@/components/ui/wm-link";
 import type { ContractType, Job, LineItem } from "@/types";
 import { CountUp } from "@/components/ui/count-up";

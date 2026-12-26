@@ -8,7 +8,7 @@ import type {
   TicketEvent,
 } from "@/finance-dashboard/types/finance";
 
-let dashboard: SupportDashboardData = structuredClone(initialSupportDashboard);
+const dashboard: SupportDashboardData = structuredClone(initialSupportDashboard);
 let ticketCounter = 182;
 let eventCounter = 1;
 let attachmentCounter = 11;

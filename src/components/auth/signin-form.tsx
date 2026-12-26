@@ -5,7 +5,7 @@
 
 import { useEffect, useState } from "react";
 import { demoAccount } from "@/lib/demo";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/compat/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";

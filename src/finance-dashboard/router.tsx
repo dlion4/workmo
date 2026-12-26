@@ -3,8 +3,8 @@
 // The archive uses TanStack Router; the host application uses Next's router.
 // This adapter preserves its links and URL-backed overlays without installing
 // a second history owner or replacing the existing routes.
-import NextLink from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import NextLink from "@/compat/link";
+import { usePathname, useRouter, useSearchParams } from "@/compat/navigation";
 import { useCallback, type ComponentProps } from "react";
 
 type Search = Record<string, string | undefined>;

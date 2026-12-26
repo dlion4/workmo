@@ -30,7 +30,7 @@ export function CompanyPartners({ employers }: { employers: Employer[] }) {
   const list = useMemo(() => (region === "all" ? employers : employers.filter((e) => e.region === region)), [employers, region]);
   const placed = list.reduce((sum, e) => sum + e.placements, 0);
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   const columns = useMemo<ColumnDef<Employer, any>[]>(
     () => [
       col.accessor("name", { header: "Employer", cell: (c) => <span className="fw-semibold">{c.getValue()}</span> }),

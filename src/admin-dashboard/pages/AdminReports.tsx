@@ -758,8 +758,6 @@ function CustomBuilderSection() {
   const [format, setFormat] = useState<ReportFormat>("CSV");
   const [presetName, setPresetName] = useState("");
 
-  if (!perms.builder) return null;
-
   const dataset = BUILDER_DATASETS.find((d) => d.id === datasetId) ?? BUILDER_DATASETS[0]!;
 
   const handleDatasetChange = (id: string) => {
@@ -869,6 +867,8 @@ function CustomBuilderSection() {
       }
     });
   };
+
+  if (!perms.builder) return null;
 
   return (
     <SectionCard

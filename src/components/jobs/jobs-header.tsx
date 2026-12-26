@@ -4,7 +4,7 @@
    The search box writes to the URL (deep-linkable) and debounces 300ms. */
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "@/compat/navigation";
 import type { LandingStat } from "@/types";
 import { CountUp } from "@/components/ui/count-up";
 import { enterDelay } from "@/components/ui/enter";
@@ -24,7 +24,7 @@ export function JobsHeader({ stats }: JobsHeaderProps) {
   useEffect(() => {
     if (first.current) { first.current = false; return; }
     setValue(urlQ);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [urlQ]);
 
   // debounce 300ms → URL

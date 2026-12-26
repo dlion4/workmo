@@ -4,7 +4,7 @@
    dashboards this role may enter — hidden, not disabled) · alerts bell with
    unread count · SOS (always visible) · profile menu with sign-out. */
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/compat/navigation";
 import { useState, type MouseEvent } from "react";
 import Link from "@/components/ui/wm-link";
 import type { Role } from "@/data/members";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/compat/link";
 import { useMemo, useState } from "react";
 import { CountUp } from "@/job-dashboard/components/ui/count-up";
 import { useToast } from "@/job-dashboard/components/ui/toast";

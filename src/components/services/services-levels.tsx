@@ -19,7 +19,7 @@ interface ServicesLevelsProps {
 }
 
 export function ServicesLevels({ levels, eta }: ServicesLevelsProps) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   const columns = useMemo<ColumnDef<EtaRow, any>[]>(
     () => [
       col.accessor("name", { header: "Service", cell: (c) => <span className="fw-semibold">{c.getValue()}</span> }),

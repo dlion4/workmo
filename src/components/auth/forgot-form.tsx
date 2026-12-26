@@ -3,7 +3,7 @@
 /* A-5 Forgot Password — identifier (phone or email) + channel (SMS · WhatsApp ·
    email, SIMULATED) → A-7 verify-otp with the demo code prefilled. */
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/compat/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";

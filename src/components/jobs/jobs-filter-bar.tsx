@@ -4,7 +4,7 @@
    abroad-vs-local toggle, salary band select, sort. State lives in the URL
    (deep-linkable: back/forward and reload restore the exact view). */
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "@/compat/navigation";
 import { useMemo, useState } from "react";
 import type { BoardFacets, ContractType, JobFilters, Region, ScopeFilter, Sector, SortKey } from "@/types";
 import { SALARY_BANDS, serializeJobFilters } from "@/types";

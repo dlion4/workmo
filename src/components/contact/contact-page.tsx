@@ -3,7 +3,7 @@
 /* H-7 Contact (`/contact`) — orchestrator. The S2 form is the shared ContactModal
    mounted inline as an always-open panel (no pop-up on this page). */
 
-import dynamic from "next/dynamic";
+import dynamic from "@/compat/dynamic";
 import { useState } from "react";
 import { MarketingNav } from "@/components/marketing/marketing-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";

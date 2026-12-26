@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/compat/link";
 import { Overlay } from "@/job-dashboard/components/ui/overlay";
 import { useToast } from "@/job-dashboard/components/ui/toast";
 import { chipStyle, kes } from "@/job-dashboard/lib/format";

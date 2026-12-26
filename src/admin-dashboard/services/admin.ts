@@ -1,7 +1,7 @@
 import { initialAdminDashboard } from "@/admin-dashboard/data/admin";
 import type { AdminAction, AdminAudit, AdminDashboard, AdminRecord, ExecuteAdminActionInput } from "@/admin-dashboard/types/admin";
 
-let state: AdminDashboard = structuredClone(initialAdminDashboard);
+const state: AdminDashboard = structuredClone(initialAdminDashboard);
 let sequence = 7300;
 const pause = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
 const stamp = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Africa/Nairobi", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(new Date()).replace(" ", "T") + "+03:00";

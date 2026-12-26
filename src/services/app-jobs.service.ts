@@ -22,7 +22,7 @@ const DAY = 86_400_000;
 /* ------------------------------- the store -------------------------------- */
 /* seeded from the worker file, then mutated by the page's actions */
 let jobbag: string[] = SAVED.map((s) => s.jobId);
-let contracts: Record<string, ContractType> = Object.fromEntries(SAVED.filter((s) => s.contract).map((s) => [s.jobId, s.contract as ContractType]));
+const contracts: Record<string, ContractType> = Object.fromEntries(SAVED.filter((s) => s.contract).map((s) => [s.jobId, s.contract as ContractType]));
 const appliedStates: Record<string, AppState> = Object.fromEntries(
   APPLICATIONS.filter((a) => !["saved", "rejected", "frozen"].includes(a.state)).map((a) => [a.jobId, a.state]),
 );

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/compat/link";
 import { useMemo, useState } from "react";
 import {
   createColumnHelper,

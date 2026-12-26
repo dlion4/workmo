@@ -35,7 +35,7 @@ interface ServicesCoverageProps {
 }
 
 export function ServicesCoverage({ rows, contracts }: ServicesCoverageProps) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   const columns = useMemo<ColumnDef<CoverageRow, any>[]>(() => {
     const labelOf = (t: ContractType) => contracts.find((c) => c.type === t)?.label ?? t;
     return [

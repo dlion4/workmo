@@ -7,7 +7,7 @@
 import { useMemo, useState } from "react";
 import { MarketingNav } from "@/components/marketing/marketing-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
-import dynamic from "next/dynamic";
+import dynamic from "@/compat/dynamic";
 import { ModalLoading } from "@/components/ui/modal-loading";
 import type { ContactValues } from "@/components/home/modals";
 import { CompanyHeader } from "@/components/company/company-header";

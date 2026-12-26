@@ -304,7 +304,7 @@ export function AdminLoansPage({ onOpenOverlay, onNavigate }: AdminLoansPageProp
           </div>
         ),
       }),
-      // eslint-disable-next-line react-hooks/exhaustive-deps
+       
     ],
     [role, can, canApprove, canMarkFree, canChangeFig, canViewClients, memberMap]
   );

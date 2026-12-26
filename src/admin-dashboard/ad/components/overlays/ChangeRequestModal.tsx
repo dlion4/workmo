@@ -57,7 +57,7 @@ export function ChangeRequestModal({ requestId, onClose }: ChangeRequestModalPro
         </div>
         <div>
           <span className="wm-kv-label">
-            {/* eslint-disable-next-line react/no-unescaped-entities -- zip original text */}
+            { }
             Worker's Stated Reason
           </span>
           <p className="wm-fs-sm wm-text-secondary m-0">{cr.reason}</p>

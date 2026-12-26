@@ -1,8 +1,8 @@
 "use client";
 
 // Next App Router adapter for the original admin build's TanStack navigation API.
-import NextLink from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import NextLink from "@/compat/link";
+import { usePathname, useRouter, useSearchParams } from "@/compat/navigation";
 import { useCallback, type ComponentProps, type ReactNode } from "react";
 
 type SearchObject = object;

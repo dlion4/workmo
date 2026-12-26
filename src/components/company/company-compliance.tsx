@@ -26,7 +26,7 @@ export function CompanyCompliance({ pillars, commissions, onReport }: CompanyCom
   const toast = useToast();
   const sos = useSosLine();
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   const columns = useMemo<ColumnDef<CommissionRow, any>[]>(
     () => [
       col.accessor("type", { header: "Commission", cell: (c) => <span className="fw-semibold">{c.getValue()}</span> }),

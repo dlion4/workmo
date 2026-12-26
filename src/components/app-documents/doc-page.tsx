@@ -54,7 +54,7 @@ export function DocumentsPage() {
   const openModal = (kind: ModalKind, doc?: VaultDoc) => { if (doc) setFocus(doc); setModal(kind); };
 
   const col = createColumnHelper<VaultDoc>();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   const columns = useMemo<ColumnDef<VaultDoc, any>[]>(() => [
     col.accessor("name", { header: "Document", cell: (c) => (
       <button type="button" className="wm-linkbtn text-start" onClick={() => openSheet("detail", c.row.original)}>

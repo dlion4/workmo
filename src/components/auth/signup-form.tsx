@@ -5,7 +5,7 @@
    from the URL), S5 how you heard, S6 consent, S7 submit → spinner → A-7. */
 
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/compat/navigation";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";

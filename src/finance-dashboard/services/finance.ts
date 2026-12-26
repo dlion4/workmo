@@ -12,7 +12,7 @@ import type {
 } from "@/finance-dashboard/types/finance";
 
 const SIMULATED_OTP = "123456";
-let dashboard = copyDashboard(initialWithdrawalsDashboard);
+const dashboard = copyDashboard(initialWithdrawalsDashboard);
 let generatedNumber = 18_460;
 let destinationNumber = 1;
 

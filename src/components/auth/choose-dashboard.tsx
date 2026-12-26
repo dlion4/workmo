@@ -5,7 +5,7 @@
    lens and quick-tour choice, then routes to that dashboard. */
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/compat/navigation";
 import Link from "@/components/ui/wm-link";
 import { useToast } from "@/components/providers";
 import { readContext, readDraft, readSession, writeContext } from "@/lib/storage";

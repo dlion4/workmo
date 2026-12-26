@@ -320,7 +320,7 @@ function RecruitersTable() {
         cell: ({ row }) => <RowActions r={row.original} />,
       },
     ],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
     []
   );
 

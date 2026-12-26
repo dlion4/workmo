@@ -7,7 +7,7 @@
        wallet OTP channel, and a "try it now" mini confirm (SIMULATED). */
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/compat/navigation";
 import Link from "@/components/ui/wm-link";
 import { AuthShell, AuthLegalLinks } from "@/components/auth/auth-shell";
 import { OTPInput } from "@/components/ui/otp-input";

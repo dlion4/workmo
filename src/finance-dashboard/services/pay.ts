@@ -11,7 +11,7 @@ import type {
   SplitPaymentBatch,
 } from "@/finance-dashboard/types/finance";
 
-let dashboard = copyDashboard(initialPayDashboard);
+const dashboard = copyDashboard(initialPayDashboard);
 let generatedNumber = 18_620;
 let payeeNumber = 1;
 let scheduleNumber = 7;

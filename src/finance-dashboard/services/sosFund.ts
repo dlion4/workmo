@@ -11,7 +11,7 @@ import type {
   TriggerSosClaimPreviewInput,
 } from "@/finance-dashboard/types/finance";
 
-let dashboard: SosFundDashboardData = structuredClone(initialSosFundDashboard);
+const dashboard: SosFundDashboardData = structuredClone(initialSosFundDashboard);
 let txCounter = 113;
 let claimCounter = 20;
 let incidentCounter = 110;

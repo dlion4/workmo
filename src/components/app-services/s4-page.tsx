@@ -49,7 +49,7 @@ export function ServicesPage() {
   const closeAll = () => { setSheet(null); setModal(null); };
 
   const col = createColumnHelper<ServiceRequest>();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   const columns = useMemo<ColumnDef<ServiceRequest, any>[]>(() => [
     col.accessor("service", { header: "Service", cell: (c) => <button type="button" className="wm-linkbtn fw-semibold" onClick={() => open("request", () => setFocusRequest(c.row.original))}>{c.getValue()}</button> }),
     col.accessor("status", { header: "Status", cell: (c) => { const st = c.row.original.status; return <span className={`wm-chip ${REQ_CHIP[st]}`}>{st}</span>; } }),

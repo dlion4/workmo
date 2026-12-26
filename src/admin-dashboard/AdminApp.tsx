@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/compat/navigation";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RoleProvider, DataProvider } from "@/admin-dashboard/state/store";
 import AdminShell from "@/admin-dashboard/components/AdminShell";

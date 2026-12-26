@@ -3,7 +3,7 @@
 /* H-6 Contracts (`/contracts`) — all 8 sections via TanStack Query; the
    coverage-preview modal (shared with H-1) loads lazily on first open. */
 
-import dynamic from "next/dynamic";
+import dynamic from "@/compat/dynamic";
 import { useState } from "react";
 import Link from "@/components/ui/wm-link";
 import type { ContractInfo } from "@/types";

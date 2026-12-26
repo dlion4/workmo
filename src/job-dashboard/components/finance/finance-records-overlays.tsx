@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/compat/link";
 import { useEffect, useState } from "react";
 import { Overlay } from "@/job-dashboard/components/ui/overlay";
 import { useToast } from "@/job-dashboard/components/ui/toast";

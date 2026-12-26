@@ -135,7 +135,7 @@ function DocsTable({ docs }: { docs: PendingDoc[] }) {
   const now = useClientNow();
   const nowMs = now ? now.getTime() : null;
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   const columns = useMemo<ColumnDef<PendingDoc, any>[]>(() => [
     col.accessor("name", { header: "Document", cell: (c) => <span className="fw-semibold">{c.getValue()}</span> }),
     col.accessor("requiredFor", {

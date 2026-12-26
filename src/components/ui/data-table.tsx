@@ -26,7 +26,7 @@ declare module "@tanstack/react-table" {
 
 export interface DataTableProps<T> {
   data: T[];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   columns: ColumnDef<T, any>[];
   caption: string;
   initialSorting?: SortingState;
