@@ -78,33 +78,38 @@
 }
 
 /* S3 — Kanban board */
+/* S3b — Recruits by status: horizontal sliding kanban.
+   Fixed-width lanes in an overflow-x board so text never squeezes;
+   scroll-snap gives the lanes a tidy stop point. */
 .page-recr-command-center .wm-kanban {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding: 2px 2px 12px;
 }
-
-@media (max-width: 1199.98px) {
-  .page-recr-command-center .wm-kanban {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.page-recr-command-center .wm-kanban::-webkit-scrollbar { height: 8px; }
+.page-recr-command-center .wm-kanban::-webkit-scrollbar-track {
+  background: var(--surface-2);
+  border-radius: 999px;
 }
-
-@media (max-width: 575.98px) {
-  .page-recr-command-center .wm-kanban {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.page-recr-command-center .wm-kanban::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--brand-primary) 35%, var(--surface-3));
+  border-radius: 999px;
 }
-
 .page-recr-command-center .wm-kanban__col {
+  flex: 0 0 238px;
+  min-width: 238px;
+  scroll-snap-align: start;
   background: var(--surface-2);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 10px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-height: 132px;
+  gap: 10px;
+  min-height: 168px;
 }
 
 .page-recr-command-center .wm-kanban__head {
@@ -114,6 +119,7 @@
   gap: 6px;
   padding-bottom: 8px;
   border-bottom: 2px solid var(--surface-3);
+  white-space: nowrap;
 }
 
 .page-recr-command-center .wm-kanban__count {
@@ -128,8 +134,8 @@
   background: var(--surface-1);
   border: 1px solid var(--border-subtle);
   border-left-width: 3px;
-  border-radius: var(--radius-sm);
-  padding: 8px 10px;
+  border-radius: 14px;
+  padding: 10px 12px;
   text-align: left;
   width: 100%;
   cursor: pointer;
@@ -139,6 +145,13 @@
 .page-recr-command-center .wm-kanban__card:hover {
   transform: translateY(-1px);
   box-shadow: var(--shadow-2);
+}
+.page-recr-command-center .wm-kanban__card .d-flex.justify-content-between.align-items-start { gap: 6px; }
+.page-recr-command-center .wm-kanban__card .fw-semibold { line-height: 1.35; }
+.page-recr-command-center .wm-kanban__card .d-flex.justify-content-between.align-items-center {
+  flex-wrap: nowrap;
+  gap: 8px;
+  white-space: nowrap;
 }
 
 /* S4 — Earnings curve */
