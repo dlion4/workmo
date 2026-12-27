@@ -30,8 +30,7 @@ export function Hero() {
               Work now. <span className="wm-hero__gold">Pay later.</span> Go further.
             </h1>
             <p className="wm-enter wm-hero__sub" style={enterDelay(2)}>
-              WORKMO covers your upfront job costs — visa, passport, medical, air ticket, training — so you can take
-              the job today (abroad or locally) and repay affordably once you're earning.
+              We cover your visa, medical, ticket and training — you take the job now and repay once you&apos;re earning.
             </p>
             <div className="wm-enter d-flex flex-wrap gap-2 mb-4" style={enterDelay(3)}>
               <Link href="/jobs" className="wm-btn wm-btn--primary wm-btn--lg">
@@ -81,7 +80,7 @@ export function Hero() {
                   <div className="flex-grow-1">
                     <div className="fw-bold">Placement confirmed</div>
                     <div className="text-secondary" style={{ fontSize: "var(--fs-sm)" }}>
-                      Brian O. · Bungoma → Security Guard, Riyadh
+                      Oscar K. · Bungoma → Security Guard, Riyadh
                     </div>
                   </div>
                   <span className="wm-chip wm-chip--ok"><i className="bi bi-check-circle-fill" aria-hidden="true" /> Placed</span>

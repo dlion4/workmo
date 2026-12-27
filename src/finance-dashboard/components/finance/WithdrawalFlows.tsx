@@ -334,7 +334,7 @@ export function AddDestinationWizard({ open, onClose, onAdd }: AddDestinationWiz
   const [otpError, setOtpError] = useState("");
   const form = useForm<DestinationForm>({
     resolver: zodResolver(destinationSchema),
-    defaultValues: { kind: "mpesa", provider: "Safaricom M-Pesa", accountName: "Brian Otieno", value: "+254712364980", note: "My Safaricom line" },
+    defaultValues: { kind: "mpesa", provider: "Safaricom M-Pesa", accountName: "Oscar Kipkania", value: "+254712364980", note: "My Safaricom line" },
   });
   const kind = form.watch("kind");
   const resetDestinationForm = form.reset;
@@ -344,7 +344,7 @@ export function AddDestinationWizard({ open, onClose, onAdd }: AddDestinationWiz
     setStep(0);
     setOtp("");
     setOtpError("");
-    resetDestinationForm({ kind: "mpesa", provider: "Safaricom M-Pesa", accountName: "Brian Otieno", value: "+254712364980", note: "My Safaricom line" });
+    resetDestinationForm({ kind: "mpesa", provider: "Safaricom M-Pesa", accountName: "Oscar Kipkania", value: "+254712364980", note: "My Safaricom line" });
   }, [open, resetDestinationForm]);
 
   const verifyAndAdd = async () => {

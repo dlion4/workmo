@@ -226,7 +226,7 @@ export function UploadWizard({ open, onClose, actions }: { open: boolean; onClos
           <p className="text-secondary" style={{ fontSize: "var(--fs-sm)" }}>We read the document so you don&apos;t retype it. Confirm the extracted fields:</p>
           <ul className="wm-dococr list-unstyled mb-3">
             <li className="d-flex justify-content-between"><span className="text-secondary">Document type</span><strong>{DOC_KIND_META[kind].label}</strong></li>
-            <li className="d-flex justify-content-between"><span className="text-secondary">Holder name</span><strong>Brian Otieno Omondi</strong></li>
+            <li className="d-flex justify-content-between"><span className="text-secondary">Holder name</span><strong>Oscar Kipkania Katch</strong></li>
             <li className="d-flex justify-content-between"><span className="text-secondary">Document no.</span><strong className="wm-num">BK4412876</strong></li>
             <li className="d-flex justify-content-between"><span className="text-secondary">Confidence</span><strong className="wm-num">97%</strong></li>
           </ul>
@@ -286,7 +286,7 @@ export function ESignStudioSheet({ doc, open, onClose, actions }: { doc: VaultDo
   const [confirming, setConfirming] = useState(false);
   if (!doc) return null;
 
-  const signerName = mode === "typed" && sig && sig !== "drawn" ? sig : "Brian Otieno";
+  const signerName = mode === "typed" && sig && sig !== "drawn" ? sig : "Oscar Kipkania";
   const ready = (mode === "drawn" ? sig === "drawn" : sig.trim().length >= 5) && consent;
 
   const doSign = () => {
@@ -317,7 +317,7 @@ export function ESignStudioSheet({ doc, open, onClose, actions }: { doc: VaultDo
         <p className="text-secondary" style={{ fontSize: "var(--fs-sm)" }}>
           Your signature, the timestamp, your member ID and a cryptographic hash are recorded and written to the audit trail.
         </p>
-        <SignaturePad value={sig} onChange={setSig} signerName="Brian Otieno" onModeChange={setMode} />
+        <SignaturePad value={sig} onChange={setSig} signerName="Oscar Kipkania" onModeChange={setMode} />
         <label className="wm-doccheck mt-3">
           <input type="checkbox" className="form-check-input" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
           <span>I have read the document and agree that this electronic signature is binding under the Kenya Information and Communications Act.</span>

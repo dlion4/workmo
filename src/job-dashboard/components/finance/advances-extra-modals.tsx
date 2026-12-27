@@ -448,7 +448,7 @@ export function AdvanceReceiptModal({
       }
     >
       <div className="p-3 wm-card" style={{ background: "var(--surface-2)", fontSize: "0.8125rem" }}>
-        <div className="d-flex justify-content-between mb-1"><span>Member</span><strong>Brian Otieno</strong></div>
+        <div className="d-flex justify-content-between mb-1"><span>Member</span><strong>Oscar Kipkania</strong></div>
         <div className="d-flex justify-content-between mb-1"><span>Product</span><strong>{advance.product}</strong></div>
         <div className="d-flex justify-content-between mb-1"><span>Principal</span><strong className="wm-num">{kes(advance.amountKes)}</strong></div>
         <div className="d-flex justify-content-between mb-1"><span>Fee + interest</span><strong className="wm-num">{kes(advance.feeKes + advance.interestKes)}</strong></div>

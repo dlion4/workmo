@@ -1383,7 +1383,7 @@ export function useAdminState() {
         const created: SosIncident = {
           id: incidentId,
           memberId: newPayload.memberId || "WM-MBR-00101",
-          memberName: newPayload.memberName || "Brian Otieno",
+          memberName: newPayload.memberName || "Oscar Kipkania",
           memberPhone: newPayload.memberPhone || "+254 712 345 890",
           category: newPayload.category || "workplace-distress",
           country: newPayload.country || "Saudi Arabia",

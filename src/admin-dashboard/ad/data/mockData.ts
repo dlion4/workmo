@@ -789,8 +789,8 @@ export const initialFeedItems: JobFeedItem[] = [
 export const initialMembers: Member[] = [
   {
     id: "WM-MBR-00101",
-    name: "Brian Otieno",
-    email: "brian.otieno@gmail.com",
+    name: "Oscar Kipkania",
+    email: "oscar.kipkania@gmail.com",
     phone: "+254 712 345 890",
     nationalId: "32981044",
     passportNo: "AK0482911",
@@ -857,7 +857,7 @@ export const initialMembers: Member[] = [
   },
   {
     id: "WM-MBR-00103",
-    name: "Hamza Hassan",
+    name: "Rehema Milimo",
     email: "hamza.hassan@outlook.com",
     phone: "+254 733 456 789",
     nationalId: "29871630",
@@ -1196,7 +1196,7 @@ export const initialChangeRequests: ChangeRequest[] = [
   {
     id: "WM-CR-2026-001",
     memberId: "WM-MBR-00101",
-    memberName: "Brian Otieno",
+    memberName: "Oscar Kipkania",
     field: "mpesa-phone",
     fieldLabel: "M-Pesa Payout Number",
     oldValue: "+254 712 345 890",
@@ -1287,7 +1287,7 @@ export const initialApplications: Application[] = [
   {
     id: "WM-APP-2026-00101",
     memberId: "WM-MBR-00101",
-    memberName: "Brian Otieno",
+    memberName: "Oscar Kipkania",
     memberPhone: "+254 712 345 890",
     memberCounty: "Kisumu",
     jobId: "WM-JOB-0401",
@@ -1300,10 +1300,10 @@ export const initialApplications: Application[] = [
     workerPaidUpfrontKes: 0,
     state: "secured",
     stateTrail: [
-      { state: "submitted", at: ago(400), actor: "Brian Otieno" },
+      { state: "submitted", at: ago(400), actor: "Oscar Kipkania" },
       { state: "verifying", at: ago(360), actor: "Dennis Ndung'u" },
       { state: "approved", at: ago(348), actor: "Dr. Lilian Omolo" },
-      { state: "contracted", at: ago(240), actor: "Brian Otieno" },
+      { state: "contracted", at: ago(240), actor: "Oscar Kipkania" },
       { state: "secured", at: ago(160), actor: "Super Admin" },
     ],
     verificationFactors: [
@@ -1491,7 +1491,7 @@ export const initialApplications: Application[] = [
   {
     id: "WM-APP-2026-00108",
     memberId: "WM-MBR-00103",
-    memberName: "Hamza Hassan",
+    memberName: "Rehema Milimo",
     memberPhone: "+254 733 456 789",
     memberCounty: "Mombasa",
     jobId: "WM-JOB-0408",
@@ -1504,9 +1504,9 @@ export const initialApplications: Application[] = [
     workerPaidUpfrontKes: 0,
     state: "secured",
     stateTrail: [
-      { state: "submitted", at: ago(460), actor: "Hamza Hassan" },
+      { state: "submitted", at: ago(460), actor: "Rehema Milimo" },
       { state: "approved", at: ago(380), actor: "Super Admin" },
-      { state: "contracted", at: ago(340), actor: "Hamza Hassan" },
+      { state: "contracted", at: ago(340), actor: "Rehema Milimo" },
       { state: "secured", at: ago(290), actor: "Super Admin" },
     ],
     verificationFactors: [{ factor: "Commercial License", status: "verified", evidence: "Class CE verified" }],
@@ -1623,9 +1623,9 @@ export const initialApplications: Application[] = [
 ];
 
 export const initialLoans: Loan[] = [
-  { id: "WM-LON-2026-00041", memberId: "WM-MBR-00101", memberName: "Brian Otieno", contractType: "total-cover", principalKes: 185000, totalRepayableKes: 203500, balanceKes: 111000, repaidKes: 92500, instalmentKes: 16958, nextInstalmentAt: ahead(8), status: "repaying", disbursementChannel: "mpesa", model: "fixed", termMonths: 12 },
+  { id: "WM-LON-2026-00041", memberId: "WM-MBR-00101", memberName: "Oscar Kipkania", contractType: "total-cover", principalKes: 185000, totalRepayableKes: 203500, balanceKes: 111000, repaidKes: 92500, instalmentKes: 16958, nextInstalmentAt: ahead(8), status: "repaying", disbursementChannel: "mpesa", model: "fixed", termMonths: 12 },
   { id: "WM-LON-2026-00042", memberId: "WM-MBR-00102", memberName: "Faith Chebet", contractType: "half-half", principalKes: 110000, totalRepayableKes: 121000, balanceKes: 11000, repaidKes: 110000, instalmentKes: 10083, nextInstalmentAt: ahead(12), status: "repaying", disbursementChannel: "bank", model: "fixed", termMonths: 12 },
-  { id: "WM-LON-2026-00043", memberId: "WM-MBR-00103", memberName: "Hamza Hassan", contractType: "total-cover", principalKes: 160000, totalRepayableKes: 176000, balanceKes: 136000, repaidKes: 40000, instalmentKes: 14666, nextInstalmentAt: ago(200), status: "overdue", disbursementChannel: "mpesa", model: "fixed", termMonths: 12 },
+  { id: "WM-LON-2026-00043", memberId: "WM-MBR-00103", memberName: "Rehema Milimo", contractType: "total-cover", principalKes: 160000, totalRepayableKes: 176000, balanceKes: 136000, repaidKes: 40000, instalmentKes: 14666, nextInstalmentAt: ago(200), status: "overdue", disbursementChannel: "mpesa", model: "fixed", termMonths: 12 },
   { id: "WM-LON-2026-00044", memberId: "WM-MBR-00104", memberName: "Zawadi Mutua", contractType: "total-cover", principalKes: 140000, totalRepayableKes: 154000, balanceKes: 0, repaidKes: 154000, instalmentKes: 0, nextInstalmentAt: ago(900), status: "settled", disbursementChannel: "virtual", model: "lump", termMonths: 12 },
   { id: "WM-LON-2026-00045", memberId: "WM-MBR-00105", memberName: "Amani Wanjiku", contractType: "customizable", principalKes: 95000, totalRepayableKes: 104500, balanceKes: 73500, repaidKes: 31000, instalmentKes: 8708, nextInstalmentAt: ahead(10), status: "repaying", disbursementChannel: "mpesa", model: "fixed", termMonths: 12 },
   { id: "WM-LON-2026-00046", memberId: "WM-MBR-00106", memberName: "Kevin Kipkemboi", contractType: "total-cover", principalKes: 175000, totalRepayableKes: 192500, balanceKes: 177500, repaidKes: 15000, instalmentKes: 16041, nextInstalmentAt: ago(600), status: "overdue", disbursementChannel: "mpesa", model: "fixed", termMonths: 12 },
@@ -1723,7 +1723,7 @@ export const initialSosIncidents: SosIncident[] = [
   {
     id: "WM-SOS-2026-00025",
     memberId: "WM-MBR-00103",
-    memberName: "Hamza Hassan",
+    memberName: "Rehema Milimo",
     memberPhone: "+254 733 456 789",
     category: "stranded-transport",
     country: "Germany",
@@ -1759,7 +1759,7 @@ export const initialRecruiters: Recruiter[] = [
 export const initialAlerts: AlertItem[] = [
   { id: "WM-ALT-01", type: "sos-unacknowledged", severity: "critical", title: "SOS Triggered — Safehouse Extraction", description: "WM-SOS-2026-00021 (Kevin Kipkemboi, Doha). Immediate extraction vehicle confirmation required.", count: 1, amountKes: 240000, deadline: "12m SLA left", status: "unresolved", entityRef: "WM-SOS-2026-00021" },
   { id: "WM-ALT-02", type: "verification-backlog", severity: "warning", title: "Verification Backlog (>48h SLA)", description: "4 Gulf hospitality & construction applications awaiting GAMCA medical & passport review.", count: 4, deadline: "Overdue 6h", status: "investigating", entityRef: "WM-APP-2026-00103" },
-  { id: "WM-ALT-03", type: "overdue-loan", severity: "critical", title: "Overdue Loan Repayments (>30d)", description: "2 active accounts past due: Hamza Hassan (WM-MBR-00103) & Kevin Kipkemboi (WM-MBR-00106).", count: 2, amountKes: 313500, deadline: "Immediate", status: "unresolved", entityRef: "WM-LON-2026-00043" },
+  { id: "WM-ALT-03", type: "overdue-loan", severity: "critical", title: "Overdue Loan Repayments (>30d)", description: "2 active accounts past due: Rehema Milimo (WM-MBR-00103) & Kevin Kipkemboi (WM-MBR-00106).", count: 2, amountKes: 313500, deadline: "Immediate", status: "unresolved", entityRef: "WM-LON-2026-00043" },
   { id: "WM-ALT-04", type: "failed-disbursement", severity: "warning", title: "M-Pesa B2C Payout Timeout", description: "Daraja API returned Err-504 on Batch #2026-02A. KES 14,500 pending retry reconciliation.", count: 1, amountKes: 14500, deadline: "Retry in 15m", status: "investigating", entityRef: "WM-DISB-9921" },
   { id: "WM-ALT-05", type: "compliance-gap", severity: "warning", title: "Employer License Renewal Due", description: "Al-Marwa Contracting (Saudi Arabia) HRSD license expires in 14 days.", count: 1, deadline: "14d remaining", status: "unresolved", entityRef: "WM-EMP-001" },
   { id: "WM-ALT-06", type: "verification-backlog", severity: "info", title: "4 Pending Change-Requests (AD-2)", description: "Admin-gated M-Pesa, bank account & wallet PIN changes awaiting 2FA review.", count: 4, deadline: "24h SLA", status: "unresolved", entityRef: "WM-CR-2026-001" },

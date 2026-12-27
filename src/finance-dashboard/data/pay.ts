@@ -128,7 +128,7 @@ export const payees: Payee[] = [
   },
   {
     id: "payee-hamza-hassan",
-    name: "Hamza Hassan",
+    name: "Rehema Milimo",
     kind: "member",
     category: "member",
     provider: "Airtel Money",
@@ -365,7 +365,7 @@ export const payTransactions: PayTransaction[] = [
     id: "WM-TXN-2026-01827",
     createdAt: t(6, 12, 30),
     payeeId: "payee-hamza-hassan",
-    payeeName: "Hamza Hassan",
+    payeeName: "Rehema Milimo",
     payeeKind: "member",
     category: "member",
     amountKes: 2_500,
@@ -674,15 +674,15 @@ export const workmoServices: WorkmoServicePayment[] = [
 ];
 
 export const payAuditMocks: PayAuditEvent[] = [
-  { id: "AUD-PAY-6201", at: t(11, 9, 43), actor: "Brian Otieno", action: "Payment settled", detail: "KES 3,450 to Kenya Power paybill", ref: "WM-TXN-2026-01861", tone: "green" },
+  { id: "AUD-PAY-6201", at: t(11, 9, 43), actor: "Oscar Kipkania", action: "Payment settled", detail: "KES 3,450 to Kenya Power paybill", ref: "WM-TXN-2026-01861", tone: "green" },
   { id: "AUD-PAY-6200", at: t(11, 9, 42), actor: "WORKMO security", action: "Wallet PIN checked", detail: "Local demo check; no credential stored", ref: "SEC-PIN-2041", tone: "blue" },
   { id: "AUD-PAY-6199", at: t(11, 8, 16), actor: "WORKMO rail adapter", action: "Merchant payment processing", detail: "SIMULATED Naivas till request", ref: "SIM-PAY-77A831", tone: "gold" },
   { id: "AUD-PAY-6198", at: t(10, 16, 21), actor: "WORKMO ledger", action: "Airtime payment settled", detail: "KES 1,000 to Safaricom Airtime", ref: "WM-TXN-2026-01852", tone: "green" },
-  { id: "AUD-PAY-6197", at: t(10, 11, 6), actor: "Brian Otieno", action: "Member payment settled", detail: "KES 5,000 to Faith Chebet", ref: "WM-TXN-2026-01849", tone: "blue" },
+  { id: "AUD-PAY-6197", at: t(10, 11, 6), actor: "Oscar Kipkania", action: "Member payment settled", detail: "KES 5,000 to Faith Chebet", ref: "WM-TXN-2026-01849", tone: "blue" },
   { id: "AUD-PAY-6196", at: t(9, 14, 36), actor: "WORKMO service desk", action: "Service payment processing", detail: "Skills training payment awaiting review", ref: "SIM-PAY-33D907", tone: "gold" },
   { id: "AUD-PAY-6195", at: t(8, 10, 13), actor: "WORKMO ledger", action: "Bill payment settled", detail: "KES 1,850 to Nairobi Water", ref: "WM-TXN-2026-01839", tone: "green" },
   { id: "AUD-PAY-6194", at: t(7, 18, 46), actor: "WORKMO rail adapter", action: "Merchant payment failed", detail: "Demo till validation error", ref: "SIM-PAY-19F622", tone: "red" },
-  { id: "AUD-PAY-6193", at: t(6, 12, 31), actor: "WORKMO ledger", action: "Member payment settled", detail: "KES 2,500 to Hamza Hassan", ref: "WM-TXN-2026-01827", tone: "blue" },
+  { id: "AUD-PAY-6193", at: t(6, 12, 31), actor: "WORKMO ledger", action: "Member payment settled", detail: "KES 2,500 to Rehema Milimo", ref: "WM-TXN-2026-01827", tone: "blue" },
   { id: "AUD-PAY-6192", at: t(5, 9, 20), actor: "WORKMO ledger", action: "Paybill payment settled", detail: "KES 15,000 to Equity Bank", ref: "WM-TXN-2026-01821", tone: "green" },
 ];
 

@@ -957,7 +957,7 @@ export function CommunicationsPage({
                     </button>
                   </div>
                   <div className="wm-tpl-body">
-                    {renderMergeFields(t.body, { name: "Brian", role: "your chosen job", refCode: draft.referralCode, link: "workmo.co.ke/apply" }).slice(0, 170)}
+                    {renderMergeFields(t.body, { name: "Oscar", role: "your chosen job", refCode: draft.referralCode, link: "workmo.co.ke/apply" }).slice(0, 170)}
                     {t.body.length > 170 ? "…" : ""}
                   </div>
                   <div className="d-flex justify-content-between align-items-center gap-2 flex-wrap">

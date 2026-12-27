@@ -427,7 +427,7 @@ export function EsignModal({
   open,
   onClose,
   title,
-  signer = "Brian Otieno",
+  signer = "Oscar Kipkania",
   onSigned,
 }: {
   open: boolean;

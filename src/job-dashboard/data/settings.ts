@@ -119,8 +119,8 @@ export const channelRows: ChannelRow[] = [
 ];
 
 export const preferenceDefaults = {
-  preferredName: "Brian",
-  fullName: "Brian Otieno",
+  preferredName: "Oscar",
+  fullName: "Oscar Kipkania",
   language: "English (EN)",
   timezone: "Africa/Nairobi (EAT, UTC+3)",
   defaultDashboard: "Jobs & Services",
@@ -207,18 +207,18 @@ export const integrations: Integration[] = [
 ];
 
 export const auditTrail: AuditEntry[] = [
-  { id: "au-01", at: "02 Feb 2025 · 19:04 EAT", actor: "Brian Otieno", action: "Signed in", detail: "Tecno Camon 20 · Bungoma · OTP verified" },
+  { id: "au-01", at: "02 Feb 2025 · 19:04 EAT", actor: "Oscar Kipkania", action: "Signed in", detail: "Tecno Camon 20 · Bungoma · OTP verified" },
   { id: "au-02", at: "02 Feb 2025 · 08:05 EAT", actor: "System", action: "SOS fund contribution", detail: "KES 1,500 via M-Pesa Paybill 400200" },
-  { id: "au-03", at: "01 Feb 2025 · 18:20 EAT", actor: "Brian Otieno", action: "Notification channel changed", detail: "Repayment reminders → SMS + Email" },
-  { id: "au-04", at: "28 Jan 2025 · 12:10 EAT", actor: "Brian Otieno", action: "Airtel Money added", detail: "Pending KYC match" },
+  { id: "au-03", at: "01 Feb 2025 · 18:20 EAT", actor: "Oscar Kipkania", action: "Notification channel changed", detail: "Repayment reminders → SMS + Email" },
+  { id: "au-04", at: "28 Jan 2025 · 12:10 EAT", actor: "Oscar Kipkania", action: "Airtel Money added", detail: "Pending KYC match" },
   { id: "au-05", at: "24 Jan 2025 · 09:02 EAT", actor: "WORKMO", action: "Security review", detail: "Unknown device blocked from Dubai" },
-  { id: "au-06", at: "21 Jan 2025 · 09:00 EAT", actor: "Brian Otieno", action: "Data export requested", detail: "ZIP export · SIMULATED in this build" },
+  { id: "au-06", at: "21 Jan 2025 · 09:00 EAT", actor: "Oscar Kipkania", action: "Data export requested", detail: "ZIP export · SIMULATED in this build" },
   { id: "au-07", at: "19 Jan 2025 · 23:47 EAT", actor: "System", action: "Login blocked", detail: "Unknown Android · Dubai · wrong PIN" },
-  { id: "au-08", at: "14 Jan 2025 · 11:22 EAT", actor: "Brian Otieno", action: "Wallet PIN changed", detail: "Admin co-sign applied · 4-eyes complete" },
-  { id: "au-09", at: "09 Jan 2025 · 16:04 EAT", actor: "Brian Otieno", action: "Appearance changed", detail: "Density set to compact" },
-  { id: "au-10", at: "02 Jan 2025 · 08:10 EAT", actor: "Brian Otieno", action: "WhatsApp consent granted", detail: "Case comms via WhatsApp" },
+  { id: "au-08", at: "14 Jan 2025 · 11:22 EAT", actor: "Oscar Kipkania", action: "Wallet PIN changed", detail: "Admin co-sign applied · 4-eyes complete" },
+  { id: "au-09", at: "09 Jan 2025 · 16:04 EAT", actor: "Oscar Kipkania", action: "Appearance changed", detail: "Density set to compact" },
+  { id: "au-10", at: "02 Jan 2025 · 08:10 EAT", actor: "Oscar Kipkania", action: "WhatsApp consent granted", detail: "Case comms via WhatsApp" },
   { id: "au-11", at: "21 Dec 2024 · 19:18 EAT", actor: "System", action: "Recovery code used", detail: "Code WM-2E93-8B07 consumed" },
-  { id: "au-12", at: "14 Dec 2024 · 13:40 EAT", actor: "Brian Otieno", action: "2FA re-enrolled", detail: "Authenticator app · TOTP 30s" },
+  { id: "au-12", at: "14 Dec 2024 · 13:40 EAT", actor: "Oscar Kipkania", action: "2FA re-enrolled", detail: "Authenticator app · TOTP 30s" },
 ];
 
 export const appearanceOptions = {

@@ -185,7 +185,7 @@ export function ComposeModal({
                 <span className="wm-chip" style={chipStyle(threadClassMeta[kind].tone)}>
                   {threadClassMeta[kind].label}
                 </span>
-                <span className="wm-chip wm-chip--neutral">Worker · Brian Otieno</span>
+                <span className="wm-chip wm-chip--neutral">Worker · Oscar Kipkania</span>
               </div>
               <p className="mb-0 mt-2" style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>
                 Threads route to the right desk automatically — support, agent, compliance, finance or SOS ops.

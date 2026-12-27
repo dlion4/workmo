@@ -27,7 +27,7 @@ const financeLinks = [
   { label: "Support", code: "F-16", icon: "bi-life-preserver", path: "/finance/support" },
 ] as const;
 
-const demoEmail = "brian.otieno@gmail.com";
+const demoEmail = "oscar.kipkania@gmail.com";
 const demoPassword = "WorkmoDemo1";
 
 const authLinks = [
@@ -154,7 +154,7 @@ export function FinanceShell({ children }: { children: ReactNode }) {
           <button className="wm-user-switcher" type="button" onClick={() => setOverlay("profile")}>
             <span className="wm-user-avatar" aria-hidden="true">BO</span>
             <span className="flex-grow-1 min-w-0">
-              <span className="wm-user-name">Brian Otieno</span>
+              <span className="wm-user-name">Oscar Kipkania</span>
               <span className="wm-user-balance">Wallet · KES 18,450</span>
             </span>
             <span className="wm-pin-indicator"><i className="bi bi-shield-check" aria-hidden="true" /> PIN</span>
@@ -229,7 +229,7 @@ export function FinanceShell({ children }: { children: ReactNode }) {
 
       <Overlay
         open={overlay === "access" || overlay === "profile"}
-        title={overlay === "profile" ? "Brian Otieno" : "Preview access"}
+        title={overlay === "profile" ? "Oscar Kipkania" : "Preview access"}
         eyebrow="Demo profile · local only"
         description="Use these prefilled demo details to move between the auth flow and dashboard previews. No account is created or authenticated."
         type="drawer"
@@ -238,7 +238,7 @@ export function FinanceShell({ children }: { children: ReactNode }) {
         <div className="wm-access-summary">
           <span className="wm-user-avatar wm-user-avatar--large">BO</span>
           <div>
-            <strong>Brian Otieno</strong>
+            <strong>Oscar Kipkania</strong>
             <span>Member · Kakamega County</span>
           </div>
         </div>
@@ -293,7 +293,7 @@ export function FinanceShell({ children }: { children: ReactNode }) {
       >
         <div className="wm-workspace-options">
           <Link className="wm-workspace-option" to="/app" onClick={closeOverlay}><i className="bi bi-briefcase" /><span><strong>Jobs &amp; Services</strong><small>Applications, contracts and documents</small></span><i className="bi bi-arrow-right" /></Link>
-          <Link className="wm-workspace-option wm-workspace-option--active" to="/finance/sos-fund" onClick={closeOverlay}><i className="bi bi-wallet2" /><span><strong>Finance</strong><small>Signed in as Brian Otieno</small></span><i className="bi bi-check2" /></Link>
+          <Link className="wm-workspace-option wm-workspace-option--active" to="/finance/sos-fund" onClick={closeOverlay}><i className="bi bi-wallet2" /><span><strong>Finance</strong><small>Signed in as Oscar Kipkania</small></span><i className="bi bi-check2" /></Link>
           <Link className="wm-workspace-option" to="/admin" onClick={closeOverlay}><i className="bi bi-grid-1x2" /><span><strong>Admin</strong><small>Operations and verification preview</small></span><i className="bi bi-arrow-right" /></Link>
           <Link className="wm-workspace-option" to="/recruiter" onClick={closeOverlay}><i className="bi bi-people" /><span><strong>Recruiter</strong><small>Recruitment and commissions preview</small></span><i className="bi bi-arrow-right" /></Link>
         </div>
@@ -303,7 +303,7 @@ export function FinanceShell({ children }: { children: ReactNode }) {
         open={overlay === "notifications"}
         title="Notifications"
         eyebrow="4 unread · 11 Dec 2026"
-        description="Finance activity for Brian Otieno, timestamped in East Africa Time."
+        description="Finance activity for Oscar Kipkania, timestamped in East Africa Time."
         type="drawer"
         onClose={closeOverlay}
       >

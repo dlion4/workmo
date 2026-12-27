@@ -1065,7 +1065,7 @@ export function VirtualAuditDrawer({ open, onClose, audit }: { open: boolean; on
 /* 13 — Share Deposit Instructions Modal */
 export function ShareDepositModal({ open, onClose, paybill, accountNo }: { open: boolean; onClose: () => void; paybill: string; accountNo: string }) {
   const toast = useToast();
-  const text = `Send KES to Equity Paybill ${paybill}, Account ${accountNo} (Brian Otieno · WORKMO).`;
+  const text = `Send KES to Equity Paybill ${paybill}, Account ${accountNo} (Oscar Kipkania · WORKMO).`;
   return (
     <Overlay
       open={open}

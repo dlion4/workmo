@@ -35,8 +35,7 @@ export function ServicesHeader({ counts }: ServicesHeaderProps) {
               We don&apos;t just find you a job — <span className="text-primary">we get you there safely.</span>
             </h1>
             <p className="wm-svc-head__sub wm-enter" style={enterDelay(2)}>
-              Airport pickup, pre-departure training, housing, documents, visas, medicals, a 24/7 SOS line and repatriation —
-              every step of the trip is handled, costed and covered by the contract you choose.
+              Pickup, training, housing, documents, medicals, SOS — every trip step handled, costed and covered by your contract.
             </p>
             <div className="d-flex flex-wrap gap-2 wm-enter" style={enterDelay(3)}>
               <Link href="/auth/signup?intent=service" className="wm-btn wm-btn--primary wm-btn--lg">

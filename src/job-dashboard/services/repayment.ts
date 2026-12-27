@@ -213,7 +213,7 @@ export async function lockRepaymentModel(input: {
   }
   const history = await appendHistory(input.loanRef, {
     kind: "model-locked",
-    actor: "Brian Otieno",
+    actor: "Oscar Kipkania",
     title: `${input.model} model locked`,
     detail: `Term ${input.termMonths} months · instalment KES ${input.instalmentKes.toLocaleString("en-KE")} · 2FA verified.`,
     ref: input.loanRef,
@@ -239,7 +239,7 @@ export async function applyEarlyRepayment(input: { loanRef: string; amountKes: n
   }
   const history = await appendHistory(input.loanRef, {
     kind: "early-repay",
-    actor: "Brian Otieno",
+    actor: "Oscar Kipkania",
     title: "Early repayment applied",
     detail: `KES ${input.amountKes.toLocaleString("en-KE")} paid via ${input.channel}. New balance KES ${newBalance.toLocaleString("en-KE")}.`,
     amountKes: input.amountKes,
@@ -261,7 +261,7 @@ export async function requestRestructure(input: {
   const ref = `WM-RST-${new Date().getFullYear()}-${Math.floor(100 + Math.random() * 899)}`;
   const history = await appendHistory(input.loanRef, {
     kind: "restructure",
-    actor: "Brian Otieno",
+    actor: "Oscar Kipkania",
     title: requiresAdmin ? "Restructure sent for admin approval" : "Restructure applied",
     detail: `Term changed to ${input.newTermMonths} months · ${ref}. Reason: ${input.reason}`,
     ref: input.loanRef,
@@ -283,7 +283,7 @@ export async function setAutoCollection(input: { enabled: boolean; channel: stri
   };
   const history = await appendHistory("WM-LON-2025-00123", {
     kind: "auto-collect",
-    actor: "Brian Otieno",
+    actor: "Oscar Kipkania",
     title: input.enabled ? "Auto-collection switched on" : "Auto-collection paused",
     detail: `${input.channel} · grace ${input.graceDays} days · reminder ${input.reminderDaysBefore} days before.`,
     ref: "WM-LON-2025-00123",

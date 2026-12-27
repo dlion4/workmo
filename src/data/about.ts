@@ -115,7 +115,7 @@ export const IMPACT: LandingStat[] = [
 /** S5 — leadership. */
 export const LEADERS: Leader[] = [
   {
-    id: "ldr-ceo", name: "Wanjiku Kamau", role: "Chief Executive Officer", initials: "WK", base: "Nairobi County",
+    id: "ldr-ceo", name: "Daniel Milimo", role: "Chief Executive Officer", initials: "DM", base: "Nairobi County",
     bio: "15 years in international recruitment — ran Gulf placement desks before founding WORKMO to fix the upfront-cost barrier.",
     chip: "Strategy · Employer partnerships",
   },

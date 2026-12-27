@@ -72,7 +72,7 @@ async function ensureSeed(): Promise<void> {
   }
 }
 
-async function appendAudit(action: string, detail: string, actor = "Brian Otieno"): Promise<VirtualAuditEntry> {
+async function appendAudit(action: string, detail: string, actor = "Oscar Kipkania"): Promise<VirtualAuditEntry> {
   const entry: VirtualAuditEntry = {
     id: `vaa-${Date.now()}`,
     at: formatEat(new Date()),

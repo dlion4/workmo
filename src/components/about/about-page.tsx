@@ -4,6 +4,7 @@
 
 import { MarketingNav } from "@/components/marketing/marketing-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
+import { PhotoStrip, NavyBand } from "@/components/marketing/modern-blocks";
 import { AboutHeader } from "@/components/about/about-header";
 import { AboutTimeline } from "@/components/about/about-timeline";
 import { AboutModel } from "@/components/about/about-model";
@@ -48,12 +49,34 @@ export function AboutPage() {
             <AboutTimeline items={ready.timeline} />
             {/* S3 — mission & model */}
             <AboutModel model={ready.model} />
+            {/* S3b — the work we finance */}
+            <PhotoStrip
+              label="The work we finance"
+              title="Placements you can picture"
+              photos={[
+                { src: "/images/home/sector-construction.jpg", alt: "Construction worker in helmet", label: "Construction & trades", note: "Gulf · Europe corridors" },
+                { src: "/images/home/sector-health.jpg", alt: "Nurse in blue scrubs", label: "Healthcare & care", note: "UK · Ireland · Gulf" },
+                { src: "/images/home/sector-logistics.jpg", alt: "Warehouse forklift operator", label: "Logistics & warehousing", note: "Gulf · Asia corridors" },
+              ]}
+            />
             {/* S4 — impact numbers */}
             <AboutImpact stats={ready.impact} />
             {/* S5 — leadership */}
             <AboutLeadership leaders={ready.leaders} />
             {/* S6 — values */}
             <AboutValues values={ready.values} />
+            {/* S6b — duty of care */}
+            <NavyBand
+              label="Duty of care"
+              title="Our promise travels with you"
+              sub="The same protection layer on every placement, in every corridor."
+              points={[
+                { icon: "bi-telephone-inbound-fill", title: "24/7 SOS line", body: "A live agent, always" },
+                { icon: "bi-patch-check-fill", title: "Vetted employers", body: "Licences checked first" },
+                { icon: "bi-shield-plus", title: "Insured placements", body: "Departure to return" },
+                { icon: "bi-chat-heart", title: "Family updates", body: "Nominated contact in the loop" },
+              ]}
+            />
             {/* S7 — CTA */}
             <AboutCta />
           </>

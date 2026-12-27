@@ -168,7 +168,7 @@ export async function setConsent(id: string, status: ConsentRecord["status"]): P
 /** Append an audit entry for a settings action. */
 export async function logSettingsAudit(action: string, detail: string): Promise<AuditEntry> {
   const at = formatEat(new Date());
-  const entry: AuditEntry = { id: `au-${Date.now()}`, at, actor: "Brian Otieno", action, detail };
+  const entry: AuditEntry = { id: `au-${Date.now()}`, at, actor: "Oscar Kipkania", action, detail };
   try {
     await ensureSeed();
     await db.insert(settingsAudit).values({ id: entry.id, at, actor: entry.actor, action, detail }).onConflictDoNothing();

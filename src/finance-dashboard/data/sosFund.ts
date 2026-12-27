@@ -357,10 +357,10 @@ export const sosAuditMocks: SosAuditEvent[] = [
   { id: "AUD-SOS-4108", at: "2026-11-01T08:01:00+03:00", actor: "WORKMO ledger", action: "Monthly contribution posted", detail: "KES 1,500 from Workmo Wallet · balance KES 83,100", ref: "SOS-TX-0111", tone: "green" },
   { id: "AUD-SOS-4107", at: "2026-10-01T08:00:00+03:00", actor: "WORKMO ledger", action: "Monthly contribution posted", detail: "KES 1,500 from Workmo Wallet · balance KES 81,600", ref: "SOS-TX-0110", tone: "green" },
   { id: "AUD-SOS-4106", at: "2026-09-14T15:40:00+03:00", actor: "SOS Ops · Salim Bakari", action: "SOS claim settled", detail: "KES 6,000 clinic & field escort in Riyadh", ref: "WM-SOS-2026-00109", tone: "crimson" },
-  { id: "AUD-SOS-4105", at: "2026-09-14T10:52:00+03:00", actor: "Brian Otieno", action: "SOS check-in opened", detail: "Medical referral requested · Riyadh Al Olaya", ref: "WM-SOS-2026-00109", tone: "gold" },
+  { id: "AUD-SOS-4105", at: "2026-09-14T10:52:00+03:00", actor: "Oscar Kipkania", action: "SOS check-in opened", detail: "Medical referral requested · Riyadh Al Olaya", ref: "WM-SOS-2026-00109", tone: "gold" },
   { id: "AUD-SOS-4104", at: "2026-09-01T08:03:00+03:00", actor: "WORKMO ledger", action: "Salary-split contribution", detail: "KES 1,500 from Equity Virtual ••••4190", ref: "SOS-TX-0108", tone: "blue" },
-  { id: "AUD-SOS-4103", at: "2026-07-15T19:12:00+03:00", actor: "Brian Otieno", action: "One-off reserve boost", detail: "KES 3,000 via M-Pesa +254 712 ••• 980", ref: "SOS-TX-0106B", tone: "green" },
-  { id: "AUD-SOS-4102", at: "2026-06-20T11:18:00+03:00", actor: "Brian Otieno", action: "Emergency contact verified", detail: "Faith Chebet (+254 701 ••• 219 · Kakamega)", ref: "WM-NOK-0081", tone: "blue" },
+  { id: "AUD-SOS-4103", at: "2026-07-15T19:12:00+03:00", actor: "Oscar Kipkania", action: "One-off reserve boost", detail: "KES 3,000 via M-Pesa +254 712 ••• 980", ref: "SOS-TX-0106B", tone: "green" },
+  { id: "AUD-SOS-4102", at: "2026-06-20T11:18:00+03:00", actor: "Oscar Kipkania", action: "Emergency contact verified", detail: "Faith Chebet (+254 701 ••• 219 · Kakamega)", ref: "WM-NOK-0081", tone: "blue" },
   { id: "AUD-SOS-4101", at: "2026-05-21T13:10:00+03:00", actor: "SOS Ops · Amani Wanjiku", action: "Legal claim settled", detail: "KES 3,600 labour counsel · Riyadh", ref: "WM-SOS-2026-00064", tone: "crimson" },
   { id: "AUD-SOS-4100", at: "2025-12-06T09:30:00+03:00", actor: "WORKMO compliance", action: "Full Repatriation tier unlocked", detail: "Fund crossed KES 10,000 threshold", ref: "WM-SOS-0081", tone: "green" },
 ];

@@ -41,12 +41,12 @@ function recount() {
 
 function audit(action: string, detail: string, ref: string, tone: "blue" | "gold" | "green" | "red" = "blue") {
   dashboard.audit = [
-    { id: `AUD-SUP-${String(auditCounter++).padStart(4, "0")}`, at: stamp(), actor: "Brian Otieno", action, detail, ref, tone },
+    { id: `AUD-SUP-${String(auditCounter++).padStart(4, "0")}`, at: stamp(), actor: "Oscar Kipkania", action, detail, ref, tone },
     ...dashboard.audit,
   ].slice(0, 40);
 }
 
-function addEvent(ticket: SupportTicket, action: string, detail: string, actor = "Brian Otieno"): TicketEvent {
+function addEvent(ticket: SupportTicket, action: string, detail: string, actor = "Oscar Kipkania"): TicketEvent {
   return { id: `${ticket.id}-E${eventCounter++}`, at: stamp(), actor, action, detail };
 }
 

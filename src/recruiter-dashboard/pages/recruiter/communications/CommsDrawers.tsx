@@ -64,7 +64,7 @@ export function CommsDrawers({
 
   const tplPreview = template
     ? renderMergeFields(template.body, {
-        name: "Brian",
+        name: "Oscar",
         role: "Heavy Truck Driver (Riyadh)",
         refCode: referralCode,
         link: buildInviteUrl(referralCode),
@@ -448,7 +448,7 @@ export function CommsDrawers({
             {tTab === "preview" && (
               <div className="d-flex flex-column gap-3 wm-reveal">
                 <div>
-                  <div className="small fw-bold text-uppercase text-secondary mb-1">Rendered for “Brian · Riyadh driver”</div>
+                  <div className="small fw-bold text-uppercase text-secondary mb-1">Rendered for “Oscar · Riyadh driver”</div>
                   <div className="wm-code-preview">{tplPreview}</div>
                 </div>
                 <div className="small text-secondary wm-tabular">

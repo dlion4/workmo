@@ -7,6 +7,7 @@
 import { useMemo, useState } from "react";
 import { MarketingNav } from "@/components/marketing/marketing-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
+import { FeatureGrid, NavyBand } from "@/components/marketing/modern-blocks";
 import dynamic from "@/compat/dynamic";
 import { ModalLoading } from "@/components/ui/modal-loading";
 import type { ContactValues } from "@/components/home/modals";
@@ -66,6 +67,20 @@ export function CompanyPage() {
             <CompanyHeader facts={p.facts} entity={p.entity} licences={p.licences} onPartner={openPartner} />
             {/* S2 — legal entity */}
             <CompanyLegal entity={p.entity} licences={p.licences} residency={p.residency} />
+            {/* S2b — built for employers */}
+            <FeatureGrid
+              label="For employers"
+              title="Hiring through WORKMO"
+              sub="One partner from requisition to touchdown."
+              items={[
+                { icon: "bi-person-badge-fill", title: "Pre-vetted supply", body: "Licensed recruiters, verified workers" },
+                { icon: "bi-receipt-cutoff", title: "Clean payroll rails", body: "Virtual accounts, tracked repayments" },
+                { icon: "bi-clipboard2-pulse", title: "Compliance file per worker", body: "Medicals, permits, insurance on record" },
+                { icon: "bi-calendar2-week-fill", title: "Faster start dates", body: "Costs cleared in days, not months" },
+                { icon: "bi-headset", title: "One account manager", body: "Single point of contact end to end" },
+                { icon: "bi-bar-chart-fill", title: "Retention reporting", body: "Placement health you can audit" },
+              ]}
+            />
             {/* S3 — offices */}
             <CompanyOffices offices={p.offices} />
             {/* S4 — partner employers */}
@@ -87,6 +102,18 @@ export function CompanyPage() {
                   },
                 })
               }
+            />
+            {/* S5b — governance first */}
+            <NavyBand
+              label="Governance first"
+              title="Money and data, under audit"
+              sub="The controls behind every placement."
+              points={[
+                { icon: "bi-journal-check", title: "Audited ledger", body: "Every movement reconciled nightly" },
+                { icon: "bi-shield-lock-fill", title: "Data stays in Kenya", body: "Data Protection Act, 2019 compliant" },
+                { icon: "bi-person-check-fill", title: "KYC on every account", body: "Tiered limits, verified identities" },
+                { icon: "bi-key-fill", title: "Role-scoped access", body: "RBAC with full action trails" },
+              ]}
             />
             {/* S6 — press & milestones */}
             <CompanyPress

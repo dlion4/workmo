@@ -94,18 +94,18 @@ export const settingsConsents: ConsentRecord[] = [
 ];
 
 export const settingsAudit: SettingsAuditEvent[] = [
-  { id: "AUD-SET-9101", at: at(11, 9, 5), actor: "Brian Otieno", action: "Repayment channel confirmed", detail: "M-Pesa +254 712 ••• 980 remains the default", ref: "RCH-LOCK-001", tone: "blue" },
+  { id: "AUD-SET-9101", at: at(11, 9, 5), actor: "Oscar Kipkania", action: "Repayment channel confirmed", detail: "M-Pesa +254 712 ••• 980 remains the default", ref: "RCH-LOCK-001", tone: "blue" },
   { id: "AUD-SET-9100", at: at(10, 16, 20), actor: "WORKMO finance", action: "PIN change co-signed", detail: "4-eyes approval recorded for wallet PIN rotation", ref: "PIN-ROT-0041", tone: "green" },
-  { id: "AUD-SET-9099", at: at(9, 11, 45), actor: "Brian Otieno", action: "2FA method changed", detail: "Authenticator app enabled for payouts", ref: "2FA-EN-0192", tone: "green" },
-  { id: "AUD-SET-9098", at: at(8, 14, 21), actor: "Brian Otieno", action: "Daily limit updated", detail: "Wallet daily cap set to KES 75,000", ref: "LIM-DAY-008", tone: "gold" },
-  { id: "AUD-SET-9097", at: at(7, 9, 15), actor: "Brian Otieno", action: "Whitelist enforced", detail: "New payees must pass 24-hour hold", ref: "WHL-EN-002", tone: "gold" },
+  { id: "AUD-SET-9099", at: at(9, 11, 45), actor: "Oscar Kipkania", action: "2FA method changed", detail: "Authenticator app enabled for payouts", ref: "2FA-EN-0192", tone: "green" },
+  { id: "AUD-SET-9098", at: at(8, 14, 21), actor: "Oscar Kipkania", action: "Daily limit updated", detail: "Wallet daily cap set to KES 75,000", ref: "LIM-DAY-008", tone: "gold" },
+  { id: "AUD-SET-9097", at: at(7, 9, 15), actor: "Oscar Kipkania", action: "Whitelist enforced", detail: "New payees must pass 24-hour hold", ref: "WHL-EN-002", tone: "gold" },
   { id: "AUD-SET-9096", at: at(6, 9, 10), actor: "WORKMO compliance", action: "Repayment channel lock", detail: "Channel change needs admin co-sign", ref: "RCH-LOCK-001", tone: "red" },
-  { id: "AUD-SET-9095", at: at(5, 10, 0), actor: "Brian Otieno", action: "Digest enabled", detail: "Weekly Friday 18:00 EAT digest", ref: "DGT-002", tone: "blue" },
+  { id: "AUD-SET-9095", at: at(5, 10, 0), actor: "Oscar Kipkania", action: "Digest enabled", detail: "Weekly Friday 18:00 EAT digest", ref: "DGT-002", tone: "blue" },
   { id: "AUD-SET-9094", at: at(4, 12, 16), actor: "WORKMO notifications", action: "Email soft bounce", detail: "Resend sandbox failure logged for review", ref: "INT-email-resend", tone: "red" },
-  { id: "AUD-SET-9093", at: at(3, 8, 30), actor: "Brian Otieno", action: "Grace period set", detail: "3-day grace on the fixed repayment model", ref: "REP-MODEL-01", tone: "blue" },
-  { id: "AUD-SET-9092", at: at(2, 12, 1), actor: "Brian Otieno", action: "Finance data export", detail: "Signed CSV export generated locally", ref: "EXP-FIN-0112", tone: "green" },
+  { id: "AUD-SET-9093", at: at(3, 8, 30), actor: "Oscar Kipkania", action: "Grace period set", detail: "3-day grace on the fixed repayment model", ref: "REP-MODEL-01", tone: "blue" },
+  { id: "AUD-SET-9092", at: at(2, 12, 1), actor: "Oscar Kipkania", action: "Finance data export", detail: "Signed CSV export generated locally", ref: "EXP-FIN-0112", tone: "green" },
   { id: "AUD-SET-9091", at: at(1, 7, 0), actor: "WORKMO compliance", action: "Consent recorded", detail: "DPA 2019 consent version H-9 v2.2", ref: "CNS-2026-1152", tone: "blue" },
-  { id: "AUD-SET-9090", at: "2026-11-28T16:40:00+03:00", actor: "Brian Otieno", action: "Appearance changed", detail: "Light theme and comfortable density selected", ref: "UI-THEME-01", tone: "gold" },
+  { id: "AUD-SET-9090", at: "2026-11-28T16:40:00+03:00", actor: "Oscar Kipkania", action: "Appearance changed", detail: "Light theme and comfortable density selected", ref: "UI-THEME-01", tone: "gold" },
 ];
 
 export const initialSettingsData: FinanceSettingsData = {

@@ -621,9 +621,9 @@ export const recruiterService = {
 
     const pool =
       trigger === "solid"
-        ? { recruitId: "WM-LEAD-0003", recruitName: "Hamza Hassan Abdullahi", region: "gulf" as Region, country: "UAE (Dubai)", note: "SIMULATED solid credit — visa stamped & employer confirmed." }
+        ? { recruitId: "WM-LEAD-0003", recruitName: "Rehema Milimo", region: "gulf" as Region, country: "UAE (Dubai)", note: "SIMULATED solid credit — visa stamped & employer confirmed." }
         : trigger === "recurring"
-        ? { recruitId: "WM-LEAD-0001", recruitName: "Brian Otieno Ochieng", region: "gulf" as Region, country: "Saudi Arabia", note: "SIMULATED monthly recurring credit — Riyadh payroll active." }
+        ? { recruitId: "WM-LEAD-0001", recruitName: "Oscar Kipkania Katch", region: "gulf" as Region, country: "Saudi Arabia", note: "SIMULATED monthly recurring credit — Riyadh payroll active." }
         : { recruitId: "WM-REF-0004", recruitName: "Collins Omondi Otieno", region: "local" as Region, country: "Kisumu", note: "SIMULATED referral credit — 3 active clients × KES 50." };
 
     const credit: CommissionEntry = {

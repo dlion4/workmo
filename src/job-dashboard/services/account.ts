@@ -69,7 +69,7 @@ function maskBankAccount(bankName: string, value: string): string {
 }
 
 async function appendAudit(action: string, detail: string): Promise<AccountAudit> {
-  const entry: AccountAudit = { id: `aa-${Date.now()}`, at: formatEat(new Date()), actor: "Brian Otieno", action, detail };
+  const entry: AccountAudit = { id: `aa-${Date.now()}`, at: formatEat(new Date()), actor: "Oscar Kipkania", action, detail };
   try {
     await db.insert(accountAuditTrail).values(entry).onConflictDoNothing();
   } catch {
@@ -207,7 +207,7 @@ export async function submitAccountChange(input: ChangeRequestInput): Promise<{ 
     updatedAt: at,
     sla: `Review due ${formatEat(new Date(Date.now() + 2 * 86400_000))}`,
     adminNote: "Submitted to the WORKMO admin queue. Current routing stays active until approval.",
-    timeline: [{ at, actor: "Brian Otieno", text: "Request submitted. Existing payout and repayment routes stay active." }],
+    timeline: [{ at, actor: "Oscar Kipkania", text: "Request submitted. Existing payout and repayment routes stay active." }],
   };
 
   try {
@@ -252,7 +252,7 @@ export async function cancelAccountChange(ref: string): Promise<{ request: Accou
     status: "cancelled",
     updatedAt: at,
     adminNote: "Cancelled by the worker. Existing routing remains unchanged.",
-    timeline: [...row.payload.timeline, { at, actor: "Brian Otieno", text: "Request cancelled. Existing route remains active." }],
+    timeline: [...row.payload.timeline, { at, actor: "Oscar Kipkania", text: "Request cancelled. Existing route remains active." }],
   };
   await db
     .update(accountChangeRequests)

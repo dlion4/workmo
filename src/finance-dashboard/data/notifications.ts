@@ -320,13 +320,13 @@ export const notifAudit = [
   { id: "AUD-NT-3201", at: at(11, 8, 4), actor: "WORKMO notifications", action: "Repayment reminder sent", detail: "3 days to instalment · inapp + SMS + WhatsApp", ref: "NTF-2026-1201", tone: "blue" as const },
   { id: "AUD-NT-3200", at: at(10, 18, 3), actor: "WORKMO notifications", action: "Statement notice sent", detail: "Email accepted by SIMULATED provider", ref: "NTF-2026-1200", tone: "green" as const },
   { id: "AUD-NT-3199", at: at(9, 15, 42), actor: "SOS Ops", action: "Critical alert fanned out", detail: "Quiet hours overridden for claim settlement", ref: "NTF-2026-1197", tone: "red" as const },
-  { id: "AUD-NT-3198", at: at(8, 14, 21), actor: "Brian Otieno", action: "Channel preference changed", detail: "Advance approved · added SMS", ref: "MATRIX-advance.approved", tone: "gold" as const },
-  { id: "AUD-NT-3197", at: at(6, 9, 10), actor: "Brian Otieno", action: "Alert rule updated", detail: "Large debit threshold set to KES 10,000", ref: "ALR-2", tone: "gold" as const },
-  { id: "AUD-NT-3196", at: at(5, 10, 0), actor: "Brian Otieno", action: "Digest enabled", detail: "Weekly Friday 18:00 EAT · email + inapp", ref: "DIGEST", tone: "green" as const },
+  { id: "AUD-NT-3198", at: at(8, 14, 21), actor: "Oscar Kipkania", action: "Channel preference changed", detail: "Advance approved · added SMS", ref: "MATRIX-advance.approved", tone: "gold" as const },
+  { id: "AUD-NT-3197", at: at(6, 9, 10), actor: "Oscar Kipkania", action: "Alert rule updated", detail: "Large debit threshold set to KES 10,000", ref: "ALR-2", tone: "gold" as const },
+  { id: "AUD-NT-3196", at: at(5, 10, 0), actor: "Oscar Kipkania", action: "Digest enabled", detail: "Weekly Friday 18:00 EAT · email + inapp", ref: "DIGEST", tone: "green" as const },
   { id: "AUD-NT-3195", at: at(4, 12, 16), actor: "WORKMO notifications", action: "SMS skipped", detail: "Daily SMS cap reached; fallback WhatsApp used", ref: "NTF-2026-1190", tone: "red" as const },
-  { id: "AUD-NT-3194", at: at(3, 8, 30), actor: "Brian Otieno", action: "Notification muted", detail: "Restructure approved updates", ref: "NTF-2026-1190", tone: "gold" as const },
+  { id: "AUD-NT-3194", at: at(3, 8, 30), actor: "Oscar Kipkania", action: "Notification muted", detail: "Restructure approved updates", ref: "NTF-2026-1190", tone: "gold" as const },
   { id: "AUD-NT-3193", at: at(2, 12, 1), actor: "Email adapter", action: "Delivery failed", detail: "SIMULATED bounce · will retry once", ref: "NTF-2026-1188", tone: "red" as const },
-  { id: "AUD-NT-3192", at: at(1, 7, 0), actor: "Brian Otieno", action: "Quiet hours updated", detail: "22:00–06:00 EAT · critical override on", ref: "QUIET", tone: "blue" as const },
+  { id: "AUD-NT-3192", at: at(1, 7, 0), actor: "Oscar Kipkania", action: "Quiet hours updated", detail: "22:00–06:00 EAT · critical override on", ref: "QUIET", tone: "blue" as const },
 ];
 
 export const initialNotifDashboard: NotifDashboardData = {

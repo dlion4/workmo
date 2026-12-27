@@ -11,7 +11,7 @@ export const Route = createFileRoute("/auth/signin")({
       {
         name: "description",
         content:
-          "Sign in to WORKMO with your phone or email. You land on the dashboard for your role — Jobs & Services, Financial, Recruiter or Admin.",
+          "Sign in to WORKMO five ways: password, PIN + OTP, instant code, passkey or social. You land on the dashboard for your role — Jobs & Services, Financial, Recruiter or Admin.",
       },
     ],
   }),
@@ -23,7 +23,7 @@ function SigninRoute() {
     <AuthShell
       pageClass="page-auth-signin"
       title="Welcome back to WORKMO."
-      sub="Sign in with your phone number or email. You land on the dashboard for your role."
+      sub="Five ways in — password, PIN + OTP, instant code, passkey or social. You land on the dashboard for your role."
       topRight={
         <>
           New here?{" "}

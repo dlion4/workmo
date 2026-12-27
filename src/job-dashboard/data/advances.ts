@@ -251,7 +251,7 @@ export const advanceProducts: AdvanceProduct[] = [
 
 export const eligibilityProfile: EligibilityProfile = {
   memberId: "WM-2024-0081",
-  memberName: "Brian Otieno",
+  memberName: "Oscar Kipkania",
   netSalaryKes: 150000,
   normalLoanRepayKes: 20000,
   walletBalanceKes: 18450,
@@ -403,7 +403,7 @@ export const advanceRecordsSeed: AdvanceRecord[] = [
     autoDeduct: true,
     schedule: [{ period: 1, dueDate: "28 Feb 2025 · 07:00 EAT", principalKes: 25000, feeInterestKes: 500, totalKes: 25500, status: "scheduled" }],
     repayments: [],
-    audit: [{ at: "02 Feb 2025 · 11:15 EAT", actor: "Brian Otieno", text: "Application submitted via Finance F-5 (PIN + 2FA verified)." }],
+    audit: [{ at: "02 Feb 2025 · 11:15 EAT", actor: "Oscar Kipkania", text: "Application submitted via Finance F-5 (PIN + 2FA verified)." }],
   },
   {
     id: "adv-02",
@@ -431,7 +431,7 @@ export const advanceRecordsSeed: AdvanceRecord[] = [
     schedule: [{ period: 1, dueDate: "01 Mar 2025 · 07:00 EAT", principalKes: 15000, feeInterestKes: 263, totalKes: 15263, status: "scheduled" }],
     repayments: [],
     audit: [
-      { at: "01 Feb 2025 · 18:02 EAT", actor: "Brian Otieno", text: "Emergency advance requested against SOS fund reserve." },
+      { at: "01 Feb 2025 · 18:02 EAT", actor: "Oscar Kipkania", text: "Emergency advance requested against SOS fund reserve." },
       { at: "01 Feb 2025 · 18:19 EAT", actor: "Mercy Wanjiru · Credit", text: "Approved fast-track (17 min SLA). Ready to disburse." },
     ],
   },
@@ -461,7 +461,7 @@ export const advanceRecordsSeed: AdvanceRecord[] = [
     schedule: [{ period: 1, dueDate: "24 Feb 2025 · 07:00 EAT", principalKes: 20000, feeInterestKes: 800, totalKes: 20800, status: "due" }],
     repayments: [],
     audit: [
-      { at: "24 Jan 2025 · 09:30 EAT", actor: "Brian Otieno", text: "Submitted 1-Month Quick Loan application." },
+      { at: "24 Jan 2025 · 09:30 EAT", actor: "Oscar Kipkania", text: "Submitted 1-Month Quick Loan application." },
       { at: "24 Jan 2025 · 09:33 EAT", actor: "Scoring Engine", text: "Auto-approved · Score 86/100 · Tier A." },
       { at: "24 Jan 2025 · 09:36 EAT", actor: "Treasury", text: "KES 20,000 credited to Virtual Account ••4190." },
     ],
@@ -496,7 +496,7 @@ export const advanceRecordsSeed: AdvanceRecord[] = [
     ],
     repayments: [{ id: "rp-01", at: "28 Jan 2025 · 07:05 EAT", amountKes: 10640, channel: "Virtual Account ••4190", ref: "WM-TXN-2025-0912", balanceAfterKes: 21280, status: "confirmed" }],
     audit: [
-      { at: "28 Dec 2024 · 14:10 EAT", actor: "Brian Otieno", text: "Applied for 3-Month Short Loan (KES 30,000)." },
+      { at: "28 Dec 2024 · 14:10 EAT", actor: "Oscar Kipkania", text: "Applied for 3-Month Short Loan (KES 30,000)." },
       { at: "28 Dec 2024 · 14:25 EAT", actor: "Treasury", text: "Disbursed via Equity Bank EFT ••••4412." },
       { at: "28 Jan 2025 · 07:05 EAT", actor: "Auto-deduct", text: "Instalment 1/3 (KES 10,640) collected on schedule." },
     ],
@@ -529,7 +529,7 @@ export const advanceRecordsSeed: AdvanceRecord[] = [
     repayments: [{ id: "rp-02", at: "30 Jan 2025 · 16:40 EAT", amountKes: 8000, channel: "M-Pesa ••••78", ref: "WM-TXN-2025-0991", balanceAfterKes: 4240, status: "confirmed" }],
     audit: [
       { at: "02 Jan 2025 · 08:22 EAT", actor: "Treasury", text: "Disbursed KES 12,000 via M-Pesa ••••78." },
-      { at: "30 Jan 2025 · 16:40 EAT", actor: "Brian Otieno", text: "Partial repayment of KES 8,000 posted." },
+      { at: "30 Jan 2025 · 16:40 EAT", actor: "Oscar Kipkania", text: "Partial repayment of KES 8,000 posted." },
       { at: "01 Feb 2025 · 00:05 EAT", actor: "System", text: "Moved to overdue (grace day 2 of 5 · KES 0 late fee)." },
     ],
   },
@@ -585,7 +585,7 @@ export const advanceRecordsSeed: AdvanceRecord[] = [
     autoDeduct: true,
     schedule: [{ period: 1, dueDate: "06 Dec 2024 · 07:00 EAT", principalKes: 15000, feeInterestKes: 263, totalKes: 15263, status: "paid" }],
     repayments: [{ id: "rp-04", at: "29 Nov 2024 · 08:05 EAT", amountKes: 15263, channel: "Virtual Account ••4190", ref: "WM-TXN-2024-1755", balanceAfterKes: 0, status: "confirmed" }],
-    audit: [{ at: "29 Nov 2024 · 08:05 EAT", actor: "Brian Otieno", text: "Cleared in full on payday." }],
+    audit: [{ at: "29 Nov 2024 · 08:05 EAT", actor: "Oscar Kipkania", text: "Cleared in full on payday." }],
   },
   {
     id: "adv-08",
@@ -670,7 +670,7 @@ export const advanceRecordsSeed: AdvanceRecord[] = [
     autoDeduct: true,
     schedule: [{ period: 1, dueDate: "08 Sep 2024 · 07:00 EAT", principalKes: 18000, feeInterestKes: 720, totalKes: 18720, status: "paid" }],
     repayments: [{ id: "rp-07", at: "05 Sep 2024 · 10:15 EAT", amountKes: 18720, channel: "M-Pesa ••••78", ref: "WM-TXN-2024-1390", balanceAfterKes: 0, status: "confirmed" }],
-    audit: [{ at: "05 Sep 2024 · 10:15 EAT", actor: "Brian Otieno", text: "Settled early via M-Pesa." }],
+    audit: [{ at: "05 Sep 2024 · 10:15 EAT", actor: "Oscar Kipkania", text: "Settled early via M-Pesa." }],
   },
   {
     id: "adv-11",
@@ -724,15 +724,15 @@ export const advanceRecordsSeed: AdvanceRecord[] = [
     autoDeduct: true,
     schedule: [{ period: 1, dueDate: "19 May 2024 · 07:00 EAT", principalKes: 8000, feeInterestKes: 140, totalKes: 8140, status: "paid" }],
     repayments: [{ id: "rp-09", at: "15 May 2024 · 13:30 EAT", amountKes: 8140, channel: "Workmo Wallet", ref: "WM-TXN-2024-0814", balanceAfterKes: 0, status: "confirmed" }],
-    audit: [{ at: "15 May 2024 · 13:30 EAT", actor: "Brian Otieno", text: "Cleared in full via wallet." }],
+    audit: [{ at: "15 May 2024 · 13:30 EAT", actor: "Oscar Kipkania", text: "Cleared in full via wallet." }],
   },
 ];
 
 export const advanceAuditSeed: AdvanceAuditItem[] = [
-  { id: "aa-01", at: "02 Feb 2025 · 11:15 EAT", actor: "Brian Otieno", action: "Advance applied", ref: "WM-ADV-2025-0518", detail: "Salary Advance KES 25,000 → Virtual Account ••4190." },
+  { id: "aa-01", at: "02 Feb 2025 · 11:15 EAT", actor: "Oscar Kipkania", action: "Advance applied", ref: "WM-ADV-2025-0518", detail: "Salary Advance KES 25,000 → Virtual Account ••4190." },
   { id: "aa-02", at: "01 Feb 2025 · 18:19 EAT", actor: "Mercy Wanjiru", action: "Advance approved", ref: "WM-ADV-2025-0504", detail: "Emergency Advance KES 15,000 fast-track approved." },
   { id: "aa-03", at: "01 Feb 2025 · 00:05 EAT", actor: "System", action: "Grace window started", ref: "WM-ADV-2025-0431", detail: "KES 4,240 balance entered 5-day fee-free grace." },
-  { id: "aa-04", at: "30 Jan 2025 · 16:40 EAT", actor: "Brian Otieno", action: "Partial repayment", ref: "WM-ADV-2025-0431", detail: "KES 8,000 posted from M-Pesa ••••78." },
+  { id: "aa-04", at: "30 Jan 2025 · 16:40 EAT", actor: "Oscar Kipkania", action: "Partial repayment", ref: "WM-ADV-2025-0431", detail: "KES 8,000 posted from M-Pesa ••••78." },
   { id: "aa-05", at: "28 Jan 2025 · 07:05 EAT", actor: "Auto-deduct", action: "Instalment swept", ref: "WM-ADV-2025-0462", detail: "KES 10,640 (1/3) collected from Virtual Account ••4190." },
   { id: "aa-06", at: "24 Jan 2025 · 09:36 EAT", actor: "Treasury", action: "Advance disbursed", ref: "WM-ADV-2025-0489", detail: "KES 20,000 credited to Virtual Account ••4190." },
   { id: "aa-07", at: "09 Jan 2025 · 08:00 EAT", actor: "Scoring Engine", action: "Eligibility raised", ref: "WM-2024-0081", detail: "Gross ceiling updated to KES 150,000 (Tier A · 86/100)." },

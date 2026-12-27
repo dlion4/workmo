@@ -1,12 +1,12 @@
-/* Jobs & Services mock file for Brian Otieno (WM-MBR-00123). Dates are EAT.
+/* Jobs & Services mock file for Oscar Kipkania (WM-MBR-00123). Dates are EAT.
    Only this worker has a file in Phase 1; other roles see the "no worker file" state. */
 
 import type { AlertItem, CommandCenterData, FinanceSnapshot, MemberApp, PendingDoc, SavedJob, TimelineItem, WorkerFile } from "@/types/app";
 
 export const WORKER_FILE: WorkerFile = {
   id: "WM-MBR-00123",
-  name: "Brian Otieno",
-  firstName: "Brian",
+  name: "Oscar Kipkania",
+  firstName: "Oscar",
   county: "Bungoma",
   recruiter: { id: "WM-RCT-0007", name: "Faith Chebet", hub: "Kakamega hub" },
 };

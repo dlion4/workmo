@@ -58,7 +58,7 @@ function audit(action: string, detail: string, ref: string, tone: "blue" | "gold
     {
       id: `AUD-PAY-${String(6_300 + dashboard.audit.length).padStart(4, "0")}`,
       at: stamp(),
-      actor: "Brian Otieno",
+      actor: "Oscar Kipkania",
       action,
       detail,
       ref,

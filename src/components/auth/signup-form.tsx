@@ -169,12 +169,12 @@ export function SignupForm({ ctx }: SignupFormProps) {
         <div className="row g-3">
           <div className="col-12 col-md-6">
             <label htmlFor="su-name" className="form-label fw-semibold">Full name <span className="text-danger" aria-hidden="true">*</span></label>
-            <input id="su-name" className={`form-control${errors.fullName ? " is-invalid" : ""}`} placeholder="As on your national ID, e.g. Brian Otieno" autoComplete="name" {...register("fullName")} />
+            <input id="su-name" className={`form-control${errors.fullName ? " is-invalid" : ""}`} placeholder="As on your national ID, e.g. Oscar Kipkania" autoComplete="name" {...register("fullName")} />
             {errors.fullName ? <div className="invalid-feedback">{errors.fullName.message}</div> : null}
           </div>
           <div className="col-12 col-md-6">
             <label htmlFor="su-pref" className="form-label fw-semibold">Preferred name <span className="text-tertiary fw-normal">(optional)</span></label>
-            <input id="su-pref" className="form-control" placeholder="e.g. Brian" autoComplete="nickname" {...register("preferredName")} />
+            <input id="su-pref" className="form-control" placeholder="e.g. Oscar" autoComplete="nickname" {...register("preferredName")} />
           </div>
           <div className="col-12 col-md-6">
             <label htmlFor="su-phone" className="form-label fw-semibold">Phone (M-Pesa number) <span className="text-danger" aria-hidden="true">*</span></label>

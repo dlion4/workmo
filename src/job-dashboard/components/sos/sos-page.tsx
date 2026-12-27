@@ -1026,7 +1026,7 @@ export function SosPage({
             status: "triggered",
             country: "Saudi Arabia",
             city: "Riyadh — Al Noor housing",
-            worker: "Brian Otieno",
+            worker: "Oscar Kipkania",
             agent: "Ali Mwangi",
             agentDesk: "Gulf ops",
             started: "just now · EAT",

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "@/styles/pages/services.css";
+import "@/styles/pages/modern-blocks.css";
 import { ServicesPage } from "@/components/services/services-page";
 import { getServicesPage } from "@/services/services-page.service";
 

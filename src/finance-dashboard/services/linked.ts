@@ -33,7 +33,7 @@ function stamp(): string {
 
 function log(action: string, detail: string, ref: string, tone: LinkedAuditEvent["tone"] = "blue") {
   dashboard.audit = [
-    { id: `AUD-LNK-${7200 + dashboard.audit.length}`, at: stamp(), actor: "Brian Otieno", action, detail, ref, tone },
+    { id: `AUD-LNK-${7200 + dashboard.audit.length}`, at: stamp(), actor: "Oscar Kipkania", action, detail, ref, tone },
     ...dashboard.audit,
   ].slice(0, 40);
 }

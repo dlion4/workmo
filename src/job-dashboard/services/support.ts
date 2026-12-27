@@ -88,13 +88,13 @@ export async function createTicket(input: {
     status: input.priority === "urgent" ? "escalated" : "open",
     opened: at,
     lastReply: at,
-    lastReplyBy: "Brian Otieno",
+    lastReplyBy: "Oscar Kipkania",
     slaDue: formatEat(new Date(Date.now() + hours * 3600_000)),
     slaState: "on-track",
     description: input.description,
     linkedRef: input.linkedRef,
     attachments: input.attachments,
-    timeline: [{ at, by: "Brian Otieno", text: "Ticket opened." }],
+    timeline: [{ at, by: "Oscar Kipkania", text: "Ticket opened." }],
   };
 
   try {
@@ -129,7 +129,7 @@ export async function replyToTicket(id: string, text: string): Promise<{ at: str
   try {
     const [row] = await db.select({ payload: supportTickets.payload }).from(supportTickets).where(sql`${supportTickets.id} = ${id}`);
     if (row) {
-      const next: Ticket = { ...row.payload, lastReply: at, lastReplyBy: "Brian Otieno", timeline: [...row.payload.timeline, { at, by: "Brian Otieno", text }] };
+      const next: Ticket = { ...row.payload, lastReply: at, lastReplyBy: "Oscar Kipkania", timeline: [...row.payload.timeline, { at, by: "Oscar Kipkania", text }] };
       await db.update(supportTickets).set({ payload: next }).where(sql`${supportTickets.id} = ${id}`);
     }
   } catch {

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "@/styles/pages/landing.css";
+import "@/styles/pages/landing-modern.css";
 import { Landing } from "@/components/home/landing";
 import {
   getEmployers,

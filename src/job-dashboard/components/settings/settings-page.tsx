@@ -100,7 +100,7 @@ export function SettingsPage({
   const [integrationList, setIntegrationList] = useState<Integration[]>(integrations);
 
   const addAudit = (action: string, detail: string) => {
-    setAuditLog((current) => [{ id: `au-${Date.now()}`, at: "just now · EAT", actor: "Brian Otieno", action, detail }, ...current]);
+    setAuditLog((current) => [{ id: `au-${Date.now()}`, at: "just now · EAT", actor: "Oscar Kipkania", action, detail }, ...current]);
   };
 
   const saveChannels = async (row: ChannelRow, key: ChannelKeyUnion) => {

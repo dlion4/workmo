@@ -8,7 +8,7 @@ export const OFFICES: Office[] = [
     address: "4th Floor, Kimathi Way House, Kimathi Way, Nairobi CBD",
     landmark: "Two minutes from Kenyatta Avenue · lifts and step-free access",
     phone: "+254 20 765 4321", email: "nairobi@workmo.co.ke",
-    lead: "Brian Otieno", leadRole: "Head of Operations",
+    lead: "Daniel Milimo", leadRole: "Head of Operations",
     lon: 36.82, lat: -1.29,
     hours: [
       { days: [1, 2, 3, 4, 5], open: "08:00", close: "17:30" },
@@ -23,7 +23,7 @@ export const OFFICES: Office[] = [
     address: "2nd Floor, Jubilee Arcade, Moi Avenue, Mombasa",
     landmark: "Short walk from the Moi Avenue tusks",
     phone: "+254 41 223 4567", email: "mombasa@workmo.co.ke",
-    lead: "Hamza Hassan", leadRole: "Hub Manager · Coast",
+    lead: "Rehema Milimo", leadRole: "Hub Manager · Coast",
     lon: 39.67, lat: -4.04,
     hours: [
       { days: [1, 2, 3, 4, 5], open: "08:30", close: "17:00" },

@@ -67,7 +67,7 @@ export const ad7ExtraLoans: Loan[] = [
 /** Collection / auto-debit state per loan account (AD-7 S5). */
 export const initialLoanCollections: LoanCollection[] = [
   {
-    loanId: "WM-LON-2026-00041", memberId: "WM-MBR-00101", memberName: "Brian Otieno",
+    loanId: "WM-LON-2026-00041", memberId: "WM-MBR-00101", memberName: "Oscar Kipkania",
     mode: "auto-sweep", status: "collected", channel: "virtual", amountDueKes: 16958, attempts: 6, missedPayments: 0,
     lastOutcome: "Virtual account salary sweep — matched on 1st attempt (ref MPE-QK92810A)",
     lastAttemptAt: ago(18), nextRetryAt: ahead(8),
@@ -79,7 +79,7 @@ export const initialLoanCollections: LoanCollection[] = [
     lastAttemptAt: ago(40), nextRetryAt: ahead(12),
   },
   {
-    loanId: "WM-LON-2026-00043", memberId: "WM-MBR-00103", memberName: "Hamza Hassan",
+    loanId: "WM-LON-2026-00043", memberId: "WM-MBR-00103", memberName: "Rehema Milimo",
     mode: "stk-push", status: "missed", channel: "mpesa", amountDueKes: 14666, attempts: 2, missedPayments: 1,
     lastOutcome: "STK push declined by Daraja: insufficient M-Pesa balance (code 1)",
     lastAttemptAt: ago(120), nextRetryAt: ahead(0.3),

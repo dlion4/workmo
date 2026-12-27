@@ -45,7 +45,7 @@ export interface Recruiter {
 
 export const RECRUITERS: Recruiter[] = [
   {
-    id: "WM-RCT-0001", name: "Brian Otieno", phone: "+254 712 334 501", county: "Kisumu", region: "Nyanza",
+    id: "WM-RCT-0001", name: "Oscar Kipkania", phone: "+254 712 334 501", county: "Kisumu", region: "Nyanza",
     model: "per-head", rateKes: 500, recruits: 34, recruitsThisMonth: 4, solid: 22, activeAbroad: 12,
     payableKes: 1100, paidKes: 61000, referralCode: "WM-REF-3412", joinedAt: "2024-08-12T10:00:00+03:00",
     lastActivity: "2026-02-18T08:10:00+03:00", status: "active", paymentForm: "instant", payChannel: "mpesa",
@@ -59,7 +59,7 @@ export const RECRUITERS: Recruiter[] = [
     payDetail: "Equity Bank •••• 7890", solidRate: 62, placementsThisMonth: 3, responseHrs: 3.4,
   },
   {
-    id: "WM-RCT-0003", name: "Hamza Hassan", phone: "+254 701 552 883", county: "Mombasa", region: "Coast",
+    id: "WM-RCT-0003", name: "Rehema Milimo", phone: "+254 701 552 883", county: "Mombasa", region: "Coast",
     model: "per-head", rateKes: 500, recruits: 26, recruitsThisMonth: 3, solid: 15, activeAbroad: 9,
     payableKes: 500, paidKes: 39000, referralCode: "WM-REF-1290", joinedAt: "2025-01-20T11:30:00+03:00",
     lastActivity: "2026-02-18T07:55:00+03:00", status: "active", paymentForm: "instant", payChannel: "mpesa",
@@ -177,7 +177,7 @@ export const RECRUITS: Recruit[] = [
   { id: "WM-LED-0114", recruiterId: "WM-RCT-0005", name: "Purity Nyokabi", phone: "+254 735 129 807", county: "Nairobi", status: "pending", recruitedAt: "2026-02-13T14:20:00+03:00", commissioned: false, commissionKes: 0, targetJob: "Hospitality — Toronto (CA)" },
   { id: "WM-LED-0115", recruiterId: "WM-RCT-0003", name: "Ibrahim Abdi", phone: "+254 720 583 946", county: "Mombasa", status: "pending", recruitedAt: "2026-02-14T09:15:00+03:00", commissioned: false, commissionKes: 0, targetJob: "Driver — Riyadh (SA)" },
   { id: "WM-LED-0116", recruiterId: "WM-RCT-0007", name: "Stellah Maraga", phone: "+254 742 701 385", county: "Bungoma", status: "active", recruitedAt: "2026-01-30T11:00:00+03:00", commissioned: false, commissionKes: 0, targetJob: "Domestic — Dubai (AE)" },
-  { id: "WM-LED-0117", recruiterId: "WM-RCT-0012", name: "Brian Kiptoo", phone: "+254 713 246 890", county: "Trans-Nzoia", status: "solid", recruitedAt: "2026-02-04T10:00:00+03:00", commissioned: true, commissionKes: 500, targetJob: "Factory — Warsaw (PL)" },
+  { id: "WM-LED-0117", recruiterId: "WM-RCT-0012", name: "Oscar Kiptoo", phone: "+254 713 246 890", county: "Trans-Nzoia", status: "solid", recruitedAt: "2026-02-04T10:00:00+03:00", commissioned: true, commissionKes: 500, targetJob: "Factory — Warsaw (PL)" },
   { id: "WM-LED-0118", recruiterId: "WM-RCT-0003", name: "Aisha Ramadhan", phone: "+254 700 415 732", county: "Mombasa", status: "solid", recruitedAt: "2026-01-19T13:00:00+03:00", commissioned: true, commissionKes: 500, targetJob: "Hospitality — Doha (QA)" },
 ];
 
@@ -204,7 +204,7 @@ export const COMMISSIONS: Commission[] = [
   { id: "WM-COM-2026-0146", recruiterId: "WM-RCT-0002", recruitName: "February recurring — 1.5 months (Cynthia Chepkoech)", trigger: "recurring", amountKes: 450, date: "2026-02-15T08:00:00+03:00", status: "pending", ref: "WM-REF-8827" },
   { id: "WM-COM-2026-0145", recruiterId: "WM-RCT-0001", recruitName: "Beatrice Achieng → solid (Domestic, Doha)", trigger: "solid", amountKes: 500, date: "2026-02-16T09:20:00+03:00", status: "pending", ref: "WM-LED-0110" },
   { id: "WM-COM-2026-0144", recruiterId: "WM-RCT-0001", recruitName: "Kevin Omondi → solid (Housekeeping, Riyadh)", trigger: "solid", amountKes: 500, date: "2026-02-16T09:20:00+03:00", status: "pending", ref: "WM-LED-0101" },
-  { id: "WM-COM-2026-0143", recruiterId: "WM-RCT-0012", recruitName: "Brian Kiptoo → solid (Factory, Warsaw)", trigger: "solid", amountKes: 500, date: "2026-02-12T11:00:00+03:00", status: "approved", ref: "WM-LED-0117" },
+  { id: "WM-COM-2026-0143", recruiterId: "WM-RCT-0012", recruitName: "Oscar Kiptoo → solid (Factory, Warsaw)", trigger: "solid", amountKes: 500, date: "2026-02-12T11:00:00+03:00", status: "approved", ref: "WM-LED-0117" },
   { id: "WM-COM-2026-0142", recruiterId: "WM-RCT-0008", recruitName: "Lucy Wambui → solid (Construction, Doha)", trigger: "solid", amountKes: 500, date: "2026-02-11T15:30:00+03:00", status: "approved", ref: "WM-LED-0102" },
   { id: "WM-COM-2026-0141", recruiterId: "WM-RCT-0003", recruitName: "Rashid Salim → solid (Driver, Dubai)", trigger: "solid", amountKes: 500, date: "2026-02-12T10:10:00+03:00", status: "approved", ref: "WM-LED-0103" },
   { id: "WM-COM-2026-0136", recruiterId: "WM-RCT-0007", recruitName: "Recruit withdrawn — duplicate ID (clawback)", trigger: "solid", amountKes: 500, date: "2026-01-25T10:00:00+03:00", status: "clawed-back", ref: "WM-PAY-2026-0028", note: "Fraud — duplicate national ID. Clawed back 10 Feb, deducted from Feb cycle." },
@@ -212,7 +212,7 @@ export const COMMISSIONS: Commission[] = [
   { id: "WM-COM-2026-0134", recruiterId: "WM-RCT-0002", recruitName: "January recurring — Faith Chebet book", trigger: "recurring", amountKes: 300, date: "2026-01-31T08:00:00+03:00", status: "paid", ref: "WM-PAY-2026-0030", payoutId: "WM-PAY-2026-0030" },
   { id: "WM-COM-2026-0133", recruiterId: "WM-RCT-0006", recruitName: "Solid — Collins Kiprop placement", trigger: "solid", amountKes: 500, date: "2026-01-28T12:00:00+03:00", status: "paid", ref: "WM-PAY-2026-0028", payoutId: "WM-PAY-2026-0028" },
   { id: "WM-COM-2026-0132", recruiterId: "WM-RCT-0004", recruitName: "Solid — Zawadi Mutua placement", trigger: "solid", amountKes: 500, date: "2026-01-22T10:00:00+03:00", status: "paid", ref: "WM-PAY-2026-0027", payoutId: "WM-PAY-2026-0027" },
-  { id: "WM-COM-2026-0131", recruiterId: "WM-RCT-0001", recruitName: "Solid — Brian Otieno placement", trigger: "solid", amountKes: 500, date: "2026-01-20T09:00:00+03:00", status: "paid", ref: "WM-PAY-2026-0027", payoutId: "WM-PAY-2026-0027" },
+  { id: "WM-COM-2026-0131", recruiterId: "WM-RCT-0001", recruitName: "Solid — Oscar Kipkania placement", trigger: "solid", amountKes: 500, date: "2026-01-20T09:00:00+03:00", status: "paid", ref: "WM-PAY-2026-0027", payoutId: "WM-PAY-2026-0027" },
 ];
 
 /* ---------------- Payout runs ---------------- */
@@ -266,7 +266,7 @@ export const PAYOUTS: Payout[] = [
     recipients: [
       { recruiterId: "WM-RCT-0005", name: "Amani Wanjiku", channel: "mpesa", detail: "M-Pesa •••• 7915", amountKes: 150 },
       { recruiterId: "WM-RCT-0002", name: "Faith Chebet", channel: "mpesa", detail: "M-Pesa •••• 8214", amountKes: 300 },
-      { recruiterId: "WM-RCT-0003", name: "Hamza Hassan", channel: "mpesa", detail: "M-Pesa •••• 2883", amountKes: 1000 },
+      { recruiterId: "WM-RCT-0003", name: "Rehema Milimo", channel: "mpesa", detail: "M-Pesa •••• 2883", amountKes: 1000 },
     ],
     commissionIds: ["WM-COM-2026-0134", "WM-COM-2026-0135"],
   },
@@ -276,7 +276,7 @@ export const PAYOUTS: Payout[] = [
     recipients: [
       { recruiterId: "WM-RCT-0006", name: "Collins Kiprop", channel: "mpesa", detail: "M-Pesa •••• 0348", amountKes: 500 },
       { recruiterId: "WM-RCT-0007", name: "Mercy Akinyi", channel: "mpesa", detail: "M-Pesa •••• 3129", amountKes: 500 },
-      { recruiterId: "WM-RCT-0001", name: "Brian Otieno", channel: "mpesa", detail: "M-Pesa •••• 4501", amountKes: 1000 },
+      { recruiterId: "WM-RCT-0001", name: "Oscar Kipkania", channel: "mpesa", detail: "M-Pesa •••• 4501", amountKes: 1000 },
     ],
     commissionIds: ["WM-COM-2026-0133", "WM-COM-2026-0136"],
   },
@@ -284,7 +284,7 @@ export const PAYOUTS: Payout[] = [
     id: "WM-PAY-2026-0027", date: "2026-01-20T14:00:00+03:00", channel: "wallet", recruiters: 6, items: 9,
     totalKes: 4800, status: "settled", ref: "WM-WAL-BATCH-117",
     recipients: [
-      { recruiterId: "WM-RCT-0001", name: "Brian Otieno", channel: "wallet", detail: "Workmo wallet", amountKes: 500 },
+      { recruiterId: "WM-RCT-0001", name: "Oscar Kipkania", channel: "wallet", detail: "Workmo wallet", amountKes: 500 },
       { recruiterId: "WM-RCT-0004", name: "Zawadi Mutua", channel: "wallet", detail: "Workmo wallet", amountKes: 500 },
       { recruiterId: "WM-RCT-0005", name: "Amani Wanjiku", channel: "wallet", detail: "Workmo wallet", amountKes: 1300 },
     ],
@@ -400,7 +400,7 @@ export interface Account {
 }
 
 export const ACCOUNTS: Account[] = [
-  { role: "super", label: "Super Admin", name: "Achieng' Kamau", email: "admin@workmo.co.ke", password: "WM-Super@2025" },
+  { role: "super", label: "Super Admin", name: "Daniel Milimo", email: "admin@workmo.co.ke", password: "WM-Super@2025" },
   { role: "recruitment", label: "Recruitment Admin", name: "Wanjiru Njoroge", email: "recruitment@workmo.co.ke", password: "WM-Recruit@2025" },
   { role: "finance", label: "Finance Admin", name: "Daniel Korir", email: "finance@workmo.co.ke", password: "WM-Finance@2025" },
   { role: "jobs", label: "Jobs Admin", name: "Kevin Ochieng", email: "jobs@workmo.co.ke", password: "WM-Jobs@2025" },

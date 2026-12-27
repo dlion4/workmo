@@ -86,7 +86,7 @@ export const walletState = {
 
 export const virtualAccount = {
   bank: "Equity Bank",
-  accountName: "Brian Otieno · WORKMO Virtual",
+  accountName: "Oscar Kipkania · WORKMO Virtual",
   accountMasked: "2201 •••• •••• 4190",
   currency: "KES",
   balanceKes: 32700,

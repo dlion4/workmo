@@ -194,7 +194,7 @@ export const journalNotesSeed: JournalNote[] = [
   { id: "jn-06", txRef: "WM-SOS-2024-0312", body: "Claim covered the Berlin hospital bill — insurance refunded WORKMO directly.", tags: ["sos", "claim"], at: "22 Nov 2024 · 13:30 EAT" },
   { id: "jn-07", txRef: "WM-TXN-2024-1418", body: "Withdrawal failed because the M-Pesa line was locked — retried after PIN reset.", tags: ["withdrawal", "failed"], at: "02 May 2024 · 12:20 EAT" },
   { id: "jn-08", txRef: "WM-APP-2024-0601-LOCAL", body: "Third and final instalment for the Kakamega cover loan.", tags: ["repayment", "final"], at: "14 Oct 2024 · 09:50 EAT" },
-  { id: "jn-09", txRef: "WM-COM-2025-0031", body: "Referral commission credited automatically on Hamza's first transaction.", tags: ["commission", "referral"], at: "08 Jan 2025 · 11:45 EAT" },
+  { id: "jn-09", txRef: "WM-COM-2025-0031", body: "Referral commission credited automatically on Rehema's first transaction.", tags: ["commission", "referral"], at: "08 Jan 2025 · 11:45 EAT" },
   { id: "jn-10", txRef: "WM-TXN-2024-1894", body: "Salary redirected to the virtual account — repayments collect from there.", tags: ["salary", "virtual"], at: "28 Dec 2024 · 18:10 EAT" },
   { id: "jn-11", txRef: "WM-TXN-2024-1188", body: "Moved KES 5,000 to the SOS fund before the January contribution.", tags: ["transfer", "sos"], at: "18 Mar 2024 · 15:50 EAT" },
   { id: "jn-12", txRef: "WM-TXN-2024-1311", body: "KPLC token purchase for the Bungoma house.", tags: ["pay", "utilities"], at: "14 Apr 2024 · 11:20 EAT" },

@@ -799,7 +799,7 @@ function CustomBuilderSection() {
         Region: r.region,
         County: ["Nairobi", "Kisumu", "Mombasa", "Nakuru", "Eldoret"][i] ?? "Nairobi",
         Sector: PLACEMENTS_BY_SECTOR[i]?.region ?? "Hospitality",
-        Recruiter: ["Brian Otieno", "Faith Chebet", "Hamza Hassan", "Amani Wanjiku", "Collins Kiprop"][i] ?? "Brian Otieno",
+        Recruiter: ["Oscar Kipkania", "Faith Chebet", "Rehema Milimo", "Amani Wanjiku", "Collins Kiprop"][i] ?? "Oscar Kipkania",
         Status: "Placed",
         Count: r.placed,
         "Solid %": `${Math.round((r.placed / r.target) * 100)}%`,

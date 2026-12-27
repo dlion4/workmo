@@ -116,7 +116,7 @@ export function AccountPage({
   );
 
   const pushAudit = (action: string, detail: string) => {
-    setAudit((current) => [{ id: `aa-${Date.now()}`, at: "just now · EAT", actor: "Brian Otieno", action, detail }, ...current]);
+    setAudit((current) => [{ id: `aa-${Date.now()}`, at: "just now · EAT", actor: "Oscar Kipkania", action, detail }, ...current]);
   };
 
   const createRequest = (request: AccountChangeRequest) => {

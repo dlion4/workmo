@@ -30,7 +30,7 @@ function stamp(): string {
 
 function log(action: string, detail: string, ref: string, tone: "blue" | "gold" | "green" | "red" = "blue") {
   dashboard.audit = [
-    { id: `AUD-NT-${String(auditCounter++).padStart(4, "0")}`, at: stamp(), actor: "Brian Otieno", action, detail, ref, tone },
+    { id: `AUD-NT-${String(auditCounter++).padStart(4, "0")}`, at: stamp(), actor: "Oscar Kipkania", action, detail, ref, tone },
     ...dashboard.audit,
   ].slice(0, 40);
 }

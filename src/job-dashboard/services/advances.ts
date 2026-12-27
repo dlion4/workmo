@@ -88,7 +88,7 @@ async function ensureSeed(): Promise<void> {
   }
 }
 
-async function appendAudit(action: string, ref: string, detail: string, actor = "Brian Otieno"): Promise<AdvanceAuditItem> {
+async function appendAudit(action: string, ref: string, detail: string, actor = "Oscar Kipkania"): Promise<AdvanceAuditItem> {
   const entry: AdvanceAuditItem = {
     id: `aa-${Date.now()}-${Math.floor(10 + Math.random() * 89)}`,
     at: formatEat(new Date()),
@@ -262,7 +262,7 @@ export async function applyForAdvance(input: {
     autoDeduct: input.autoDeduct,
     schedule: quote.schedule.map((row) => ({ ...row, status: "scheduled" })),
     repayments: [],
-    audit: [{ at: now, actor: "Brian Otieno", text: `Submitted ${product.name} (KES ${quote.amountKes.toLocaleString("en-KE")}) → ${input.channel}. PIN & 2FA verified.` }],
+    audit: [{ at: now, actor: "Oscar Kipkania", text: `Submitted ${product.name} (KES ${quote.amountKes.toLocaleString("en-KE")}) → ${input.channel}. PIN & 2FA verified.` }],
   };
 
   try {
@@ -355,7 +355,7 @@ export async function repayAdvance(input: {
     ],
     audit: [
       ...current.audit,
-      { at, actor: "Brian Otieno", text: `Repayment KES ${input.amountKes.toLocaleString("en-KE")} via ${input.channel} (${txRef}). Balance KES ${nextBalance.toLocaleString("en-KE")}.` },
+      { at, actor: "Oscar Kipkania", text: `Repayment KES ${input.amountKes.toLocaleString("en-KE")} via ${input.channel} (${txRef}). Balance KES ${nextBalance.toLocaleString("en-KE")}.` },
     ],
   };
 
@@ -416,7 +416,7 @@ export async function restructureAdvance(input: {
     schedule: newSchedule,
     audit: [
       ...current.audit,
-      { at, actor: "Brian Otieno", text: `Restructured (${rstRef}) to ${input.newTermMonths}mo × KES ${newInstalment.toLocaleString("en-KE")}. Reason: ${input.reason.trim()}` },
+      { at, actor: "Oscar Kipkania", text: `Restructured (${rstRef}) to ${input.newTermMonths}mo × KES ${newInstalment.toLocaleString("en-KE")}. Reason: ${input.reason.trim()}` },
     ],
   };
 
@@ -482,7 +482,7 @@ export async function transitionAdvanceStatus(input: {
       status: "cancelled",
       balanceKes: 0,
       nextDue: `Cancelled ${at.split(" · ")[0]}`,
-      audit: [...current.audit, { at, actor: "Brian Otieno", text: `Application cancelled. Reason: ${reason}` }],
+      audit: [...current.audit, { at, actor: "Oscar Kipkania", text: `Application cancelled. Reason: ${reason}` }],
     };
     actionLabel = "Advance cancelled";
     detail = `Cancelled before disbursement. Reason: ${reason}`;

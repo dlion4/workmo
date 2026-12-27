@@ -60,22 +60,22 @@ export const VAULT_DOCS: VaultDoc[] = [
   {
     id: "WM-DOC-2026-0412-02", name: "Police clearance (DCI)", kind: "clearance", source: "worker", status: "verifying", ...A412,
     issuedAt: "2026-11-24T11:00:00+03:00", expiry: "2027-05-24T11:00:00+03:00", sizeKb: 412, pages: 1,
-    versions: [{ id: "V-1", v: 1, at: "2026-11-24T11:04:00+03:00", by: "Brian Otieno", sizeKb: 412, note: "Original scan from DCI Nairobi" }],
+    versions: [{ id: "V-1", v: 1, at: "2026-11-24T11:04:00+03:00", by: "Oscar Kipkania", sizeKb: 412, note: "Original scan from DCI Nairobi" }],
     audit: [
-      { id: "AU-3", at: "2026-11-24T11:04:00+03:00", actor: "Brian Otieno", event: "Uploaded v1" },
+      { id: "AU-3", at: "2026-11-24T11:04:00+03:00", actor: "Oscar Kipkania", event: "Uploaded v1" },
       { id: "AU-4", at: "2026-11-24T11:30:00+03:00", actor: "Verification queue", event: "Queued for verification" },
     ],
     previewNote: "1-page PDF · 412 KB · awaiting verification against the DCI register.",
     ocrFields: [
       { label: "Certificate no.", value: "DCI/GC/2026/88412", confidence: 0.97 },
       { label: "Issued", value: "24 Nov 2026", confidence: 0.99 },
-      { label: "Name", value: "Brian Otieno Omondi", confidence: 0.96 },
+      { label: "Name", value: "Oscar Kipkania Omondi", confidence: 0.96 },
     ],
   },
   {
     id: "WM-DOC-2026-0412-03", name: "Offer letter — Gulf Star Security", kind: "offer-letter", source: "workmo", status: "missing", ...A412,
     procuredBy: "Jobs desk · Mombasa hub", expiry: "2027-01-15T17:00:00+03:00", needsSignature: true, versions: [],
-    audit: [{ id: "AU-5", at: "2026-11-26T15:40:00+03:00", actor: "Hamza Hassan", event: "Offer letter received from employer and filed" }],
+    audit: [{ id: "AU-5", at: "2026-11-26T15:40:00+03:00", actor: "Rehema Milimo", event: "Offer letter received from employer and filed" }],
     previewNote: "3-page PDF from the employer. Review the salary, hours and housing clauses, then e-sign.",
     ocrFields: [
       { label: "Monthly salary", value: "SAR 2,800", confidence: 0.98 },
@@ -105,13 +105,13 @@ export const VAULT_DOCS: VaultDoc[] = [
     id: "WM-DOC-2026-0000-01", name: "Passport (bio page)", kind: "passport", source: "worker", status: "verified",
     issuedAt: "2021-02-02T10:00:00+03:00", expiry: "2031-02-01T10:00:00+03:00", sizeKb: 780, pages: 1,
     versions: [
-      { id: "V-1", v: 1, at: "2026-11-21T10:00:00+03:00", by: "Brian Otieno", sizeKb: 640, note: "First upload" },
-      { id: "V-2", v: 2, at: "2027-01-08T09:12:00+03:00", by: "Brian Otieno", sizeKb: 780, note: "Rescanned all four corners visible" },
+      { id: "V-1", v: 1, at: "2026-11-21T10:00:00+03:00", by: "Oscar Kipkania", sizeKb: 640, note: "First upload" },
+      { id: "V-2", v: 2, at: "2027-01-08T09:12:00+03:00", by: "Oscar Kipkania", sizeKb: 780, note: "Rescanned all four corners visible" },
     ],
     audit: [
-      { id: "AU-9", at: "2026-11-21T10:00:00+03:00", actor: "Brian Otieno", event: "Uploaded v1" },
+      { id: "AU-9", at: "2026-11-21T10:00:00+03:00", actor: "Oscar Kipkania", event: "Uploaded v1" },
       { id: "AU-10", at: "2026-11-21T14:22:00+03:00", actor: "Grace Njeri", event: "Verified against the passport register" },
-      { id: "AU-11", at: "2027-01-08T09:12:00+03:00", actor: "Brian Otieno", event: "Replaced with v2 (higher resolution)" },
+      { id: "AU-11", at: "2027-01-08T09:12:00+03:00", actor: "Oscar Kipkania", event: "Replaced with v2 (higher resolution)" },
     ],
     previewNote: "1-page JPG · 780 KB · bio page, all four corners visible and glare-free.",
     ocrFields: [
@@ -124,20 +124,20 @@ export const VAULT_DOCS: VaultDoc[] = [
   {
     id: "WM-DOC-2026-0000-02", name: "KRA PIN certificate", kind: "id", source: "worker", status: "verified",
     issuedAt: "2022-04-14T10:00:00+03:00", sizeKb: 210, pages: 1,
-    versions: [{ id: "V-1", v: 1, at: "2026-11-22T09:00:00+03:00", by: "Brian Otieno", sizeKb: 210, note: "iTax download" }],
+    versions: [{ id: "V-1", v: 1, at: "2026-11-22T09:00:00+03:00", by: "Oscar Kipkania", sizeKb: 210, note: "iTax download" }],
     audit: [
-      { id: "AU-12", at: "2026-11-22T09:00:00+03:00", actor: "Brian Otieno", event: "Uploaded v1" },
+      { id: "AU-12", at: "2026-11-22T09:00:00+03:00", actor: "Oscar Kipkania", event: "Uploaded v1" },
       { id: "AU-13", at: "2026-11-22T16:40:00+03:00", actor: "Verification queue", event: "Verified against iTax" },
     ],
     previewNote: "1-page PDF · 210 KB · PIN matches the name on your national ID.",
-    ocrFields: [{ label: "KRA PIN", value: "A012345678Z", confidence: 0.99 }, { label: "Name", value: "Brian Otieno Omondi", confidence: 0.97 }],
+    ocrFields: [{ label: "KRA PIN", value: "A012345678Z", confidence: 0.99 }, { label: "Name", value: "Oscar Kipkania Omondi", confidence: 0.97 }],
   },
   {
     id: "WM-DOC-2026-0000-03", name: "Certificate of good conduct (2025)", kind: "clearance", source: "worker", status: "expired",
     issuedAt: "2025-11-02T10:00:00+03:00", expiry: "2026-05-02T10:00:00+03:00", sizeKb: 395, pages: 1,
-    versions: [{ id: "V-1", v: 1, at: "2026-02-26T12:00:00+03:00", by: "Brian Otieno", sizeKb: 395, note: "2025 DCI certificate" }],
+    versions: [{ id: "V-1", v: 1, at: "2026-02-26T12:00:00+03:00", by: "Oscar Kipkania", sizeKb: 395, note: "2025 DCI certificate" }],
     audit: [
-      { id: "AU-14", at: "2026-02-26T12:00:00+03:00", actor: "Brian Otieno", event: "Uploaded v1" },
+      { id: "AU-14", at: "2026-02-26T12:00:00+03:00", actor: "Oscar Kipkania", event: "Uploaded v1" },
       { id: "AU-15", at: "2026-05-03T00:05:00+03:00", actor: "System", event: "Marked expired (validity 6 months)" },
     ],
     previewNote: "Expired 2 May 2026 — replaces the current police clearance requirement until renewed.",
@@ -145,12 +145,12 @@ export const VAULT_DOCS: VaultDoc[] = [
   {
     id: "WM-DOC-2026-0000-04", name: "Next-of-kin consent form", kind: "other", source: "worker", status: "signed",
     sizeKb: 148, pages: 2,
-    versions: [{ id: "V-1", v: 1, at: "2026-11-23T10:00:00+03:00", by: "Brian Otieno", sizeKb: 148, note: "Signed digitally" }],
+    versions: [{ id: "V-1", v: 1, at: "2026-11-23T10:00:00+03:00", by: "Oscar Kipkania", sizeKb: 148, note: "Signed digitally" }],
     audit: [
-      { id: "AU-16", at: "2026-11-23T10:00:00+03:00", actor: "Brian Otieno", event: "Signed with e-sign (drawn)" },
+      { id: "AU-16", at: "2026-11-23T10:00:00+03:00", actor: "Oscar Kipkania", event: "Signed with e-sign (drawn)" },
       { id: "AU-17", at: "2026-11-23T10:01:00+03:00", actor: "System", event: "Signature hash recorded" },
     ],
-    signature: { signer: "Brian Otieno", signerId: "WM-MBR-00123", signedAt: "2026-11-23T10:00:00+03:00", hash: "sha256:4f1c9ab27e0d8c11223344556677889a", method: "drawn", ip: "197.248.x.x (Nairobi)" },
+    signature: { signer: "Oscar Kipkania", signerId: "WM-MBR-00123", signedAt: "2026-11-23T10:00:00+03:00", hash: "sha256:4f1c9ab27e0d8c11223344556677889a", method: "drawn", ip: "197.248.x.x (Nairobi)" },
     previewNote: "2-page PDF · 148 KB · signed by you, countersigned copy in the vault.",
   },
   {
@@ -169,7 +169,7 @@ export const VAULT_DOCS: VaultDoc[] = [
   {
     id: "WM-DOC-2026-0019-01", name: "English test result (IELTS Academic)", kind: "certificate", source: "worker", status: "verified",
     issuedAt: "2026-08-19T10:00:00+03:00", expiry: "2028-08-19T10:00:00+03:00", sizeKb: 320, pages: 1,
-    versions: [{ id: "V-1", v: 1, at: "2026-09-02T10:00:00+03:00", by: "Brian Otieno", sizeKb: 320, note: "British Council e-TRF" }],
+    versions: [{ id: "V-1", v: 1, at: "2026-09-02T10:00:00+03:00", by: "Oscar Kipkania", sizeKb: 320, note: "British Council e-TRF" }],
     audit: [{ id: "AU-20", at: "2026-09-02T11:00:00+03:00", actor: "Verification queue", event: "Verified against the British Council TRF number" }],
     previewNote: "1-page PDF · 320 KB · overall band 6.0 (reading 6.5, speaking 6.0).",
     ocrFields: [{ label: "Overall band", value: "6.0", confidence: 0.98 }, { label: "TRF no.", value: "26KE0041288OMO001A", confidence: 0.96 }],
@@ -177,7 +177,7 @@ export const VAULT_DOCS: VaultDoc[] = [
   {
     id: "WM-DOC-2026-0019-02", name: "Training certificate — construction safety", kind: "certificate", source: "worker", status: "verified",
     issuedAt: "2026-06-21T16:00:00+03:00", sizeKb: 190, pages: 1,
-    versions: [{ id: "V-1", v: 1, at: "2026-06-22T09:00:00+03:00", by: "Brian Otieno", sizeKb: 190, note: "WORKMO Mombasa hub certificate" }],
+    versions: [{ id: "V-1", v: 1, at: "2026-06-22T09:00:00+03:00", by: "Oscar Kipkania", sizeKb: 190, note: "WORKMO Mombasa hub certificate" }],
     audit: [{ id: "AU-21", at: "2026-06-22T09:20:00+03:00", actor: "Training desk", event: "Certificate matched to attendance record" }],
     previewNote: "1-page PDF · 190 KB · Construction site safety, 5 days, Mombasa hub.",
   },

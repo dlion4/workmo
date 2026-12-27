@@ -88,7 +88,7 @@ export function ApplyWizard({
       referenceTwo: "Mercy Wanjiru",
       referenceTwoPhone: "+254 733 240 176",
       disbursementMethod: "bank",
-      accountName: "Brian Otieno",
+      accountName: "Oscar Kipkania",
       accountNumber: "4412098765",
       bank: "Equity Bank",
       consent: false,
@@ -111,7 +111,7 @@ export function ApplyWizard({
       referenceTwo: "Mercy Wanjiru",
       referenceTwoPhone: "+254 733 240 176",
       disbursementMethod: "bank",
-      accountName: "Brian Otieno",
+      accountName: "Oscar Kipkania",
       accountNumber: "4412098765",
       bank: "Equity Bank",
       consent: false,
@@ -391,7 +391,7 @@ export function ApplyWizard({
               <div className="wm-card p-3" style={{ background: "var(--surface-2)" }}>
                 <div className="wm-label">Profile confirmed</div>
                 <div style={{ fontSize: "0.8125rem" }}>
-                  Brian Otieno · National ID 2947••••81 · +254 712 345 678 · Bungoma
+                  Oscar Kipkania · National ID 2947••••81 · +254 712 345 678 · Bungoma
                 </div>
                 <Link href="/app/account" className="wm-btn wm-btn--ghost wm-btn--sm px-0">
                   Update in account

@@ -112,8 +112,8 @@ export type AccountAudit = { id: string; at: string; actor: string; action: stri
 
 export const workerProfile: WorkerProfile = {
   id: "WM-2024-0081",
-  legalName: "Brian Otieno",
-  preferredName: "Brian",
+  legalName: "Oscar Kipkania",
+  preferredName: "Oscar",
   dateOfBirth: "1997-08-14",
   gender: "Male",
   nationalIdMasked: "2947••••81",
@@ -139,7 +139,7 @@ export const moneyRouting: MoneyRouting = {
   bankAccountMasked: "•••• •••• 4412",
   bankBranch: "Bungoma Branch · 068",
   virtualBank: "Equity Bank · WORKMO Virtual Account",
-  virtualAccountName: "Brian Otieno · WORKMO",
+  virtualAccountName: "Oscar Kipkania · WORKMO",
   virtualAccountMasked: "2201 •••• •••• 4190",
   currency: "KES",
   defaultRepayment: "M-Pesa",
@@ -202,40 +202,40 @@ export const financeSummary = {
 
 export const accountChangeRequests: AccountChangeRequest[] = [
   {
-    id: "cr-01", ref: "WM-ACC-2025-0188", type: "mobile", label: "M-Pesa / mobile number", currentMasked: "+254 7•• ••• •78", requestedMasked: "+254 7•• ••• •62", reason: "Safaricom SIM replacement after the old phone was stolen in Riyadh.", status: "under-review", submittedAt: "31 Jan 2025 · 10:15 EAT", updatedAt: "02 Feb 2025 · 09:30 EAT", sla: "Due 03 Feb 2025 · 10:15 EAT", adminNote: "Current number stays active. Proof of SIM replacement received; compliance review in progress.", timeline: [{ at: "31 Jan 2025 · 10:15 EAT", actor: "Brian Otieno", text: "Request submitted; current number retained for collection." }, { at: "31 Jan 2025 · 13:40 EAT", actor: "Admin · Onboarding", text: "National ID and SIM replacement receipt matched." }, { at: "02 Feb 2025 · 09:30 EAT", actor: "Admin · Finance", text: "Checking existing M-Pesa repayment mandates." }],
+    id: "cr-01", ref: "WM-ACC-2025-0188", type: "mobile", label: "M-Pesa / mobile number", currentMasked: "+254 7•• ••• •78", requestedMasked: "+254 7•• ••• •62", reason: "Safaricom SIM replacement after the old phone was stolen in Riyadh.", status: "under-review", submittedAt: "31 Jan 2025 · 10:15 EAT", updatedAt: "02 Feb 2025 · 09:30 EAT", sla: "Due 03 Feb 2025 · 10:15 EAT", adminNote: "Current number stays active. Proof of SIM replacement received; compliance review in progress.", timeline: [{ at: "31 Jan 2025 · 10:15 EAT", actor: "Oscar Kipkania", text: "Request submitted; current number retained for collection." }, { at: "31 Jan 2025 · 13:40 EAT", actor: "Admin · Onboarding", text: "National ID and SIM replacement receipt matched." }, { at: "02 Feb 2025 · 09:30 EAT", actor: "Admin · Finance", text: "Checking existing M-Pesa repayment mandates." }],
   },
   {
-    id: "cr-02", ref: "WM-ACC-2025-0171", type: "bank", label: "Bank account (EFT)", currentMasked: "Equity Bank · •••• 4412", requestedMasked: "KCB · •••• 9071", reason: "My salary will now be paid to KCB Bungoma Branch.", status: "submitted", submittedAt: "30 Jan 2025 · 15:25 EAT", updatedAt: "30 Jan 2025 · 15:25 EAT", sla: "Due 03 Feb 2025 · 15:25 EAT", adminNote: "Awaiting admin review. Equity Bank remains the active disbursement account.", timeline: [{ at: "30 Jan 2025 · 15:25 EAT", actor: "Brian Otieno", text: "Request submitted with bank letter attached." }],
+    id: "cr-02", ref: "WM-ACC-2025-0171", type: "bank", label: "Bank account (EFT)", currentMasked: "Equity Bank · •••• 4412", requestedMasked: "KCB · •••• 9071", reason: "My salary will now be paid to KCB Bungoma Branch.", status: "submitted", submittedAt: "30 Jan 2025 · 15:25 EAT", updatedAt: "30 Jan 2025 · 15:25 EAT", sla: "Due 03 Feb 2025 · 15:25 EAT", adminNote: "Awaiting admin review. Equity Bank remains the active disbursement account.", timeline: [{ at: "30 Jan 2025 · 15:25 EAT", actor: "Oscar Kipkania", text: "Request submitted with bank letter attached." }],
   },
   {
-    id: "cr-03", ref: "WM-ACC-2025-0142", type: "wallet-pin", label: "Wallet PIN", currentMasked: "••••", requestedMasked: "New PIN · not stored", reason: "Possible shoulder-surfing during a cash withdrawal.", status: "under-review", submittedAt: "24 Jan 2025 · 08:15 EAT", updatedAt: "24 Jan 2025 · 11:00 EAT", sla: "Due 25 Jan 2025 · 08:15 EAT", adminNote: "4-eyes co-sign required. Risk team reviewing the withdrawal log.", timeline: [{ at: "24 Jan 2025 · 08:15 EAT", actor: "Brian Otieno", text: "PIN change submitted with OTP verified." }, { at: "24 Jan 2025 · 11:00 EAT", actor: "Admin · Finance", text: "Second reviewer assigned for co-sign." }],
+    id: "cr-03", ref: "WM-ACC-2025-0142", type: "wallet-pin", label: "Wallet PIN", currentMasked: "••••", requestedMasked: "New PIN · not stored", reason: "Possible shoulder-surfing during a cash withdrawal.", status: "under-review", submittedAt: "24 Jan 2025 · 08:15 EAT", updatedAt: "24 Jan 2025 · 11:00 EAT", sla: "Due 25 Jan 2025 · 08:15 EAT", adminNote: "4-eyes co-sign required. Risk team reviewing the withdrawal log.", timeline: [{ at: "24 Jan 2025 · 08:15 EAT", actor: "Oscar Kipkania", text: "PIN change submitted with OTP verified." }, { at: "24 Jan 2025 · 11:00 EAT", actor: "Admin · Finance", text: "Second reviewer assigned for co-sign." }],
   },
   {
-    id: "cr-04", ref: "WM-ACC-2024-1281", type: "mobile", label: "M-Pesa / mobile number", currentMasked: "+254 7•• ••• •90", requestedMasked: "+254 7•• ••• •78", reason: "Returned to my original number after travel.", status: "approved", submittedAt: "14 Dec 2024 · 09:02 EAT", updatedAt: "15 Dec 2024 · 13:40 EAT", sla: "Met 15 Dec 2024 · 13:40 EAT", adminNote: "OTP and Safaricom name match passed. New number active from 16 Dec 2024.", timeline: [{ at: "14 Dec 2024 · 09:02 EAT", actor: "Brian Otieno", text: "Request submitted." }, { at: "15 Dec 2024 · 13:40 EAT", actor: "Admin · Finance", text: "Approved after 4-eyes check." }],
+    id: "cr-04", ref: "WM-ACC-2024-1281", type: "mobile", label: "M-Pesa / mobile number", currentMasked: "+254 7•• ••• •90", requestedMasked: "+254 7•• ••• •78", reason: "Returned to my original number after travel.", status: "approved", submittedAt: "14 Dec 2024 · 09:02 EAT", updatedAt: "15 Dec 2024 · 13:40 EAT", sla: "Met 15 Dec 2024 · 13:40 EAT", adminNote: "OTP and Safaricom name match passed. New number active from 16 Dec 2024.", timeline: [{ at: "14 Dec 2024 · 09:02 EAT", actor: "Oscar Kipkania", text: "Request submitted." }, { at: "15 Dec 2024 · 13:40 EAT", actor: "Admin · Finance", text: "Approved after 4-eyes check." }],
   },
   {
-    id: "cr-05", ref: "WM-ACC-2024-1204", type: "bank", label: "Bank account (EFT)", currentMasked: "KCB · •••• 2138", requestedMasked: "Equity Bank · •••• 4412", reason: "Equity is the active salary account for my new employer.", status: "approved", submittedAt: "02 Dec 2024 · 12:44 EAT", updatedAt: "04 Dec 2024 · 08:32 EAT", sla: "Met 04 Dec 2024 · 08:32 EAT", adminNote: "Name matched Brian Otieno on ID. Equity set as payout; old KCB stays for history only.", timeline: [{ at: "02 Dec 2024 · 12:44 EAT", actor: "Brian Otieno", text: "Request submitted." }, { at: "04 Dec 2024 · 08:32 EAT", actor: "Admin · Finance", text: "Approved after bank statement check." }],
+    id: "cr-05", ref: "WM-ACC-2024-1204", type: "bank", label: "Bank account (EFT)", currentMasked: "KCB · •••• 2138", requestedMasked: "Equity Bank · •••• 4412", reason: "Equity is the active salary account for my new employer.", status: "approved", submittedAt: "02 Dec 2024 · 12:44 EAT", updatedAt: "04 Dec 2024 · 08:32 EAT", sla: "Met 04 Dec 2024 · 08:32 EAT", adminNote: "Name matched Oscar Kipkania on ID. Equity set as payout; old KCB stays for history only.", timeline: [{ at: "02 Dec 2024 · 12:44 EAT", actor: "Oscar Kipkania", text: "Request submitted." }, { at: "04 Dec 2024 · 08:32 EAT", actor: "Admin · Finance", text: "Approved after bank statement check." }],
   },
   {
-    id: "cr-06", ref: "WM-ACC-2024-1170", type: "wallet-pin", label: "Wallet PIN", currentMasked: "••••", requestedMasked: "New PIN · not stored", reason: "Routine security reset after device replacement.", status: "approved", submittedAt: "21 Nov 2024 · 10:20 EAT", updatedAt: "21 Nov 2024 · 14:10 EAT", sla: "Met 21 Nov 2024 · 14:10 EAT", adminNote: "OTP passed; finance admin co-sign completed.", timeline: [{ at: "21 Nov 2024 · 10:20 EAT", actor: "Brian Otieno", text: "PIN reset requested." }, { at: "21 Nov 2024 · 14:10 EAT", actor: "Admin · Finance", text: "4-eyes co-sign complete; new PIN active." }],
+    id: "cr-06", ref: "WM-ACC-2024-1170", type: "wallet-pin", label: "Wallet PIN", currentMasked: "••••", requestedMasked: "New PIN · not stored", reason: "Routine security reset after device replacement.", status: "approved", submittedAt: "21 Nov 2024 · 10:20 EAT", updatedAt: "21 Nov 2024 · 14:10 EAT", sla: "Met 21 Nov 2024 · 14:10 EAT", adminNote: "OTP passed; finance admin co-sign completed.", timeline: [{ at: "21 Nov 2024 · 10:20 EAT", actor: "Oscar Kipkania", text: "PIN reset requested." }, { at: "21 Nov 2024 · 14:10 EAT", actor: "Admin · Finance", text: "4-eyes co-sign complete; new PIN active." }],
   },
   {
-    id: "cr-07", ref: "WM-ACC-2024-1102", type: "bank", label: "Bank account (EFT)", currentMasked: "Equity Bank · •••• 4412", requestedMasked: "Co-operative Bank · •••• 3320", reason: "Wanted to use my SACCO-linked account.", status: "rejected", submittedAt: "02 Nov 2024 · 16:45 EAT", updatedAt: "04 Nov 2024 · 11:12 EAT", sla: "Met 04 Nov 2024 · 11:12 EAT", adminNote: "Account name did not match the ID. Submit a bank letter with the matching legal name.", timeline: [{ at: "02 Nov 2024 · 16:45 EAT", actor: "Brian Otieno", text: "Request submitted." }, { at: "04 Nov 2024 · 11:12 EAT", actor: "Admin · Finance", text: "Rejected — account holder mismatch." }],
+    id: "cr-07", ref: "WM-ACC-2024-1102", type: "bank", label: "Bank account (EFT)", currentMasked: "Equity Bank · •••• 4412", requestedMasked: "Co-operative Bank · •••• 3320", reason: "Wanted to use my SACCO-linked account.", status: "rejected", submittedAt: "02 Nov 2024 · 16:45 EAT", updatedAt: "04 Nov 2024 · 11:12 EAT", sla: "Met 04 Nov 2024 · 11:12 EAT", adminNote: "Account name did not match the ID. Submit a bank letter with the matching legal name.", timeline: [{ at: "02 Nov 2024 · 16:45 EAT", actor: "Oscar Kipkania", text: "Request submitted." }, { at: "04 Nov 2024 · 11:12 EAT", actor: "Admin · Finance", text: "Rejected — account holder mismatch." }],
   },
   {
-    id: "cr-08", ref: "WM-ACC-2024-1015", type: "mobile", label: "M-Pesa / mobile number", currentMasked: "+254 7•• ••• •11", requestedMasked: "+254 7•• ••• •90", reason: "Changed network from Airtel to Safaricom.", status: "approved", submittedAt: "15 Oct 2024 · 09:08 EAT", updatedAt: "16 Oct 2024 · 16:20 EAT", sla: "Met 16 Oct 2024 · 16:20 EAT", adminNote: "Safaricom registered name and national ID matched.", timeline: [{ at: "15 Oct 2024 · 09:08 EAT", actor: "Brian Otieno", text: "Request submitted." }, { at: "16 Oct 2024 · 16:20 EAT", actor: "Admin · Finance", text: "Approved after OTP and line ownership check." }],
+    id: "cr-08", ref: "WM-ACC-2024-1015", type: "mobile", label: "M-Pesa / mobile number", currentMasked: "+254 7•• ••• •11", requestedMasked: "+254 7•• ••• •90", reason: "Changed network from Airtel to Safaricom.", status: "approved", submittedAt: "15 Oct 2024 · 09:08 EAT", updatedAt: "16 Oct 2024 · 16:20 EAT", sla: "Met 16 Oct 2024 · 16:20 EAT", adminNote: "Safaricom registered name and national ID matched.", timeline: [{ at: "15 Oct 2024 · 09:08 EAT", actor: "Oscar Kipkania", text: "Request submitted." }, { at: "16 Oct 2024 · 16:20 EAT", actor: "Admin · Finance", text: "Approved after OTP and line ownership check." }],
   },
   {
-    id: "cr-09", ref: "WM-ACC-2024-0920", type: "wallet-pin", label: "Wallet PIN", currentMasked: "••••", requestedMasked: "New PIN · not stored", reason: "Forgot the PIN after an extended period away.", status: "rejected", submittedAt: "20 Sep 2024 · 09:30 EAT", updatedAt: "20 Sep 2024 · 10:10 EAT", sla: "Met 20 Sep 2024 · 10:10 EAT", adminNote: "OTP was not completed within 30 minutes. Re-submit when you have your registered phone.", timeline: [{ at: "20 Sep 2024 · 09:30 EAT", actor: "Brian Otieno", text: "Request opened." }, { at: "20 Sep 2024 · 10:10 EAT", actor: "Admin · Finance", text: "Rejected — OTP expired." }],
+    id: "cr-09", ref: "WM-ACC-2024-0920", type: "wallet-pin", label: "Wallet PIN", currentMasked: "••••", requestedMasked: "New PIN · not stored", reason: "Forgot the PIN after an extended period away.", status: "rejected", submittedAt: "20 Sep 2024 · 09:30 EAT", updatedAt: "20 Sep 2024 · 10:10 EAT", sla: "Met 20 Sep 2024 · 10:10 EAT", adminNote: "OTP was not completed within 30 minutes. Re-submit when you have your registered phone.", timeline: [{ at: "20 Sep 2024 · 09:30 EAT", actor: "Oscar Kipkania", text: "Request opened." }, { at: "20 Sep 2024 · 10:10 EAT", actor: "Admin · Finance", text: "Rejected — OTP expired." }],
   },
   {
-    id: "cr-10", ref: "WM-ACC-2024-0813", type: "bank", label: "Bank account (EFT)", currentMasked: "Equity Bank · •••• 2209", requestedMasked: "Equity Bank · •••• 4412", reason: "Consolidating salary and repayment collections.", status: "approved", submittedAt: "13 Aug 2024 · 14:05 EAT", updatedAt: "15 Aug 2024 · 09:45 EAT", sla: "Met 15 Aug 2024 · 09:45 EAT", adminNote: "Verified account owner. New payout route active; all collections re-mandated.", timeline: [{ at: "13 Aug 2024 · 14:05 EAT", actor: "Brian Otieno", text: "Request submitted." }, { at: "15 Aug 2024 · 09:45 EAT", actor: "Admin · Finance", text: "Approved and mandates refreshed." }],
+    id: "cr-10", ref: "WM-ACC-2024-0813", type: "bank", label: "Bank account (EFT)", currentMasked: "Equity Bank · •••• 2209", requestedMasked: "Equity Bank · •••• 4412", reason: "Consolidating salary and repayment collections.", status: "approved", submittedAt: "13 Aug 2024 · 14:05 EAT", updatedAt: "15 Aug 2024 · 09:45 EAT", sla: "Met 15 Aug 2024 · 09:45 EAT", adminNote: "Verified account owner. New payout route active; all collections re-mandated.", timeline: [{ at: "13 Aug 2024 · 14:05 EAT", actor: "Oscar Kipkania", text: "Request submitted." }, { at: "15 Aug 2024 · 09:45 EAT", actor: "Admin · Finance", text: "Approved and mandates refreshed." }],
   },
   {
-    id: "cr-11", ref: "WM-ACC-2024-0721", type: "mobile", label: "M-Pesa / mobile number", currentMasked: "+254 7•• ••• •04", requestedMasked: "+254 7•• ••• •11", reason: "SIM swap after phone damage in Nakuru.", status: "cancelled", submittedAt: "21 Jul 2024 · 12:15 EAT", updatedAt: "21 Jul 2024 · 14:03 EAT", sla: "Cancelled 21 Jul 2024", adminNote: "Cancelled by worker after recovering the original SIM.", timeline: [{ at: "21 Jul 2024 · 12:15 EAT", actor: "Brian Otieno", text: "Request submitted." }, { at: "21 Jul 2024 · 14:03 EAT", actor: "Brian Otieno", text: "Cancelled — original SIM recovered." }],
+    id: "cr-11", ref: "WM-ACC-2024-0721", type: "mobile", label: "M-Pesa / mobile number", currentMasked: "+254 7•• ••• •04", requestedMasked: "+254 7•• ••• •11", reason: "SIM swap after phone damage in Nakuru.", status: "cancelled", submittedAt: "21 Jul 2024 · 12:15 EAT", updatedAt: "21 Jul 2024 · 14:03 EAT", sla: "Cancelled 21 Jul 2024", adminNote: "Cancelled by worker after recovering the original SIM.", timeline: [{ at: "21 Jul 2024 · 12:15 EAT", actor: "Oscar Kipkania", text: "Request submitted." }, { at: "21 Jul 2024 · 14:03 EAT", actor: "Oscar Kipkania", text: "Cancelled — original SIM recovered." }],
   },
   {
-    id: "cr-12", ref: "WM-ACC-2024-0605", type: "bank", label: "Bank account (EFT)", currentMasked: "KCB · •••• 9071", requestedMasked: "Equity Bank · •••• 2209", reason: "Opened a new account for work deposits in Nairobi.", status: "approved", submittedAt: "05 Jun 2024 · 10:30 EAT", updatedAt: "07 Jun 2024 · 15:02 EAT", sla: "Met 07 Jun 2024 · 15:02 EAT", adminNote: "Branch confirmation received. Approved by two finance admins.", timeline: [{ at: "05 Jun 2024 · 10:30 EAT", actor: "Brian Otieno", text: "Request submitted." }, { at: "07 Jun 2024 · 15:02 EAT", actor: "Admin · Finance", text: "4-eyes co-sign complete." }],
+    id: "cr-12", ref: "WM-ACC-2024-0605", type: "bank", label: "Bank account (EFT)", currentMasked: "KCB · •••• 9071", requestedMasked: "Equity Bank · •••• 2209", reason: "Opened a new account for work deposits in Nairobi.", status: "approved", submittedAt: "05 Jun 2024 · 10:30 EAT", updatedAt: "07 Jun 2024 · 15:02 EAT", sla: "Met 07 Jun 2024 · 15:02 EAT", adminNote: "Branch confirmation received. Approved by two finance admins.", timeline: [{ at: "05 Jun 2024 · 10:30 EAT", actor: "Oscar Kipkania", text: "Request submitted." }, { at: "07 Jun 2024 · 15:02 EAT", actor: "Admin · Finance", text: "4-eyes co-sign complete." }],
   },
 ];
 
@@ -250,7 +250,7 @@ export const recruiterAttribution: RecruiterAttribution = {
   firstPlacementStatus: "paid",
   recurringFeeKes: 50,
   recurringStatus: "active",
-  note: "Faith introduced Brian to WORKMO at the Bungoma Town Centre desk. Referral attribution is read-only; only admins can correct it.",
+  note: "Faith introduced Oscar to WORKMO at the Bungoma Town Centre desk. Referral attribution is read-only; only admins can correct it.",
   history: [
     { id: "ra-01", at: "22 Jun 2024 · 09:15 EAT", event: "Recruited by Faith Chebet", status: "verified", amountKes: 0 },
     { id: "ra-02", at: "28 Jun 2024 · 10:00 EAT", event: "Profile onboarding completed", status: "active", amountKes: 0 },
@@ -266,17 +266,17 @@ export const recruiterAttribution: RecruiterAttribution = {
 };
 
 export const accountAudit: AccountAudit[] = [
-  { id: "aa-01", at: "02 Feb 2025 · 19:04 EAT", actor: "Brian Otieno", action: "Identity verified", detail: "National ID and selfie match passed." },
-  { id: "aa-02", at: "31 Jan 2025 · 10:15 EAT", actor: "Brian Otieno", action: "Mobile route change requested", detail: "WM-ACC-2025-0188 · old M-Pesa stays active." },
-  { id: "aa-03", at: "30 Jan 2025 · 15:25 EAT", actor: "Brian Otieno", action: "Bank route change requested", detail: "WM-ACC-2025-0171 · KCB ••••9071." },
-  { id: "aa-04", at: "24 Jan 2025 · 08:15 EAT", actor: "Brian Otieno", action: "Wallet PIN change requested", detail: "WM-ACC-2025-0142 · 4-eyes co-sign pending." },
+  { id: "aa-01", at: "02 Feb 2025 · 19:04 EAT", actor: "Oscar Kipkania", action: "Identity verified", detail: "National ID and selfie match passed." },
+  { id: "aa-02", at: "31 Jan 2025 · 10:15 EAT", actor: "Oscar Kipkania", action: "Mobile route change requested", detail: "WM-ACC-2025-0188 · old M-Pesa stays active." },
+  { id: "aa-03", at: "30 Jan 2025 · 15:25 EAT", actor: "Oscar Kipkania", action: "Bank route change requested", detail: "WM-ACC-2025-0171 · KCB ••••9071." },
+  { id: "aa-04", at: "24 Jan 2025 · 08:15 EAT", actor: "Oscar Kipkania", action: "Wallet PIN change requested", detail: "WM-ACC-2025-0142 · 4-eyes co-sign pending." },
   { id: "aa-05", at: "24 Jan 2025 · 08:12 EAT", actor: "WORKMO", action: "Unknown login blocked", detail: "Dubai · unknown Android · password attempt failed." },
-  { id: "aa-06", at: "14 Dec 2024 · 09:02 EAT", actor: "Brian Otieno", action: "Mobile route approved", detail: "WM-ACC-2024-1281 · Safaricom line name match passed." },
+  { id: "aa-06", at: "14 Dec 2024 · 09:02 EAT", actor: "Oscar Kipkania", action: "Mobile route approved", detail: "WM-ACC-2024-1281 · Safaricom line name match passed." },
   { id: "aa-07", at: "04 Dec 2024 · 08:32 EAT", actor: "Admin · Finance", action: "Bank route approved", detail: "WM-ACC-2024-1204 · Equity ••••4412 active." },
   { id: "aa-08", at: "21 Nov 2024 · 14:10 EAT", actor: "Admin · Finance", action: "Wallet PIN updated", detail: "4-eyes co-sign completed." },
-  { id: "aa-09", at: "18 Nov 2024 · 12:00 EAT", actor: "Brian Otieno", action: "Marketing consent withdrawn", detail: "Job and offer broadcasts disabled." },
+  { id: "aa-09", at: "18 Nov 2024 · 12:00 EAT", actor: "Oscar Kipkania", action: "Marketing consent withdrawn", detail: "Job and offer broadcasts disabled." },
   { id: "aa-10", at: "02 Nov 2024 · 16:45 EAT", actor: "Admin · Finance", action: "Bank route request rejected", detail: "Account holder mismatch — requested proof." },
-  { id: "aa-11", at: "15 Oct 2024 · 09:08 EAT", actor: "Brian Otieno", action: "Mobile route change requested", detail: "WM-ACC-2024-1015 · Airtel to Safaricom." },
+  { id: "aa-11", at: "15 Oct 2024 · 09:08 EAT", actor: "Oscar Kipkania", action: "Mobile route change requested", detail: "WM-ACC-2024-1015 · Airtel to Safaricom." },
   { id: "aa-12", at: "14 Aug 2024 · 13:22 EAT", actor: "System", action: "Virtual account issued", detail: "Equity Bank · 2201 •••• •••• 4190." },
 ];
 

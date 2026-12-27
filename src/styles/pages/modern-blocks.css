@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Shared modern marketing blocks — rounded surfaces + dotted motifs.
+   Classes are page-agnostic (.wm-mb-*); page-scoped softening applies to
+   .page-about / .page-company / .page-contracts / .page-services.
+   ========================================================================== */
+
+/* ---- page-wide softening -------------------------------------------------- */
+.page-about .wm-card,
+.page-company .wm-card,
+.page-contracts .wm-card,
+.page-services .wm-card { border-radius: 18px; }
+.page-about .wm-btn,
+.page-company .wm-btn,
+.page-contracts .wm-btn,
+.page-services .wm-btn { border-radius: 999px; }
+.page-about .wm-section,
+.page-company .wm-section,
+.page-contracts .wm-section,
+.page-services .wm-section { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.page-about .wm-hero,
+.page-company .wm-hero,
+.page-contracts .wm-hero,
+.page-services .wm-hero { border-radius: 0 0 40px 40px; overflow: hidden; }
+
+/* ---- feature grid ----------------------------------------------------------- */
+.wm-mb-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  padding: 22px 20px;
+  height: 100%;
+}
+.wm-mb-feature__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1));
+  color: var(--brand-primary);
+  font-size: 1.3rem;
+  border: 1.5px dashed color-mix(in srgb, var(--brand-primary) 40%, transparent);
+}
+
+/* ---- photo strip -------------------------------------------------------------- */
+.wm-mb-photo {
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--surface-1);
+  box-shadow: var(--shadow-1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.wm-mb-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s var(--ease-out);
+}
+.wm-mb-photo:hover img { transform: scale(1.045); }
+.wm-mb-photo figcaption { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; }
+.wm-mb-photo figcaption strong { font-size: var(--fs-md, 0.95rem); }
+
+/* ---- navy band ------------------------------------------------------------------ */
+.wm-mb-navy {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  background:
+    radial-gradient(1200px 480px at 85% -10%, color-mix(in srgb, var(--brand-accent) 16%, transparent), transparent 60%),
+    linear-gradient(135deg, #0d1b3e, #14306b 55%, #0d1b3e);
+  padding: clamp(24px, 4vw, 56px);
+}
+.wm-mb-navy__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(720px 380px at 12% 110%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(720px 380px at 12% 110%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+.wm-mb-navy__label { color: var(--brand-accent); }
+.wm-mb-navy__item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 14px 16px;
+  height: 100%;
+  backdrop-filter: blur(4px);
+}
+.wm-mb-navy__icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--brand-accent) 22%, transparent);
+  color: var(--brand-accent);
+  font-size: 1.1rem;
+}
+
+/* ---- ribbon pill strip ------------------------------------------------------------ */
+.wm-mb-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 0 16px;
+  border-top: 2px dotted color-mix(in srgb, var(--brand-primary) 30%, transparent);
+  border-bottom: 2px dotted color-mix(in srgb, var(--brand-primary) 30%, transparent);
+}
+.wm-mb-ribbon__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  box-shadow: var(--shadow-1);
+}
+.wm-mb-ribbon__pill i { color: var(--brand-primary); }
+
+/* ---- dotted flow -------------------------------------------------------------------- */
+.wm-mb-flow__node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 26px;
+  padding: 26px 22px;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+.wm-mb-flow__icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-1));
+  color: var(--brand-primary);
+  font-size: 1.5rem;
+  border: 1.5px dashed color-mix(in srgb, var(--brand-primary) 45%, transparent);
+}
+.wm-mb-flow__line {
+  position: absolute;
+  top: 88px;
+  left: 16%;
+  right: 16%;
+  border-top: 2px dotted color-mix(in srgb, var(--brand-primary) 45%, transparent);
+}
+@media (max-width: 767.98px) {
+  .wm-mb-flow__line { display: none; }
+}

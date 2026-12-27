@@ -65,9 +65,9 @@ export async function uploadDocument(input: UploadInput): Promise<SimResult & { 
     id: docId, name: input.name, kind: input.kind, source: "worker", status: "uploaded",
     applicationId: input.applicationId, applicationLabel: input.applicationLabel,
     expiry: input.expiry, sizeKb: input.sizeKb, pages: 1,
-    versions: [{ id: "V-1", v: 1, at: now, by: "Brian Otieno", sizeKb: input.sizeKb, note: input.fileName }],
+    versions: [{ id: "V-1", v: 1, at: now, by: "Oscar Kipkania", sizeKb: input.sizeKb, note: input.fileName }],
     audit: [
-      { id: simRef("AU"), at: now, actor: "Brian Otieno", event: `Uploaded ${input.fileName}${input.ocrConfirmed ? " · OCR fields confirmed" : ""}` },
+      { id: simRef("AU"), at: now, actor: "Oscar Kipkania", event: `Uploaded ${input.fileName}${input.ocrConfirmed ? " · OCR fields confirmed" : ""}` },
       { id: simRef("AU"), at: now, actor: "Verification queue", event: "Queued for verification" },
     ],
     previewNote: `1-page file · ${input.sizeKb} KB · uploaded from your device${input.note ? ` · ${input.note}` : ""}.`,
@@ -91,7 +91,7 @@ export async function replaceDocument(docId: string, fileName: string, sizeKb: n
   await fakeLatency();
   const at = new Date().toISOString();
   docs = docs.map((d) => d.id === docId
-    ? { ...d, status: "uploaded" as DocStatus, sizeKb, versions: [...d.versions, { id: simRef("V"), v: d.versions.length + 1, at, by: "Brian Otieno", sizeKb, note: note || fileName }], audit: [...d.audit, { id: simRef("AU"), at, actor: "Brian Otieno", event: `Replaced with ${fileName} · back to verification` }] }
+    ? { ...d, status: "uploaded" as DocStatus, sizeKb, versions: [...d.versions, { id: simRef("V"), v: d.versions.length + 1, at, by: "Oscar Kipkania", sizeKb, note: note || fileName }], audit: [...d.audit, { id: simRef("AU"), at, actor: "Oscar Kipkania", event: `Replaced with ${fileName} · back to verification` }] }
     : d);
   return ok("DOC", `Replacement ${fileName} filed for ${docId}. The previous version stays in the version history.`);
 }

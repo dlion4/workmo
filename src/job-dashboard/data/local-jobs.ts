@@ -720,7 +720,7 @@ export const localLoans: LocalLoan[] = [
   {
     id: "ll-01",
     applicationRef: "WM-APP-2024-0881-LOCAL",
-    worker: "Brian Otieno",
+    worker: "Oscar Kipkania",
     jobTitle: "Heavy Truck Driver",
     employer: "Mombasa Port Logistics",
     county: "Mombasa",
@@ -736,7 +736,7 @@ export const localLoans: LocalLoan[] = [
   {
     id: "ll-02",
     applicationRef: "WM-APP-2024-0790-LOCAL",
-    worker: "Brian Otieno",
+    worker: "Oscar Kipkania",
     jobTitle: "Farm Supervisor",
     employer: "Kapsabet Growers Co-operative",
     county: "Trans-Nzoia",
@@ -752,7 +752,7 @@ export const localLoans: LocalLoan[] = [
   {
     id: "ll-03",
     applicationRef: "WM-APP-2024-0601-LOCAL",
-    worker: "Brian Otieno",
+    worker: "Oscar Kipkania",
     jobTitle: "Nursing Assistant",
     employer: "Kakamega Community Health Services",
     county: "Kakamega",
@@ -768,7 +768,7 @@ export const localLoans: LocalLoan[] = [
   {
     id: "ll-04",
     applicationRef: "WM-APP-2024-0455-LOCAL",
-    worker: "Brian Otieno",
+    worker: "Oscar Kipkania",
     jobTitle: "Machine Operator",
     employer: "Mavoko Agro Processing Ltd",
     county: "Machakos",
@@ -784,7 +784,7 @@ export const localLoans: LocalLoan[] = [
   {
     id: "ll-05",
     applicationRef: "WM-APP-2023-0244-LOCAL",
-    worker: "Brian Otieno",
+    worker: "Oscar Kipkania",
     jobTitle: "Delivery Rider",
     employer: "Lake Region Deliveries",
     county: "Kisumu",
@@ -800,7 +800,7 @@ export const localLoans: LocalLoan[] = [
   {
     id: "ll-06",
     applicationRef: "WM-APP-2023-0188-LOCAL",
-    worker: "Brian Otieno",
+    worker: "Oscar Kipkania",
     jobTitle: "Catering Assistant",
     employer: "Thika Canneries Ltd",
     county: "Kiambu",
@@ -816,7 +816,7 @@ export const localLoans: LocalLoan[] = [
   {
     id: "ll-07",
     applicationRef: "WM-APP-2022-0644-LOCAL",
-    worker: "Brian Otieno",
+    worker: "Oscar Kipkania",
     jobTitle: "Storekeeper",
     employer: "Bungoma Traders Ltd",
     county: "Bungoma",
@@ -832,7 +832,7 @@ export const localLoans: LocalLoan[] = [
   {
     id: "ll-08",
     applicationRef: "WM-APP-2022-0410-LOCAL",
-    worker: "Brian Otieno",
+    worker: "Oscar Kipkania",
     jobTitle: "Warehouse Assistant",
     employer: "Kilimanjaro Logistics Ltd",
     county: "Nairobi",
@@ -848,7 +848,7 @@ export const localLoans: LocalLoan[] = [
   {
     id: "ll-09",
     applicationRef: "WM-APP-2021-0333-LOCAL",
-    worker: "Brian Otieno",
+    worker: "Oscar Kipkania",
     jobTitle: "Security Officer",
     employer: "Halcyon Security Services Ltd",
     county: "Nairobi",
@@ -864,7 +864,7 @@ export const localLoans: LocalLoan[] = [
   {
     id: "ll-10",
     applicationRef: "WM-APP-2021-0195-LOCAL",
-    worker: "Brian Otieno",
+    worker: "Oscar Kipkania",
     jobTitle: "Farm Supervisor",
     employer: "Kapsabet Growers Co-operative",
     county: "Trans-Nzoia",
@@ -880,7 +880,7 @@ export const localLoans: LocalLoan[] = [
   {
     id: "ll-11",
     applicationRef: "WM-APP-2020-0287-LOCAL",
-    worker: "Brian Otieno",
+    worker: "Oscar Kipkania",
     jobTitle: "Hotel Cleaner",
     employer: "Blue Reef Hotels Ltd",
     county: "Mombasa",
@@ -896,7 +896,7 @@ export const localLoans: LocalLoan[] = [
   {
     id: "ll-12",
     applicationRef: "WM-APP-2020-0091-LOCAL",
-    worker: "Brian Otieno",
+    worker: "Oscar Kipkania",
     jobTitle: "Storekeeper",
     employer: "Bungoma Traders Ltd",
     county: "Bungoma",

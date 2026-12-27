@@ -14,9 +14,9 @@ type Seed = Omit<Employer, "placementsList" | "reviewsList" | "documents"> & {
 };
 
 const workers = [
-  "Brian Otieno",
+  "Oscar Kipkania",
   "Faith Chebet",
-  "Hamza Hassan",
+  "Rehema Milimo",
   "Mercy Wanjiru",
   "Kelvin Mutua",
   "Aisha Noor",
@@ -718,7 +718,7 @@ export const employerSideDocuments: EmployerSideDocument[] = [
     id: "esd-1",
     employerId: "emp-al-noor",
     employerName: "Al Noor Facilities Co.",
-    worker: "Brian Otieno",
+    worker: "Oscar Kipkania",
     title: "Offer letter — Facilities Technician",
     type: "Offer letter",
     issued: "04 Jan 2025 · 10:12 EAT",
@@ -729,7 +729,7 @@ export const employerSideDocuments: EmployerSideDocument[] = [
     id: "esd-2",
     employerId: "emp-al-noor",
     employerName: "Al Noor Facilities Co.",
-    worker: "Brian Otieno",
+    worker: "Oscar Kipkania",
     title: "Employment contract — 24 months",
     type: "Employment contract",
     issued: "11 Jan 2025 · 15:38 EAT",
@@ -751,7 +751,7 @@ export const employerSideDocuments: EmployerSideDocument[] = [
     id: "esd-4",
     employerId: "emp-emirates-hospitality",
     employerName: "Emirates Hospitality Group",
-    worker: "Hamza Hassan",
+    worker: "Rehema Milimo",
     title: "Offer letter — Front Desk Agent",
     type: "Offer letter",
     issued: "16 Jan 2025 · 12:26 EAT",

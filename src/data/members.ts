@@ -19,9 +19,9 @@ export interface Member {
 export const DEMO_PASSWORD = "WorkmoDemo1";
 
 export const MEMBERS: Member[] = [
-  { id: "WM-MBR-00123", name: "Brian Otieno", phone: "+254722118402", email: "brian.otieno@gmail.com", role: "worker", twoFactor: false, county: "Bungoma" },
-  { id: "WM-MBR-00456", name: "Hamza Hassan", phone: "+254711204956", email: "hamza.hassan@gmail.com", role: "recruiter", twoFactor: false, county: "Mombasa" },
-  { id: "WM-MBR-00007", name: "Wanjiku Kamau", phone: "+254700555019", email: "wanjiku.kamau@workmo.co.ke", role: "staff", staffRole: "Super admin", twoFactor: true, county: "Nairobi" },
+  { id: "WM-MBR-00123", name: "Oscar Kipkania", phone: "+254722118402", email: "oscar.kipkania@gmail.com", role: "worker", twoFactor: false, county: "Bungoma" },
+  { id: "WM-MBR-00456", name: "Rehema Milimo", phone: "+254711204956", email: "rehema.milimo@gmail.com", role: "recruiter", twoFactor: false, county: "Mombasa" },
+  { id: "WM-MBR-00007", name: "Daniel Milimo", phone: "+254700555019", email: "daniel.milimo@workmo.co.ke", role: "staff", staffRole: "Super admin", twoFactor: true, county: "Nairobi" },
 ];
 
 /** find by phone (any Kenyan format) or email (case-insensitive) */
