@@ -209,6 +209,48 @@
 }
 
 /* ==========================================================================
+   Sidebar group mini headers — related pages under one label, dashed
+   divider between groups. Hover/focus the label to read its muted
+   description (native title tooltip — never clipped).
+   ========================================================================== */
+.rd-orig .wm-nav-grouplabel,
+.wm-side .wm-nav-grouplabel,
+:where(.wm-finance-scope) .wm-sidebar .wm-nav-grouplabel {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.55;
+  padding: 12px 12px 4px;
+  margin: 0;
+  cursor: help;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 140ms var(--ease-out, ease-out);
+}
+.rd-orig .wm-nav-grouplabel:hover,
+.wm-side .wm-nav-grouplabel:hover,
+:where(.wm-finance-scope) .wm-sidebar .wm-nav-grouplabel:hover,
+.rd-orig .wm-nav-grouplabel:focus-visible,
+.wm-side .wm-nav-grouplabel:focus-visible,
+:where(.wm-finance-scope) .wm-sidebar .wm-nav-grouplabel:focus-visible {
+  opacity: 1;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  outline: none;
+}
+.rd-orig .wm-nav-group + .wm-nav-group,
+.wm-side .wm-nav-group + .wm-nav-group,
+:where(.wm-finance-scope) .wm-sidebar .wm-nav-group + .wm-nav-group {
+  border-top: 1px dashed color-mix(in srgb, currentColor 20%, transparent);
+  margin: 6px 10px 0;
+  padding: 2px 0 6px;
+}
+
+/* ==========================================================================
    Collapse-to-icons — desktop only (≥1200px, matches each dashboard's xl
    breakpoint). Mobile offcanvas sidebars are unaffected.
    ========================================================================== */
@@ -223,6 +265,19 @@
   :where(.wm-finance-scope) .wm-sidebar,
   :where(.wm-finance-scope) .wm-main {
     transition: width 0.28s ease, margin-left 0.28s ease;
+  }
+
+  /* Group mini headers disappear when collapsed — dividers stay as hints */
+  .rd-orig .wm-sidebar.is-collapsed .wm-nav-grouplabel,
+  .wm-side.is-collapsed .wm-nav-grouplabel,
+  :where(.wm-finance-scope) .wm-sidebar.is-collapsed .wm-nav-grouplabel {
+    display: none;
+  }
+  .rd-orig .wm-sidebar.is-collapsed .wm-nav-group,
+  .wm-side.is-collapsed .wm-nav-group,
+  :where(.wm-finance-scope) .wm-sidebar.is-collapsed .wm-nav-group {
+    margin: 2px 6px;
+    padding: 2px 0;
   }
 
   /* Keep the control bar pinned to the bottom when footers are hidden */

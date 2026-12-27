@@ -30,6 +30,17 @@ export const NAV: NavItem[] = [
   { id: "account", label: "Account", icon: "bi-person-circle", href: "/app/account" },
 ];
 
+/* Sidebar groups — related pages under one mini header (hover for context).
+   No numbering; used by the Jobs & Services sidebar. */
+export const NAV_GROUPS: { label: string; desc: string; ids: NavId[] }[] = [
+  { label: "Overview", desc: "Your daily snapshot — alerts, progress and what needs you today", ids: ["command"] },
+  { label: "Find work", desc: "Browse openings, save roles and research vetted employers", ids: ["jobs", "job-detail", "local-jobs", "employers"] },
+  { label: "Applications & cover", desc: "Services, financing contracts, your status and paperwork", ids: ["services", "contracts", "status", "documents"] },
+  { label: "Safety", desc: "Emergency help — always one tap away", ids: ["sos"] },
+  { label: "Activity", desc: "Everything that has happened, and every conversation", ids: ["timeline", "communications"] },
+  { label: "Support & account", desc: "Get help, tune preferences, manage your details", ids: ["support", "settings", "account"] },
+];
+
 /* Copy for the not-yet-built pages (rendered by DashboardStub). */
 export const STUB_COPY: Record<Exclude<NavId, "command" | "jobs" | "job-detail">, { code: string; title: string; blurb: string }> = {
   services: { code: "J-4", title: "Services", blurb: "Transport, training, accommodation, documents and SOS — with which of your contracts pays for each one." },
