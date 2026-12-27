@@ -29,6 +29,16 @@ export const RECRUITER_NAV: NavItem[] = [
   { code: "R-9", route: "/recruiter/settings", label: "Account & Settings", icon: "bi-sliders", badge: "LIVE", badgeTone: "green" },
 ];
 
+/* Sidebar groups — related pages under one mini header (hover for context). */
+const RECRUITER_NAV_GROUPS: { label: string; desc: string; routes: RecruiterRoute[] }[] = [
+  { label: "Get started", desc: "Finish your recruiter profile to unlock your referral code", routes: ["/recruiter/onboard"] },
+  { label: "Overview", desc: "Daily targets, alerts and pipeline health", routes: ["/recruiter"] },
+  { label: "Your recruits", desc: "Chase documents, nudge leads and track activations", routes: ["/recruiter/recruits", "/recruiter/referrals"] },
+  { label: "Money", desc: "Commissions, payouts, ledger and tax stubs", routes: ["/recruiter/wallet"] },
+  { label: "Records", desc: "Every recruiter action, timestamped and exportable", routes: ["/recruiter/logs"] },
+  { label: "Connect & account", desc: "Threads with leads and WORKMO, help and preferences", routes: ["/recruiter/communications", "/recruiter/support", "/recruiter/settings"] },
+];
+
 export function RecruiterShell({
   activeRoute,
   onNavigate,
@@ -123,31 +133,38 @@ export function RecruiterShell({
 
       <div className="wm-sidebar-section-label">Ground Team</div>
 
-      <ul className="wm-nav-list" role="navigation" aria-label="Recruiter navigation">
-        {RECRUITER_NAV.map((item) => {
-          const isActive = item.route === activeRoute;
-          return (
-            <li key={item.route}>
-              <button
-                type="button"
-                className={`wm-nav-btn ${isActive ? "is-active" : ""}`}
-                onClick={() => {
-                  onNavigate(item.route);
-                  if (isMobile) setMobileNavOpen(false);
-                }}
-                aria-current={isActive ? "page" : undefined}
-                title={sb.collapsed ? item.label : undefined}
-              >
-                <i className={`bi ${item.icon}`} aria-hidden="true" />
-                <span className="text-truncate">{item.label}</span>
-                {item.route === "/recruiter/communications" && unreadComms > 0 && (
-                  <span className="wm-sb-count">{unreadComms > 99 ? "99+" : unreadComms}</span>
-                )}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      {RECRUITER_NAV_GROUPS.map((group) => (
+        <div className="wm-nav-group" key={group.label}>
+          <span className="wm-nav-grouplabel" title={group.desc} tabIndex={0}>
+            {group.label}
+          </span>
+          <ul className="wm-nav-list" role="navigation" aria-label={`Recruiter navigation — ${group.label}`}>
+            {RECRUITER_NAV.filter((item) => group.routes.includes(item.route)).map((item) => {
+              const isActive = item.route === activeRoute;
+              return (
+                <li key={item.route}>
+                  <button
+                    type="button"
+                    className={`wm-nav-btn ${isActive ? "is-active" : ""}`}
+                    onClick={() => {
+                      onNavigate(item.route);
+                      if (isMobile) setMobileNavOpen(false);
+                    }}
+                    aria-current={isActive ? "page" : undefined}
+                    title={sb.collapsed ? item.label : undefined}
+                  >
+                    <i className={`bi ${item.icon}`} aria-hidden="true" />
+                    <span className="text-truncate">{item.label}</span>
+                    {item.route === "/recruiter/communications" && unreadComms > 0 && (
+                      <span className="wm-sb-count">{unreadComms > 99 ? "99+" : unreadComms}</span>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
 
       <SidebarControls
         theme={sb.theme}
@@ -374,6 +391,20 @@ export function RecruiterShell({
               onClick={toggleTheme}
             >
               <i className={`bi ${theme === "light" ? "bi-moon-stars" : "bi-sun-fill text-warning"}`} />
+            </button>
+
+            {/* Log out — close the demo session and go to the site home */}
+            <button
+              type="button"
+              className="wm-topbar-icon-btn"
+              aria-label="Log out and return to the WORKMO home page"
+              title="Log out"
+              onClick={() => {
+                pushToast("info", "Signed out", "Recruiter demo session closed. Redirecting to the WORKMO home page…");
+                window.setTimeout(() => window.location.assign("/"), 450);
+              }}
+            >
+              <i className="bi bi-box-arrow-right" />
             </button>
 
             {/* Notifications Bell */}

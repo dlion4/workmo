@@ -5,7 +5,7 @@
    sidebar kit; state is owned by JobsShell and passed down. */
 
 import Link from "@/components/ui/wm-link";
-import { NAV, type NavId } from "@/components/dashboard/nav";
+import { NAV, NAV_GROUPS, type NavId } from "@/components/dashboard/nav";
 import { DemoNavigator } from "@/components/auth/demo-nav";
 import { SidebarControls, type SidebarTheme } from "@/components/sidebar/sidebar-kit";
 import { useCommandCenter, useDismissedAlerts } from "@/services/hooks";
@@ -27,25 +27,32 @@ export function SideNav({ active, onNavigate, memberId, theme, collapsed, onThem
 
   return (
     <nav className="wm-side__nav" aria-label="Jobs & Services navigation">
-      <ol className="wm-side__list">
-        {NAV.map((item) => (
-          <li key={item.id}>
-            <Link
-              href={item.href}
-              className={`wm-side__link${item.tone === "sos" ? " wm-side__link--sos" : ""}`}
-              aria-current={item.id === active ? "page" : undefined}
-              onClick={onNavigate}
-              title={collapsed ? item.label : undefined}
-            >
-              <i className={`bi ${item.icon}`} aria-hidden="true" />
-              <span className="wm-sb-text">{item.label}</span>
-              {item.id === "command" && alerts > 0 && (
-                <span className="wm-sb-count">{alerts > 99 ? "99+" : alerts}</span>
-              )}
-            </Link>
-          </li>
-        ))}
-      </ol>
+      {NAV_GROUPS.map((group) => (
+        <div className="wm-nav-group" key={group.label}>
+          <span className="wm-nav-grouplabel" title={group.desc} tabIndex={0}>
+            {group.label}
+          </span>
+          <ol className="wm-side__list">
+            {NAV.filter((item) => group.ids.includes(item.id)).map((item) => (
+              <li key={item.id}>
+                <Link
+                  href={item.href}
+                  className={`wm-side__link${item.tone === "sos" ? " wm-side__link--sos" : ""}`}
+                  aria-current={item.id === active ? "page" : undefined}
+                  onClick={onNavigate}
+                  title={collapsed ? item.label : undefined}
+                >
+                  <i className={`bi ${item.icon}`} aria-hidden="true" />
+                  <span className="wm-sb-text">{item.label}</span>
+                  {item.id === "command" && alerts > 0 && (
+                    <span className="wm-sb-count">{alerts > 99 ? "99+" : alerts}</span>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
       <SidebarControls theme={theme} collapsed={collapsed} onTheme={onTheme} onToggle={onToggle} />
       <div className="wm-side__foot">
         <DemoNavigator compact />

@@ -30,6 +30,16 @@ const financeLinks = [
 const demoEmail = "oscar.kipkania@gmail.com";
 const demoPassword = "WorkmoDemo1";
 
+/* Sidebar groups — related pages under one mini header (hover for context). */
+const FINANCE_NAV_GROUPS: { label: string; desc: string; paths: string[] }[] = [
+  { label: "Overview", desc: "Balances, inflow and everything at a glance", paths: ["/finance"] },
+  { label: "Move money", desc: "Send, receive and track every shilling", paths: ["/finance/pay", "/finance/transactions", "/finance/deposits", "/finance/withdrawals"] },
+  { label: "Loans & protection", desc: "Repayments, advances and the SOS fund", paths: ["/finance/repayment", "/finance/advances", "/finance/sos-fund"] },
+  { label: "Accounts & statements", desc: "Virtual account, wallet, linked accounts and statements", paths: ["/finance/account", "/finance/wallet", "/finance/linked", "/finance/statements"] },
+  { label: "Inbox & support", desc: "Messages, notifications and help", paths: ["/finance/communications", "/finance/notifications", "/finance/support"] },
+  { label: "Settings", desc: "Limits, mandates and preferences", paths: ["/finance/settings"] },
+];
+
 const authLinks = [
   { label: "Create account", path: "/auth/signup" },
   { label: "Sign in", path: "/auth/signin" },
@@ -121,25 +131,34 @@ export function FinanceShell({ children }: { children: ReactNode }) {
         <div className="wm-sidebar__scroll">
           <div className="wm-sidebar__label">Financial</div>
           <nav className="wm-sidebar__nav" aria-label="Financial pages">
-            {financeLinks.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className="wm-sidebar__link"
-                data-active={pathname === item.path}
-                aria-current={pathname === item.path ? "page" : undefined}
-                onClick={() => setMobileNavOpen(false)}
-                title={sb.collapsed ? item.label : undefined}
-              >
-                <i className={`bi ${item.icon}`} aria-hidden="true" />
-                <span className="wm-sb-text">{item.label}</span>
-                {item.path === "/finance/notifications" && unreadNotifs > 0 && (
-                  <span className="wm-sb-count">{unreadNotifs > 99 ? "99+" : unreadNotifs}</span>
-                )}
-                {item.path === "/finance/communications" && unreadComms > 0 && (
-                  <span className="wm-sb-count">{unreadComms > 99 ? "99+" : unreadComms}</span>
-                )}
-              </Link>
+            {FINANCE_NAV_GROUPS.map((group) => (
+              <div className="wm-nav-group" key={group.label}>
+                <span className="wm-nav-grouplabel" title={group.desc} tabIndex={0}>
+                  {group.label}
+                </span>
+                {financeLinks
+                  .filter((item) => group.paths.includes(item.path))
+                  .map((item) => (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      className="wm-sidebar__link"
+                      data-active={pathname === item.path}
+                      aria-current={pathname === item.path ? "page" : undefined}
+                      onClick={() => setMobileNavOpen(false)}
+                      title={sb.collapsed ? item.label : undefined}
+                    >
+                      <i className={`bi ${item.icon}`} aria-hidden="true" />
+                      <span className="wm-sb-text">{item.label}</span>
+                      {item.path === "/finance/notifications" && unreadNotifs > 0 && (
+                        <span className="wm-sb-count">{unreadNotifs > 99 ? "99+" : unreadNotifs}</span>
+                      )}
+                      {item.path === "/finance/communications" && unreadComms > 0 && (
+                        <span className="wm-sb-count">{unreadComms > 99 ? "99+" : unreadComms}</span>
+                      )}
+                    </Link>
+                  ))}
+              </div>
             ))}
           </nav>
         </div>
@@ -216,8 +235,20 @@ export function FinanceShell({ children }: { children: ReactNode }) {
               {promptsPending > 0 ? <span className="wm-hdr-master__dot" aria-hidden="true" /> : null}
             </button>
             <button type="button" className="wm-topbar__button wm-profile-button" onClick={() => setOverlay("profile")}>
-              <span className="wm-profile-initials" aria-hidden="true">BO</span>
+              <span className="wm-profile-initials" aria-hidden="true">OK</span>
               <span className="visually-hidden">Open profile and demo access</span>
+            </button>
+            <button
+              type="button"
+              className="wm-topbar__button wm-topbar__button--icon"
+              aria-label="Log out and return to sign in"
+              title="Log out"
+              onClick={() => {
+                notify("Signed out — demo session closed. Redirecting to sign in…", "success");
+                window.setTimeout(() => window.location.assign("/auth/signin"), 450);
+              }}
+            >
+              <i className="bi bi-box-arrow-right" aria-hidden="true" />
             </button>
           </div>
         </header>

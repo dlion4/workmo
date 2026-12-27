@@ -400,7 +400,7 @@ export function CommandCenterPage({
             ))}
           </div>
         ) : (
-          <div className="wm-kanban">
+          <div className="wm-kanban" tabIndex={0} role="region" aria-label="Recruits by status — scrolls sideways">
             {KANBAN_COLUMNS.map((col) => {
               const items = leads.filter((l) => l.status === col.id);
               const color = leadStateColorVar(col.id);
@@ -408,8 +408,8 @@ export function CommandCenterPage({
                 <div key={col.id} className="wm-kanban__col">
                   <div className="wm-kanban__head" style={{ borderColor: color }}>
                     <span className="d-flex align-items-center gap-2 min-w-0">
-                      <span className="rounded-circle" style={{ width: 8, height: 8, background: color }} />
-                      <span className="small fw-semibold text-truncate">{col.label}</span>
+                      <span className="rounded-circle" style={{ width: 8, height: 8, background: color, flex: "0 0 auto" }} />
+                      <span className="small fw-semibold">{col.label}</span>
                     </span>
                     <span className="wm-kanban__count" style={{ color }}>{items.length}</span>
                   </div>
@@ -419,11 +419,11 @@ export function CommandCenterPage({
                       <div className="d-flex justify-content-between align-items-start gap-1">
                         <button
                           type="button"
-                          className="border-0 bg-transparent p-0 text-start flex-grow-1"
+                          className="border-0 bg-transparent p-0 text-start flex-grow-1 min-w-0"
                           onClick={() => openLead(lead.id)}
                         >
-                          <div className="fw-semibold text-truncate" style={{ fontSize: "0.79rem" }}>{lead.name}</div>
-                          <div className="text-secondary text-truncate" style={{ fontSize: "0.7rem" }}>
+                          <div className="fw-semibold text-truncate" style={{ fontSize: "0.84rem" }}>{lead.name}</div>
+                          <div className="text-secondary text-truncate" style={{ fontSize: "0.72rem" }}>
                             {lead.targetRole}
                           </div>
                         </button>
@@ -449,12 +449,12 @@ export function CommandCenterPage({
                           ]}
                         />
                       </div>
-                      <div className="d-flex justify-content-between align-items-center mt-1">
-                        <span className="text-secondary wm-tabular" style={{ fontSize: "0.68rem" }}>{lead.county}</span>
+                      <div className="d-flex justify-content-between align-items-center mt-1 gap-2">
+                        <span className="text-secondary wm-tabular text-nowrap" style={{ fontSize: "0.7rem" }}>{lead.county}</span>
                         {lead.commissioned ? (
                           <MoneyBadge amount={lead.commissionKes} tone="positive" />
                         ) : (
-                          <span className="text-secondary wm-tabular" style={{ fontSize: "0.68rem" }}>
+                          <span className="text-secondary wm-tabular text-nowrap" style={{ fontSize: "0.7rem" }}>
                             proj {kes(lead.projectedKes)}
                           </span>
                         )}

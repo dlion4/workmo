@@ -113,6 +113,20 @@ export function TopBar({ memberId, name, role, current, onMenu }: TopBarProps) {
           {promptsPending > 0 ? <span className="wm-hdr-master__dot" aria-hidden="true" /> : null}
         </button>
 
+        <button
+          type="button"
+          className="wm-top__icon"
+          aria-label="Log out and return to sign in"
+          title="Log out"
+          onClick={() => {
+            clearSession();
+            toast.push({ variant: "ok", title: "Signed out", body: "Your session was cleared on this device." });
+            router.replace("/auth/signin");
+          }}
+        >
+          <i className="bi bi-box-arrow-right" aria-hidden="true" />
+        </button>
+
         <details className="wm-dd wm-top__profile">
           <summary className="wm-dd__summary" aria-label={`Account menu for ${name}`}>
             <span className="wm-avatar wm-avatar--primary wm-top__avatar" aria-hidden="true">{initials}</span>
