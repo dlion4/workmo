@@ -25,6 +25,8 @@ const financeLinks = [
   { label: "Notifications", code: "F-14", icon: "bi-bell", path: "/finance/notifications" },
   { label: "Finance settings", code: "F-15", icon: "bi-sliders", path: "/finance/settings" },
   { label: "Support", code: "F-16", icon: "bi-life-preserver", path: "/finance/support" },
+  { label: "Salary & remittances", code: "F-17", icon: "bi-cash-coin", path: "/finance/salary" },
+  { label: "Protection center", code: "F-18", icon: "bi-shield-check", path: "/finance/protection" },
 ] as const;
 
 const demoEmail = "oscar.kipkania@gmail.com";
@@ -33,8 +35,8 @@ const demoPassword = "WorkmoDemo1";
 /* Sidebar groups — related pages under one mini header (hover for context). */
 const FINANCE_NAV_GROUPS: { label: string; desc: string; paths: string[] }[] = [
   { label: "Overview", desc: "Balances, inflow and everything at a glance", paths: ["/finance"] },
-  { label: "Move money", desc: "Send, receive and track every shilling", paths: ["/finance/pay", "/finance/transactions", "/finance/deposits", "/finance/withdrawals"] },
-  { label: "Loans & protection", desc: "Repayments, advances and the SOS fund", paths: ["/finance/repayment", "/finance/advances", "/finance/sos-fund"] },
+  { label: "Move money", desc: "Send, receive and track every shilling", paths: ["/finance/pay", "/finance/transactions", "/finance/deposits", "/finance/withdrawals", "/finance/salary"] },
+  { label: "Loans & protection", desc: "Repayments, advances and the SOS fund", paths: ["/finance/repayment", "/finance/advances", "/finance/sos-fund", "/finance/protection"] },
   { label: "Accounts & statements", desc: "Virtual account, wallet, linked accounts and statements", paths: ["/finance/account", "/finance/wallet", "/finance/linked", "/finance/statements"] },
   { label: "Inbox & support", desc: "Messages, notifications and help", paths: ["/finance/communications", "/finance/notifications", "/finance/support"] },
   { label: "Settings", desc: "Limits, mandates and preferences", paths: ["/finance/settings"] },
@@ -62,6 +64,8 @@ const routeTitles: Record<string, string> = {
   "/finance/withdrawals": "Withdrawals",
   "/finance/pay": "Pay",
   "/finance/statements": "Statements",
+  "/finance/salary": "Salary & remittances",
+  "/finance/protection": "Protection center",
   "/finance/sos-fund": "SOS fund",
   "/finance/linked": "Linked accounts",
   "/finance/communications": "Finance communications",

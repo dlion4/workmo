@@ -2,6 +2,7 @@
 
 export type NavId =
   | "command" | "jobs" | "job-detail" | "services" | "contracts" | "status" | "documents"
+  | "placement" | "completion"
   | "employers" | "local-jobs" | "sos" | "timeline" | "communications" | "support" | "settings" | "account";
 
 export interface NavItem {
@@ -19,6 +20,8 @@ export const NAV: NavItem[] = [
   { id: "services", label: "Services", icon: "bi-grid", href: "/app/services" },
   { id: "contracts", label: "Contracts", icon: "bi-ui-checks-grid", href: "/app/contracts" },
   { id: "status", label: "Application status", icon: "bi-activity", href: "/app/status" },
+  { id: "placement", label: "My Placement", icon: "bi-geo-alt", href: "/app/placement" },
+  { id: "completion", label: "End of Contract", icon: "bi-flag", href: "/app/completion" },
   { id: "documents", label: "Documents", icon: "bi-folder2-open", href: "/app/documents" },
   { id: "employers", label: "Employers", icon: "bi-buildings", href: "/app/employers" },
   { id: "local-jobs", label: "Local jobs", icon: "bi-geo-alt", href: "/app/local-jobs" },
@@ -36,6 +39,7 @@ export const NAV_GROUPS: { label: string; desc: string; ids: NavId[] }[] = [
   { label: "Overview", desc: "Your daily snapshot — alerts, progress and what needs you today", ids: ["command"] },
   { label: "Find work", desc: "Browse openings, save roles and research vetted employers", ids: ["jobs", "job-detail", "local-jobs", "employers"] },
   { label: "Applications & cover", desc: "Services, financing contracts, your status and paperwork", ids: ["services", "contracts", "status", "documents"] },
+  { label: "While abroad", desc: "Your 24-month placement, and the road to contract end and home", ids: ["placement", "completion"] },
   { label: "Safety", desc: "Emergency help — always one tap away", ids: ["sos"] },
   { label: "Activity", desc: "Everything that has happened, and every conversation", ids: ["timeline", "communications"] },
   { label: "Support & account", desc: "Get help, tune preferences, manage your details", ids: ["support", "settings", "account"] },
@@ -46,6 +50,8 @@ export const STUB_COPY: Record<Exclude<NavId, "command" | "jobs" | "job-detail">
   services: { code: "J-4", title: "Services", blurb: "Transport, training, accommodation, documents and SOS — with which of your contracts pays for each one." },
   contracts: { code: "J-5", title: "Contracts", blurb: "Pick a financing contract for a saved job. Coverage is computed line by line before you apply." },
   status: { code: "J-6", title: "Application status", blurb: "Every step of your applications, with the repayment models and what happens next." },
+  placement: { code: "J-6b", title: "My Placement", blurb: "Your 24-month placement — month track, contract terms, permits, contacts and the money bridge." },
+  completion: { code: "J-6c", title: "End of Contract", blurb: "Countdown, clearance, settlement, renewal decision and the road back home." },
   documents: { code: "J-7", title: "Documents", blurb: "Your document vault: upload, track expiry, and e-sign contracts and offer letters." },
   employers: { code: "J-8", title: "Employers", blurb: "Vetted employers, their licences, placements and the terms of work they offer." },
   "local-jobs": { code: "J-9", title: "Local jobs", blurb: "Kenyan jobs with First-Month-Cover: WORKMO covers month one and you repay over three months." },

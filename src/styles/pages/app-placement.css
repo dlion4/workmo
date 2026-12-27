@@ -1,0 +1,156 @@
+/* My Placement (/app/placement) — Jobs & Services theme. */
+
+.wm-plc-hero {
+  background:
+    radial-gradient(1200px 300px at 10% -40%, rgba(37, 99, 235, 0.08), transparent),
+    #fff;
+}
+.wm-plc-statuschips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+.wm-plc-count {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+  background: #f8fafc;
+  min-width: 128px;
+}
+.wm-plc-count strong {
+  display: block;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+.wm-plc-count small {
+  color: #64748b;
+}
+
+.wm-plc-track {
+  position: relative;
+  height: 34px;
+  margin: 2.2rem 0 2.6rem;
+  background: linear-gradient(90deg, #dbeafe, #e0f2fe);
+  border-radius: 999px;
+}
+.wm-plc-track__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--brand-primary, #2563eb);
+  opacity: 0.25;
+  border-radius: 999px;
+}
+.wm-plc-track__tick {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--brand-primary, #2563eb);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+}
+.wm-plc-track__tick.is-done {
+  background: var(--brand-primary, #2563eb);
+}
+.wm-plc-track__label {
+  position: absolute;
+  top: calc(100% + 4px);
+  transform: translateX(-50%);
+  font-size: 0.62rem;
+  line-height: 1.25;
+  text-align: center;
+  color: #475569;
+  white-space: nowrap;
+  max-width: 130px;
+}
+.wm-plc-track__label strong {
+  display: block;
+  color: #0f172a;
+  font-size: 0.66rem;
+}
+.wm-plc-track__now {
+  position: absolute;
+  top: -22px;
+  transform: translateX(-50%);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--brand-primary, #2563eb);
+  white-space: nowrap;
+}
+
+.wm-plc-docrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-top: 1px dashed #e2e8f0;
+}
+.wm-plc-docrow:first-of-type {
+  border-top: 0;
+}
+
+.wm-plc-contact {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+  height: 100%;
+}
+.wm-plc-contact .bi {
+  font-size: 1.1rem;
+  color: var(--brand-primary, #2563eb);
+}
+
+.wm-plc-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.wm-plc-timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: #e2e8f0;
+}
+.wm-plc-timeline > li {
+  position: relative;
+  padding: 0 0 1rem 2rem;
+}
+.wm-plc-timeline > li:last-child {
+  padding-bottom: 0;
+}
+.wm-plc-timeline__dot {
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid #cbd5e1;
+  background: #fff;
+}
+.wm-plc-timeline > li.is-done .wm-plc-timeline__dot {
+  border-color: var(--brand-primary, #2563eb);
+  background: var(--brand-primary, #2563eb);
+}
+.wm-plc-timeline > li.is-money .wm-plc-timeline__dot {
+  border-color: #059669;
+}
+.wm-plc-timeline > li.is-travel .wm-plc-timeline__dot {
+  border-color: #7c3aed;
+}
+.wm-plc-timeline small {
+  color: #64748b;
+}
+
+.wm-plc-actions .btn {
+  border-radius: 10px;
+}
