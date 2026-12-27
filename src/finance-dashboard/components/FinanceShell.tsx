@@ -216,8 +216,20 @@ export function FinanceShell({ children }: { children: ReactNode }) {
               {promptsPending > 0 ? <span className="wm-hdr-master__dot" aria-hidden="true" /> : null}
             </button>
             <button type="button" className="wm-topbar__button wm-profile-button" onClick={() => setOverlay("profile")}>
-              <span className="wm-profile-initials" aria-hidden="true">BO</span>
+              <span className="wm-profile-initials" aria-hidden="true">OK</span>
               <span className="visually-hidden">Open profile and demo access</span>
+            </button>
+            <button
+              type="button"
+              className="wm-topbar__button wm-topbar__button--icon"
+              aria-label="Log out and return to sign in"
+              title="Log out"
+              onClick={() => {
+                notify("Signed out — demo session closed. Redirecting to sign in…", "success");
+                window.setTimeout(() => window.location.assign("/auth/signin"), 450);
+              }}
+            >
+              <i className="bi bi-box-arrow-right" aria-hidden="true" />
             </button>
           </div>
         </header>

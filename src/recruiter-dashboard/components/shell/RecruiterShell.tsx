@@ -376,6 +376,20 @@ export function RecruiterShell({
               <i className={`bi ${theme === "light" ? "bi-moon-stars" : "bi-sun-fill text-warning"}`} />
             </button>
 
+            {/* Log out — close the demo session and go to the site home */}
+            <button
+              type="button"
+              className="wm-topbar-icon-btn"
+              aria-label="Log out and return to the WORKMO home page"
+              title="Log out"
+              onClick={() => {
+                pushToast("info", "Signed out", "Recruiter demo session closed. Redirecting to the WORKMO home page…");
+                window.setTimeout(() => window.location.assign("/"), 450);
+              }}
+            >
+              <i className="bi bi-box-arrow-right" />
+            </button>
+
             {/* Notifications Bell */}
             <div className="position-relative">
               <button
