@@ -11,6 +11,7 @@ import Link from "@/components/ui/wm-link";
 import type { RepaymentModelType } from "@/types/app-status";
 import { CountUp } from "@/components/ui/count-up";
 import { ContractChip, RegionChip, SectorChip, SimulatedChip } from "@/components/ui/badges";
+import { CrossLinkChip } from "@/components/shared/cross-link-chip";
 import { useToast } from "@/components/providers";
 import { useStatusDashboard, useStatusDashboardActions } from "@/services/hooks";
 import { fmtDate, fmtDateTime, kes } from "@/data/format";
@@ -266,6 +267,17 @@ export function ApplicationStatusPage() {
               >
                 View Contract Covenants →
               </button>
+            </div>
+
+            <div className="d-flex flex-wrap align-items-center gap-2 mt-3">
+              <CrossLinkChip
+                href="/finance"
+                icon="bi-bank2"
+                label="Tracked in Finance · instalments & statements"
+                title="This loan is repaid on the Finance dashboard — open it to see instalments, statements and the repayment plan"
+                solid
+              />
+              <span className="text-muted small">Same loan, one record — Jobs shows the placement, Finance shows the money.</span>
             </div>
           </div>
         </div>

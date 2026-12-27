@@ -1,3 +1,8 @@
+/* S-1/S-8 · Loan records align with the unified registry (src/data/loans.ts);
+   next-due dates derive from the demo clock so no instalment looks overdue. */
+import { LEGACY_LOAN, WORK_LOAN } from "@/data/loans";
+import { nextMonthlyDue } from "@/lib/demo-clock";
+
 export type RepaymentModel = "fixed" | "payg" | "lump";
 
 export type RepaymentLoan = {
@@ -58,7 +63,7 @@ export type RepaymentContract = {
 export const repaymentLoans: RepaymentLoan[] = [
   {
     id: "rl-01",
-    ref: "WM-LON-2025-00123",
+    ref: "WM-LON-2026-00241",
     contractType: "Local First-Month Cover",
     employer: "Mombasa Port Logistics",
     country: "Kenya",
@@ -72,7 +77,7 @@ export const repaymentLoans: RepaymentLoan[] = [
     lockedModel: "fixed",
     lockedAt: "22 Dec 2024 · 08:15 EAT",
     monthlySalaryKes: 52000,
-    nextInstalmentAt: "05 Feb 2025 · 07:00 EAT",
+    nextInstalmentAt: nextMonthlyDue(5),
     graceDays: 7,
     channel: "Equity Bank ••••4412",
     instalmentKes: 15000,
@@ -96,7 +101,7 @@ export const repaymentLoans: RepaymentLoan[] = [
     lockedModel: "fixed",
     lockedAt: "03 Jan 2025 · 09:20 EAT",
     monthlySalaryKes: 164000,
-    nextInstalmentAt: "10 Feb 2025 · 07:00 EAT",
+    nextInstalmentAt: nextMonthlyDue(10),
     graceDays: 7,
     channel: "Virtual account ••4190",
     instalmentKes: 10250,
@@ -144,13 +149,61 @@ export const repaymentLoans: RepaymentLoan[] = [
     lockedModel: "fixed",
     lockedAt: "04 Dec 2024 · 10:40 EAT",
     monthlySalaryKes: 52000,
-    nextInstalmentAt: "10 Feb 2025 · 07:00 EAT",
+    nextInstalmentAt: nextMonthlyDue(10),
     graceDays: 5,
     channel: "Virtual account ••4190",
     instalmentKes: 10000,
     termMonths: 2,
     status: "repaying",
     adminThresholdKes: 50000,
+  },
+  {
+    id: "rl-05",
+    ref: LEGACY_LOAN.id,
+    contractType: LEGACY_LOAN.contractType,
+    employer: "Riyadh hospitality · completed 2025",
+    country: "Saudi Arabia",
+    principalKes: LEGACY_LOAN.principalKes,
+    interestPct: LEGACY_LOAN.interestPct,
+    totalRepayableKes: LEGACY_LOAN.totalRepayableKes,
+    disbursedAt: "04 Dec 2025 · 14:02 EAT",
+    repaymentStartTrigger: "Fixed schedule · 14th of every month",
+    outstandingKes: LEGACY_LOAN.balanceKes,
+    repaidKes: LEGACY_LOAN.repaidKes,
+    lockedModel: "fixed",
+    lockedAt: "22 Dec 2025 · 08:15 EAT",
+    monthlySalaryKes: 96000,
+    nextInstalmentAt: nextMonthlyDue(LEGACY_LOAN.instalmentDayOfMonth ?? 14),
+    graceDays: 7,
+    channel: "Equity Bank ••••4412",
+    instalmentKes: LEGACY_LOAN.instalmentKes,
+    termMonths: 24,
+    status: "repaying",
+    adminThresholdKes: 100000,
+  },
+  {
+    id: "rl-06",
+    ref: WORK_LOAN.id,
+    contractType: WORK_LOAN.contractType,
+    employer: WORK_LOAN.linkage.kind === "job" ? WORK_LOAN.linkage.employerName : "—",
+    country: WORK_LOAN.linkage.kind === "job" ? WORK_LOAN.linkage.country : "—",
+    principalKes: WORK_LOAN.principalKes,
+    interestPct: WORK_LOAN.interestPct,
+    totalRepayableKes: WORK_LOAN.totalRepayableKes,
+    disbursedAt: "Committed 25 Nov 2026 · 11:00 EAT",
+    repaymentStartTrigger: WORK_LOAN.repaymentTrigger ?? "After first remittance",
+    outstandingKes: WORK_LOAN.balanceKes,
+    repaidKes: WORK_LOAN.repaidKes,
+    lockedModel: null,
+    lockedAt: null,
+    monthlySalaryKes: WORK_LOAN.linkage.kind === "job" ? WORK_LOAN.linkage.monthlySalaryKes : 96000,
+    nextInstalmentAt: "After first remittance · ~28 Feb 2027",
+    graceDays: 7,
+    channel: "Salary remittance · auto",
+    instalmentKes: WORK_LOAN.instalmentKes,
+    termMonths: 18,
+    status: "repaying",
+    adminThresholdKes: 100000,
   },
 ];
 

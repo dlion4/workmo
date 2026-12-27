@@ -25,6 +25,7 @@ import { Overlay } from "@/finance-dashboard/components/Overlay";
 import { useToast } from "@/finance-dashboard/components/ToastProvider";
 import { AddDestinationWizard, SafetyControlsWizard, WithdrawalWizard } from "@/finance-dashboard/components/finance/WithdrawalFlows";
 import { feeFor, formatEAT, kes, shortEAT, statusLabel } from "@/finance-dashboard/data/format";
+import { nextMonthlyDue } from "@/lib/demo-clock";
 import {
   getWithdrawalsDashboard,
   addWithdrawalDestination,
@@ -1118,7 +1119,7 @@ function CancelWithdrawalConfirm({ withdrawal, onCancel, onConfirm, isPending, o
 
 function LoanGuardDetails({ summary, sources }: { summary?: WithdrawalsDashboardData["summary"]; sources: WithdrawalsDashboardData["sources"] }) {
   return (
-    <div className="wm-guard-details"><div className="wm-guard-total"><span className="wm-guard-total__icon"><i className="bi bi-shield-lock" /></span><div><span className="wm-label">Next instalment protected</span><strong>{summary ? kes(summary.loanGuardKes) : kes(15_000)}</strong><small>Due 14 Dec 2026 · fixed plan · EAT</small></div></div><p>WORKMO keeps the next scheduled repayment outside your withdrawable balance. This helps avoid a payout that leaves your loan short.</p><div className="wm-guard-source-list">{sources.map((source) => <div key={source.id}><span>{source.label}</span><strong>{kes(source.protectedKes)} protected</strong></div>)}</div><div className="wm-simulated-note"><i className="bi bi-info-circle" /> This preview uses local figures. It does not move, reserve or collect real funds.</div></div>
+    <div className="wm-guard-details"><div className="wm-guard-total"><span className="wm-guard-total__icon"><i className="bi bi-shield-lock" /></span><div><span className="wm-label">Next instalment protected</span><strong>{summary ? kes(summary.loanGuardKes) : kes(15_000)}</strong><small>Due {nextMonthlyDue(14, "fixed plan · EAT")}</small></div></div><p>WORKMO keeps the next scheduled repayment outside your withdrawable balance. This helps avoid a payout that leaves your loan short.</p><div className="wm-guard-source-list">{sources.map((source) => <div key={source.id}><span>{source.label}</span><strong>{kes(source.protectedKes)} protected</strong></div>)}</div><div className="wm-simulated-note"><i className="bi bi-info-circle" /> This preview uses local figures. It does not move, reserve or collect real funds.</div></div>
   );
 }
 

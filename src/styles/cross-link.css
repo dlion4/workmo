@@ -1,0 +1,39 @@
+/* S-2 · Cross-dashboard link chips (shared by jobs + finance shells). */
+.wm-xchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px dashed rgba(100, 116, 139, 0.55);
+  color: inherit;
+  text-decoration: none;
+  background: var(--surface-1, rgba(148, 163, 184, 0.12));
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+.wm-xchip i {
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+.wm-xchip:hover,
+.wm-xchip:focus-visible {
+  border-color: var(--brand-primary, #2563eb);
+  color: var(--brand-primary, #2563eb);
+  background: transparent;
+  text-decoration: none;
+}
+.wm-xchip--solid {
+  border-style: solid;
+  border-color: transparent;
+  background: var(--brand-primary, #2563eb);
+  color: #fff;
+}
+.wm-xchip--solid:hover,
+.wm-xchip--solid:focus-visible {
+  color: #fff;
+  background: var(--brand-primary, #2563eb);
+  filter: brightness(1.08);
+}
