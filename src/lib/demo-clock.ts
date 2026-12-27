@@ -15,3 +15,10 @@ export function nextMonthlyDate(dayOfMonth: number, now: Date = new Date()): str
 export function nextMonthlyDue(dayOfMonth: number, timeLabel = "07:00 EAT", now: Date = new Date()): string {
   return `${nextMonthlyDate(dayOfMonth, now)} · ${timeLabel}`;
 }
+
+/** Whole days from now to the next monthly due day (for "in N days" notes). */
+export function daysToNextMonthly(dayOfMonth: number, now: Date = new Date()): number {
+  const due = new Date(now.getFullYear(), now.getMonth(), dayOfMonth, 12);
+  if (due.getTime() <= now.getTime()) due.setMonth(due.getMonth() + 1);
+  return Math.ceil((due.getTime() - now.getTime()) / 86_400_000);
+}

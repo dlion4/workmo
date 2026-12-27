@@ -16,6 +16,12 @@ import { fmtDate, fmtDateTime, kes, relativeTime } from "@/data/format";
 import { SectorChip } from "@/components/ui/badges";
 import type { AlertItem, CommandCenterData, PendingDoc, TimelineItem } from "@/types/app";
 import { DOC_STATUS, TONE, daysFromNow, eatDay, jobWithEmployer } from "@/components/app-command/meta";
+import { CrossLinkChip } from "@/components/shared/cross-link-chip";
+import { StatusChip } from "@/components/shared/status-chip";
+import { LEGACY_LOAN, WORK_LOAN } from "@/data/loans";
+import { PLACEMENT } from "@/data/app-status";
+import { CONTRACT_END_ISO, monthOfContract } from "@/data/placement";
+import { fmtDay } from "@/lib/format-kit";
 
 export function CcPanels({ data }: { data: CommandCenterData }) {
   const savedResolved = useMemo(
@@ -83,6 +89,61 @@ export function CcPanels({ data }: { data: CommandCenterData }) {
             <Link href="/finance" className="wm-btn wm-btn--accent">
               Go to Finance dashboard <i className="bi bi-arrow-right" aria-hidden="true" />
             </Link>
+          </div>
+
+          {/* F-08 · Money snapshot — placement month, loans and salary in one card.
+              All figures from the shared loan registry; edited on Finance only. */}
+          <div className="wm-card mt-3 p-3">
+            <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <div>
+                <span className="wm-label">Placement money</span>
+                <div className="fw-semibold" style={{ fontSize: "0.9rem" }}>
+                  {PLACEMENT.jobTitle} · {PLACEMENT.employerName}
+                </div>
+              </div>
+              <StatusChip domain="application" value="approved" />
+            </div>
+            <div className="mb-1 d-flex flex-wrap justify-content-between gap-1" style={{ fontSize: "0.7rem" }}>
+              <span className="fw-semibold">Month {monthOfContract()} of 24</span>
+              <span className="wm-muted">departs {fmtDay(PLACEMENT.startDate)} · ends {fmtDay(CONTRACT_END_ISO)} · renewable once</span>
+            </div>
+            <div
+              style={{ height: 8, borderRadius: 999, background: "rgba(148,163,184,0.25)", overflow: "hidden" }}
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={24}
+              aria-valuenow={monthOfContract()}
+              aria-label="Months of contract completed"
+            >
+              <div style={{ width: `${(monthOfContract() / 24) * 100}%`, height: "100%", borderRadius: 999, background: "var(--brand-primary, #2563eb)" }} />
+            </div>
+            <div className="row g-2 mt-2" style={{ fontSize: "0.75rem" }}>
+              <div className="col-6 col-md-3">
+                <span className="wm-muted d-block">Job loan · {WORK_LOAN.id}</span>
+                <strong className="wm-num">{kes(WORK_LOAN.balanceKes)}</strong>
+                <span className="wm-muted d-block" style={{ fontSize: "0.66rem" }}>instalment {kes(WORK_LOAN.instalmentKes)} after first remittance</span>
+              </div>
+              <div className="col-6 col-md-3">
+                <span className="wm-muted d-block">Legacy loan · {LEGACY_LOAN.id}</span>
+                <strong className="wm-num">{kes(LEGACY_LOAN.balanceKes)}</strong>
+                <span className="wm-muted d-block" style={{ fontSize: "0.66rem" }}>{kes(LEGACY_LOAN.instalmentKes)} on the 14th · auto-collect</span>
+              </div>
+              <div className="col-6 col-md-3">
+                <span className="wm-muted d-block">Upcoming salary</span>
+                <strong className="wm-num">{kes(PLACEMENT.monthlySalaryKes)}/mo</strong>
+                <span className="wm-muted d-block" style={{ fontSize: "0.66rem" }}>first pay 28 Feb 2027 (remittance)</span>
+              </div>
+              <div className="col-6 col-md-3">
+                <span className="wm-muted d-block">Wallet balance</span>
+                <strong className="wm-num">{kes(data.finance.walletKes)}</strong>
+                <span className="wm-muted d-block" style={{ fontSize: "0.66rem" }}>virtual account · SIMULATED</span>
+              </div>
+            </div>
+            <div className="d-flex flex-wrap gap-2 mt-3">
+              <CrossLinkChip href="/finance/salary" icon="bi-cash-coin" label="Salary & remittances" title="Payslips, remittances home and instalment alignment on Finance" solid />
+              <CrossLinkChip href="/app/placement" icon="bi-geo-alt" label="My Placement" title="Your 24-month placement record" />
+              <CrossLinkChip href="/finance/protection" icon="bi-shield-check" label="Protection center" title="Insurance claims and family cover" />
+            </div>
           </div>
         </section>
       </Reveal>

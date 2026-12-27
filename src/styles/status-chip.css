@@ -1,0 +1,83 @@
+/* F-09 · Status chip kit — tone variants (light/dark via tokens). */
+.wm-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--wm-status-border, rgba(148, 163, 184, 0.4));
+  background: var(--wm-status-bg, rgba(148, 163, 184, 0.12));
+  color: var(--wm-status-fg, #475569);
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.wm-status__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: 0 0 auto;
+}
+.wm-status--ok {
+  --wm-status-bg: rgba(5, 150, 105, 0.12);
+  --wm-status-fg: #059669;
+  --wm-status-border: rgba(5, 150, 105, 0.35);
+}
+.wm-status--warn {
+  --wm-status-bg: rgba(217, 119, 6, 0.12);
+  --wm-status-fg: #d97706;
+  --wm-status-border: rgba(217, 119, 6, 0.35);
+}
+.wm-status--bad {
+  --wm-status-bg: rgba(220, 38, 38, 0.1);
+  --wm-status-fg: #dc2626;
+  --wm-status-border: rgba(220, 38, 38, 0.32);
+}
+.wm-status--info {
+  --wm-status-bg: rgba(37, 99, 235, 0.1);
+  --wm-status-fg: #2563eb;
+  --wm-status-border: rgba(37, 99, 235, 0.32);
+}
+.wm-status--muted {
+  --wm-status-bg: rgba(148, 163, 184, 0.14);
+  --wm-status-fg: #64748b;
+  --wm-status-border: rgba(148, 163, 184, 0.4);
+}
+[data-bs-theme="dark"] .wm-status {
+  --wm-status-bg: rgba(148, 163, 184, 0.14);
+  --wm-status-fg: #cbd5e1;
+  --wm-status-border: rgba(148, 163, 184, 0.35);
+}
+[data-bs-theme="dark"] .wm-status--ok { --wm-status-fg: #34d399; --wm-status-bg: rgba(5, 150, 105, 0.18); }
+[data-bs-theme="dark"] .wm-status--warn { --wm-status-fg: #fbbf24; --wm-status-bg: rgba(217, 119, 6, 0.18); }
+[data-bs-theme="dark"] .wm-status--bad { --wm-status-fg: #f87171; --wm-status-bg: rgba(220, 38, 38, 0.16); }
+[data-bs-theme="dark"] .wm-status--info { --wm-status-fg: #60a5fa; --wm-status-bg: rgba(37, 99, 235, 0.16); }
+
+/* F-09 · Empty state with a next-step CTA. */
+.wm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  padding: 1.6rem 1rem;
+  border: 1px dashed rgba(148, 163, 184, 0.5);
+  border-radius: 14px;
+  background: var(--surface-1, rgba(148, 163, 184, 0.06));
+}
+.wm-empty .bi {
+  font-size: 1.6rem;
+  color: var(--brand-primary, #2563eb);
+}
+.wm-empty strong {
+  font-size: 0.9rem;
+}
+.wm-empty p {
+  font-size: 0.78rem;
+  color: var(--text-muted, #64748b);
+  margin: 0;
+  max-width: 380px;
+}

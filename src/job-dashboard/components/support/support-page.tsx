@@ -15,6 +15,10 @@ import {
   TicketWizard,
 } from "@/job-dashboard/components/support/support-overlays";
 import { chipStyle } from "@/job-dashboard/lib/format";
+import { Overlay } from "@/job-dashboard/components/ui/overlay";
+import { StatusChip } from "@/components/shared/status-chip";
+import { EmptyState } from "@/components/shared/empty-state";
+import { GRIEVANCE_CASES, GRIEVANCE_LADDER, GRIEVANCE_TYPES, type GrievanceCase } from "@/data/grievances";
 import {
   supportHours,
   ticketCategories,
@@ -57,6 +61,22 @@ export function SupportPage({
   const [faqCategory, setFaqCategory] = useState<TicketCategory | "all">("all");
   const [openFaq, setOpenFaq] = useState<string | null>(initialFaqs[0]?.id ?? null);
   const [helpfulVotes, setHelpfulVotes] = useState<Record<string, boolean>>({});
+
+  const [grievances, setGrievances] = useState<GrievanceCase[]>(GRIEVANCE_CASES);
+  const [grievanceFilter, setGrievanceFilter] = useState<"all" | "open" | "escalated" | "resolved">("all");
+  const [grievanceOpen, setGrievanceOpen] = useState(false);
+  const [grievanceForm, setGrievanceForm] = useState({ type: "Salary delay", detail: "", anonymous: true });
+  const [caseDetail, setCaseDetail] = useState<GrievanceCase | null>(null);
+
+  const visibleGrievances = grievances.filter((row) =>
+    grievanceFilter === "all"
+      ? true
+      : grievanceFilter === "open"
+        ? row.status === "under-review" || row.status === "with-employer"
+        : grievanceFilter === "escalated"
+          ? row.status === "escalated"
+          : row.status === "resolved",
+  );
 
   const [ticketFilter, setTicketFilter] = useState<"all" | "open" | "waiting" | "resolved">("all");
   const [ticketQuery, setTicketQuery] = useState("");
@@ -490,6 +510,255 @@ export function SupportPage({
             </tbody>
           </table>
         </div>
+      </section>
+
+      {/* S4b — GRIEVANCE DESK ------------------------------------------- */}
+      <section className="wm-section wm-reveal mt-3" aria-labelledby="grievance-heading">
+        <div className="wm-section-head">
+          <div>
+            <h2 className="wm-section-title" id="grievance-heading">
+              <i className="bi bi-shield-exclamation" aria-hidden="true" style={{ color: "var(--brand-primary)" }} />
+              Grievance desk
+            </h2>
+            <p className="wm-section-sub">
+              Salary, passport, safety, harassment or housing — confidential cases handled by Workmo officers, escalating to the embassy when needed.
+            </p>
+          </div>
+          <div className="d-flex flex-wrap gap-2">
+            {(["all", "open", "escalated", "resolved"] as const).map((option) => (
+              <button
+                key={option}
+                type="button"
+                className={`wm-btn wm-btn--sm ${grievanceFilter === option ? "wm-btn--navy" : "wm-btn--outline"}`}
+                onClick={() => setGrievanceFilter(option)}
+                aria-pressed={grievanceFilter === option}
+              >
+                {option === "open" ? "Open cases" : option.charAt(0).toUpperCase() + option.slice(1)}
+              </button>
+            ))}
+            <button type="button" className="wm-btn wm-btn--primary wm-btn--sm" onClick={() => setGrievanceOpen(true)}>
+              <i className="bi bi-plus-lg" aria-hidden="true" />
+              File a grievance
+            </button>
+          </div>
+        </div>
+
+        <div className="row g-2 mb-3">
+          {GRIEVANCE_TYPES.map((type) => (
+            <div className="col-6 col-md-4 col-xl-2" key={type.id}>
+              <button
+                type="button"
+                className="w-100 h-100 text-start p-2"
+                style={{ border: "1px solid var(--border-subtle, #e2e8f0)", borderRadius: 10, background: "var(--surface-1, #fff)", cursor: "pointer" }}
+                title={type.note}
+                onClick={() => {
+                  setGrievanceForm({ type: type.label, detail: "", anonymous: true });
+                  setGrievanceOpen(true);
+                }}
+              >
+                <span className="fw-semibold" style={{ fontSize: "0.78rem" }}>{type.label}</span>
+                <span className="wm-muted d-block" style={{ fontSize: "0.66rem" }}>{type.slaHours}h SLA</span>
+              </button>
+            </div>
+          ))}
+        </div>
+
+        {visibleGrievances.length === 0 ? (
+          <EmptyState
+            icon="bi-emoji-smile"
+            title="No cases here"
+            body="Nothing matches this filter — a clean record is the goal. File a case the moment something feels wrong; officers reply within the SLA."
+          />
+        ) : (
+          <div className="table-responsive">
+            <table className="wm-table align-middle">
+              <caption className="visually-hidden">Grievance cases with status, SLA and officer</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Reference</th>
+                  <th scope="col">Case</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">SLA</th>
+                  <th scope="col">Officer</th>
+                  <th scope="col"><span className="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {visibleGrievances.map((row) => (
+                  <tr key={row.id}>
+                    <td className="wm-mono" style={{ fontSize: "0.75rem" }}>
+                      {row.id}
+                      <div className="wm-muted" style={{ fontSize: "0.68rem" }}>filed {row.filedOn}</div>
+                    </td>
+                    <td>
+                      <div className="fw-semibold" style={{ fontSize: "0.82rem" }}>{row.type}</div>
+                      <div className="wm-muted" style={{ fontSize: "0.72rem" }}>{row.incident}</div>
+                    </td>
+                    <td><StatusChip domain="grievance" value={row.status} /></td>
+                    <td style={{ fontSize: "0.75rem" }}>
+                      {row.slaHours}h · <span className="wm-muted">{row.slaState}</span>
+                      {row.anonymous ? (
+                        <div className="wm-muted" style={{ fontSize: "0.66rem" }}><i className="bi bi-eye-slash" aria-hidden="true" /> anonymous to employer</div>
+                      ) : null}
+                    </td>
+                    <td style={{ fontSize: "0.75rem" }}>{row.officer}</td>
+                    <td className="text-end">
+                      <button type="button" className="wm-btn wm-btn--outline wm-btn--sm" onClick={() => setCaseDetail(row)}>
+                        Updates ({row.updates.length})
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <div className="row g-2 mt-1">
+          {GRIEVANCE_LADDER.map((rung) => (
+            <div className="col-12 col-md-4" key={rung.step}>
+              <div className="p-2 h-100" style={{ border: "1px dashed var(--border-subtle, #cbd5e1)", borderRadius: 10 }}>
+                <span className="wm-label">Escalation {rung.step} · {rung.owner}</span>
+                <div style={{ fontSize: "0.74rem" }}>{rung.sla}</div>
+                <div className="wm-muted" style={{ fontSize: "0.68rem" }}>{rung.contact}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* File-a-grievance modal */}
+        <Overlay
+          open={grievanceOpen}
+          onClose={() => setGrievanceOpen(false)}
+          title="File a grievance"
+          eyebrow="Grievance desk"
+          subtitle="Confidential — Workmo officers see it first; the employer only if you allow it"
+          kind="modal"
+          size="md"
+          footer={
+            <>
+              <button type="button" className="wm-btn wm-btn--outline wm-btn--sm" onClick={() => setGrievanceOpen(false)}>Cancel</button>
+              <button
+                type="button"
+                className="wm-btn wm-btn--primary wm-btn--sm"
+                onClick={() => {
+                  const nextNumber = String(78 + (grievances.length - GRIEVANCE_CASES.length)).padStart(4, "0");
+                  const id = `WM-GRV-2026-${nextNumber}`;
+                  const slaHours = GRIEVANCE_TYPES.find((type) => type.label === grievanceForm.type)?.slaHours ?? 48;
+                  setGrievances((list) => [
+                    {
+                      id,
+                      type: grievanceForm.type,
+                      filedOn: "18 Dec 2026",
+                      incident: grievanceForm.detail || "Filed from the grievance desk.",
+                      status: "under-review",
+                      slaHours,
+                      slaState: "on-track",
+                      anonymous: grievanceForm.anonymous,
+                      officer: "Grace Njeri · Workmo placement officer",
+                      updates: [{ at: "18 Dec 2026 · just now", text: "Case opened from the grievance desk. Officer assigned within SLA.", by: "Workmo desk" }],
+                    },
+                    ...list,
+                  ]);
+                  setGrievanceOpen(false);
+                  toast.push(`${id} filed — officer assigned within ${slaHours}h${grievanceForm.anonymous ? " · employer not notified" : ""}.`, "success");
+                }}
+              >
+                File case
+              </button>
+            </>
+          }
+        >
+          <div className="d-flex flex-column gap-2">
+            <label className="form-label small mb-0" htmlFor="wm-grievance-type">Case type</label>
+            <select
+              id="wm-grievance-type"
+              className="form-select"
+              value={grievanceForm.type}
+              onChange={(event) => setGrievanceForm({ ...grievanceForm, type: event.target.value })}
+            >
+              {GRIEVANCE_TYPES.map((type) => <option key={type.id} value={type.label}>{type.label} · {type.slaHours}h SLA</option>)}
+            </select>
+            <label className="form-label small mb-0" htmlFor="wm-grievance-detail">What happened?</label>
+            <textarea
+              id="wm-grievance-detail"
+              className="form-control"
+              rows={4}
+              placeholder="Dates, places, people involved. You can attach documents from the Documents page afterwards."
+              value={grievanceForm.detail}
+              onChange={(event) => setGrievanceForm({ ...grievanceForm, detail: event.target.value })}
+            />
+            <div className="form-check">
+              <input
+                className="form-check-input"
+                type="checkbox"
+                id="wm-grievance-anon"
+                checked={grievanceForm.anonymous}
+                onChange={(event) => setGrievanceForm({ ...grievanceForm, anonymous: event.target.checked })}
+              />
+              <label className="form-check-label small" htmlFor="wm-grievance-anon">
+                Anonymous to employer — Workmo officers can still act on your behalf
+              </label>
+            </div>
+            <p className="wm-muted small mb-0">
+              <i className="bi bi-info-circle me-1" aria-hidden="true" />
+              Passport retention, safety and harassment cases skip the employer entirely and can go straight to the embassy.
+            </p>
+          </div>
+        </Overlay>
+
+        {/* Case detail modal */}
+        <Overlay
+          open={Boolean(caseDetail)}
+          onClose={() => setCaseDetail(null)}
+          title={caseDetail?.id ?? "Case"}
+          eyebrow={caseDetail?.type}
+          subtitle={caseDetail ? `${caseDetail.officer} · SLA ${caseDetail.slaHours}h (${caseDetail.slaState})` : undefined}
+          kind="modal"
+          size="md"
+          footer={
+            <>
+              <button type="button" className="wm-btn wm-btn--outline wm-btn--sm" onClick={() => setCaseDetail(null)}>Close</button>
+              {caseDetail && caseDetail.status !== "escalated" && caseDetail.status !== "resolved" ? (
+                <button
+                  type="button"
+                  className="wm-btn wm-btn--primary wm-btn--sm"
+                  onClick={() => {
+                    const escalatedCase: GrievanceCase = {
+                      ...caseDetail,
+                      status: "escalated",
+                      slaState: "due-soon",
+                      updates: [...caseDetail.updates, { at: "18 Dec 2026 · just now", text: "Escalated to Kenya Embassy Riyadh welfare desk by worker.", by: "Worker" }],
+                    };
+                    setGrievances((list) => list.map((row) => (row.id === caseDetail.id ? escalatedCase : row)));
+                    setCaseDetail(escalatedCase);
+                    toast.push("Escalation filed — embassy welfare desk looped in on your case.", "info");
+                  }}
+                >
+                  Escalate to embassy
+                </button>
+              ) : null}
+            </>
+          }
+        >
+          {caseDetail ? (
+            <div className="d-flex flex-column gap-2">
+              <p className="small mb-1">{caseDetail.incident}</p>
+              <StatusChip domain="grievance" value={caseDetail.status} />
+              <ol className="wm-plc-timeline mt-2">
+                {caseDetail.updates.map((update) => (
+                  <li key={`${update.at}-${update.by}`} className="is-done">
+                    <span className="wm-plc-timeline__dot" />
+                    <div>
+                      <strong style={{ fontSize: "0.82rem" }}>{update.text}</strong>
+                      <div className="wm-muted" style={{ fontSize: "0.72rem" }}>{update.at} · {update.by}</div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
+        </Overlay>
       </section>
 
       {/* S5 — FAQ ------------------------------------------------------ */}
