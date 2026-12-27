@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import { nitro } from "nitro/vite";
 import viteReact from "@vitejs/plugin-react";
 
 const pgStub = fileURLToPath(new URL("./src/compat/pg-stub.ts", import.meta.url));
@@ -28,6 +29,7 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     tanstackStart(), // MUST come before react()
+    nitro(), // SSR → hosting output (Vercel detects TanStack Start + Nitro automatically)
     viteReact(),
     pgClientStub,
   ],
