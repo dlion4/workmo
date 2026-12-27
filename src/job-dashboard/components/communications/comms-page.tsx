@@ -984,7 +984,7 @@ export function CommsPage({
               kind: compose.kind,
               title: threadTitle,
               subtitle: "New thread · assigned to a case handler",
-              participants: ["WORKMO", "Brian Otieno"],
+              participants: ["WORKMO", "Oscar Kipkania"],
               channel: "In-app",
               status: "open",
               unread: 0,

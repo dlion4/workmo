@@ -65,7 +65,7 @@ export function maskAccount(no: string): string {
   return `${digits.slice(0, 4)} •••• ${digits.slice(-4)}`;
 }
 
-/** "Brian Otieno" → "BO" */
+/** "Oscar Kipkania" → "OK" */
 export function memberInitials(name: string): string {
   return name
     .split(/\s+/)

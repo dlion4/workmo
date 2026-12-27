@@ -23,7 +23,7 @@ export function SignInGate() {
             className="wm-btn wm-btn--outline"
             onClick={() => window.location.assign(startDemoSession("worker"))}
           >
-            Continue as Brian Otieno (demo)
+            Continue as Oscar Kipkania (demo)
           </button>
         </div>
         <p className="text-secondary mt-3 mb-0" style={{ fontSize: "var(--fs-sm)" }}>

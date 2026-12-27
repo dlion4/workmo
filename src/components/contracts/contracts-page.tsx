@@ -9,6 +9,7 @@ import Link from "@/components/ui/wm-link";
 import type { ContractInfo } from "@/types";
 import { MarketingNav } from "@/components/marketing/marketing-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
+import { DottedFlow, RibbonRow } from "@/components/marketing/modern-blocks";
 import { ModalLoading } from "@/components/ui/modal-loading";
 import { Reveal } from "@/components/ui/reveal";
 import { ContractsHeader } from "@/components/contracts/contracts-header";
@@ -39,11 +40,34 @@ export function ContractsPage() {
           <>
             <ContractsHeader contracts={contracts} />
             <ContractsCards contracts={contracts} onPreview={setPreview} />
+            {/* from cover to clearance */}
+            <DottedFlow
+              label="From cover to clearance"
+              title="Costs cleared before you fly"
+              nodes={[
+                { icon: "bi-file-earmark-check-fill", title: "Quote, line by line", body: "Every cost shown before you sign" },
+                { icon: "bi-cash-coin", title: "WORKMO pays upfront", body: "Visa, medical, ticket, training" },
+                { icon: "bi-calendar2-check", title: "You repay from salary", body: "Small fixed instalments" },
+              ]}
+              cta={{ href: "#contracts-matrix", text: "Compare contracts" }}
+            />
             {local ? <ContractsLocal contract={local} onPreview={setPreview} /> : null}
             <ContractsMatrix contracts={contracts} />
             <ContractsRepayment />
             <ContractsEligibility />
             <ContractsFaq />
+            {/* included in every contract */}
+            <RibbonRow
+              label="Included in every contract"
+              title="No fine-print surprises"
+              items={[
+                { icon: "bi-shield-plus", text: "Insurance cover" },
+                { icon: "bi-telephone-inbound-fill", text: "24/7 SOS" },
+                { icon: "bi-graph-up-arrow", text: "Repayment tracking" },
+                { icon: "bi-file-earmark-arrow-down", text: "Monthly statements" },
+                { icon: "bi-lock-fill", text: "No hidden fees" },
+              ]}
+            />
             {/* S8 — CTA */}
             <section className="wm-cta" aria-labelledby="ct-cta-heading">
               <div className="container">

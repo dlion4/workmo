@@ -192,7 +192,7 @@ export const tickets: Ticket[] = [
     linkedRef: "WM-APP-2025-0512-LOCAL",
     attachments: 1,
     timeline: [
-      { at: "25 Jan 2025 · 09:12 EAT", by: "Brian Otieno", text: "Ticket opened." },
+      { at: "25 Jan 2025 · 09:12 EAT", by: "Oscar Kipkania", text: "Ticket opened." },
       { at: "25 Jan 2025 · 14:30 EAT", by: "Support", text: "Assigned to case handler Grace Wambui." },
       { at: "01 Feb 2025 · 11:40 EAT", by: "Grace Wambui", text: "Expense legitimacy cleared. Waiting on start date from employer." },
       { at: "02 Feb 2025 · 18:40 EAT", by: "Grace Wambui", text: "Your employer-county form is with the verifier. I will confirm tomorrow." },
@@ -214,7 +214,7 @@ export const tickets: Ticket[] = [
     linkedRef: "WM-APP-2024-0881-LOCAL",
     attachments: 0,
     timeline: [
-      { at: "28 Jan 2025 · 10:02 EAT", by: "Brian Otieno", text: "Ticket opened." },
+      { at: "28 Jan 2025 · 10:02 EAT", by: "Oscar Kipkania", text: "Ticket opened." },
       { at: "28 Jan 2025 · 14:20 EAT", by: "Mercy Wanjiru", text: "Yes — pay early from the repayment page. No penalty applies." },
     ],
   },
@@ -234,7 +234,7 @@ export const tickets: Ticket[] = [
     linkedRef: "WM-APP-2025-0412",
     attachments: 0,
     timeline: [
-      { at: "12 Jan 2025 · 08:55 EAT", by: "Brian Otieno", text: "Ticket opened." },
+      { at: "12 Jan 2025 · 08:55 EAT", by: "Oscar Kipkania", text: "Ticket opened." },
       { at: "12 Jan 2025 · 11:05 EAT", by: "Samuel Ochieng", text: "New signing link issued. Signed copy is in your vault." },
     ],
   },
@@ -253,7 +253,7 @@ export const tickets: Ticket[] = [
     description: "Sent KES 8,000 via M-Pesa on 21 January. Wallet shows the old balance.",
     attachments: 1,
     timeline: [
-      { at: "21 Jan 2025 · 16:20 EAT", by: "Brian Otieno", text: "Ticket opened with M-Pesa confirmation." },
+      { at: "21 Jan 2025 · 16:20 EAT", by: "Oscar Kipkania", text: "Ticket opened with M-Pesa confirmation." },
       { at: "23 Jan 2025 · 09:10 EAT", by: "Support", text: "Please share the M-Pesa transaction code so we can match the credit." },
     ],
   },
@@ -273,7 +273,7 @@ export const tickets: Ticket[] = [
     linkedRef: "WM-SOS-2025-0148",
     attachments: 0,
     timeline: [
-      { at: "02 Feb 2025 · 18:55 EAT", by: "Brian Otieno", text: "Ticket opened." },
+      { at: "02 Feb 2025 · 18:55 EAT", by: "Oscar Kipkania", text: "Ticket opened." },
       { at: "02 Feb 2025 · 19:00 EAT", by: "Support", text: "Escalated to SOS operations — incident WM-SOS-2025-0148." },
       { at: "02 Feb 2025 · 19:12 EAT", by: "SOS duty officer", text: "Agent dispatched. Consulate notified." },
     ],
@@ -281,7 +281,7 @@ export const tickets: Ticket[] = [
   {
     id: "tk-06",
     ref: "WM-TKT-2025-0139",
-    subject: "Referral commission missing for Hamza Hassan",
+    subject: "Referral commission missing for Rehema Milimo",
     category: "Recruiter & referral",
     priority: "normal",
     status: "resolved",
@@ -290,11 +290,11 @@ export const tickets: Ticket[] = [
     lastReplyBy: "Recruiter desk",
     slaDue: "20 Dec 2024 · 09:40 EAT",
     slaState: "met",
-    description: "Hamza completed his first verified transaction but the commission has not posted.",
+    description: "Rehema completed his first verified transaction but the commission has not posted.",
     linkedRef: "WM-REF-2024-0071",
     attachments: 0,
     timeline: [
-      { at: "18 Dec 2024 · 09:40 EAT", by: "Brian Otieno", text: "Ticket opened." },
+      { at: "18 Dec 2024 · 09:40 EAT", by: "Oscar Kipkania", text: "Ticket opened." },
       { at: "19 Dec 2024 · 11:20 EAT", by: "Recruiter desk", text: "Referral confirmed — KES 50 commission credited." },
     ],
   },
@@ -313,7 +313,7 @@ export const tickets: Ticket[] = [
     description: "The embassy wants a certified timeline export for January 2025.",
     attachments: 0,
     timeline: [
-      { at: "30 Jan 2025 · 13:15 EAT", by: "Brian Otieno", text: "Ticket opened." },
+      { at: "30 Jan 2025 · 13:15 EAT", by: "Oscar Kipkania", text: "Ticket opened." },
       { at: "31 Jan 2025 · 10:00 EAT", by: "Records desk", text: "Certification in progress — two working days." },
     ],
   },
@@ -332,7 +332,7 @@ export const tickets: Ticket[] = [
     description: "Wallet PIN entered wrong three times. Account locked on my phone.",
     attachments: 0,
     timeline: [
-      { at: "08 Dec 2024 · 07:50 EAT", by: "Brian Otieno", text: "Ticket opened." },
+      { at: "08 Dec 2024 · 07:50 EAT", by: "Oscar Kipkania", text: "Ticket opened." },
       { at: "08 Dec 2024 · 08:30 EAT", by: "Support", text: "Unlocked after identity check. Use the PIN reset in Settings." },
     ],
   },
@@ -352,7 +352,7 @@ export const tickets: Ticket[] = [
     linkedRef: "WM-ISS-2024-1244",
     attachments: 2,
     timeline: [
-      { at: "14 Nov 2024 · 15:25 EAT", by: "Brian Otieno", text: "Ticket opened." },
+      { at: "14 Nov 2024 · 15:25 EAT", by: "Oscar Kipkania", text: "Ticket opened." },
       { at: "02 Dec 2024 · 12:10 EAT", by: "WORKMO compliance", text: "Corrected in the December payroll with back pay." },
     ],
   },
@@ -371,7 +371,7 @@ export const tickets: Ticket[] = [
     description: "The cover option appeared only after I picked a local role.",
     attachments: 0,
     timeline: [
-      { at: "22 Oct 2024 · 11:00 EAT", by: "Brian Otieno", text: "Ticket opened." },
+      { at: "22 Oct 2024 · 11:00 EAT", by: "Oscar Kipkania", text: "Ticket opened." },
       { at: "22 Oct 2024 · 13:45 EAT", by: "Support", text: "Correct — local cover appears on local listings only. Explained in the FAQ." },
     ],
   },
@@ -384,12 +384,12 @@ export const tickets: Ticket[] = [
     status: "open",
     opened: "24 Jan 2025 · 08:20 EAT",
     lastReply: "24 Jan 2025 · 08:20 EAT",
-    lastReplyBy: "Brian Otieno",
+    lastReplyBy: "Oscar Kipkania",
     slaDue: "29 Jan 2025 · 08:20 EAT",
     slaState: "breached",
     description: "Which panel clinic in Nairobi accepts the renewal for my Gulf file?",
     attachments: 0,
-    timeline: [{ at: "24 Jan 2025 · 08:20 EAT", by: "Brian Otieno", text: "Ticket opened." }],
+    timeline: [{ at: "24 Jan 2025 · 08:20 EAT", by: "Oscar Kipkania", text: "Ticket opened." }],
   },
   {
     id: "tk-12",
@@ -400,13 +400,13 @@ export const tickets: Ticket[] = [
     status: "open",
     opened: "18 Jan 2025 · 14:10 EAT",
     lastReply: "18 Jan 2025 · 14:10 EAT",
-    lastReplyBy: "Brian Otieno",
+    lastReplyBy: "Oscar Kipkania",
     slaDue: "21 Jan 2025 · 14:10 EAT",
     slaState: "breached",
     description: "Can the Tokyo visa slot of 14 February be moved if my start date changes?",
     linkedRef: "WM-APP-2025-0377",
     attachments: 0,
-    timeline: [{ at: "18 Jan 2025 · 14:10 EAT", by: "Brian Otieno", text: "Ticket opened." }],
+    timeline: [{ at: "18 Jan 2025 · 14:10 EAT", by: "Oscar Kipkania", text: "Ticket opened." }],
   },
 ];
 

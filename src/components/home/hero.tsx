@@ -80,7 +80,7 @@ export function Hero() {
                   <div className="flex-grow-1">
                     <div className="fw-bold">Placement confirmed</div>
                     <div className="text-secondary" style={{ fontSize: "var(--fs-sm)" }}>
-                      Brian O. · Bungoma → Security Guard, Riyadh
+                      Oscar K. · Bungoma → Security Guard, Riyadh
                     </div>
                   </div>
                   <span className="wm-chip wm-chip--ok"><i className="bi bi-check-circle-fill" aria-hidden="true" /> Placed</span>

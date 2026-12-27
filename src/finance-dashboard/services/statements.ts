@@ -26,7 +26,7 @@ function stamp(): string {
 
 function log(action: string, ref: string, channel: StatementAccessEvent["channel"], tone: StatementAccessEvent["tone"]) {
   dashboard.access = [
-    { id: `ACC-STM-${3100 + dashboard.access.length}`, at: stamp(), actor: "Brian Otieno", action, ref, channel, tone },
+    { id: `ACC-STM-${3100 + dashboard.access.length}`, at: stamp(), actor: "Oscar Kipkania", action, ref, channel, tone },
     ...dashboard.access,
   ].slice(0, 30);
 }

@@ -498,7 +498,7 @@ export function SupportPage({
                     id="sf-subj"
                     type="text"
                     className={`wm-input ${formErrors.subject ? "is-invalid" : ""}`}
-                    placeholder="e.g. Missing KES 500 credit for Brian Otieno (WM-LEAD-0001)"
+                    placeholder="e.g. Missing KES 500 credit for Oscar Kipkania (WM-LEAD-0001)"
                     value={formSubject}
                     onChange={(e) => setFormSubject(e.target.value)}
                   />

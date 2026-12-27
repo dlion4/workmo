@@ -115,7 +115,7 @@ async function ensureSeed(): Promise<void> {
   }
 }
 
-async function appendAudit(action: string, ref: string, detail: string, actor = "Brian Otieno"): Promise<WalletAuditItem> {
+async function appendAudit(action: string, ref: string, detail: string, actor = "Oscar Kipkania"): Promise<WalletAuditItem> {
   const entry: WalletAuditItem = {
     id: `wau-${Date.now()}-${Math.floor(10 + Math.random() * 89)}`,
     at: formatEat(new Date()),

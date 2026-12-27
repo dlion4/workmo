@@ -51,8 +51,8 @@ export interface SignatureRequest {
   channel: "whatsapp" | "sms" | "inapp"; hash?: string; note?: string;
 }
 const PEOPLE = [
-  ["Brian Otieno", "+254 715 220 841"], ["Faith Chebet", "+254 733 908 214"],
-  ["Hamza Hassan", "+254 701 552 883"], ["Zawadi Mutua", "+254 745 119 602"],
+  ["Oscar Kipkania", "+254 715 220 841"], ["Faith Chebet", "+254 733 908 214"],
+  ["Rehema Milimo", "+254 701 552 883"], ["Zawadi Mutua", "+254 745 119 602"],
   ["Amani Wanjiku", "+254 728 447 915"], ["Kevin Omondi", "+254 715 220 842"],
   ["Lucy Wambui", "+254 739 480 112"], ["Rashid Salim", "+254 707 993 456"],
   ["Jane Njeri", "+254 726 554 780"], ["Beatrice Achieng", "+254 731 408 225"],
@@ -158,11 +158,11 @@ const ca = (n: number, day: number, action: string, entity: string, before: stri
   ip: "41.90.64.90", ua: "Chrome 133 / macOS",
 });
 export const COMPLIANCE_AUDIT: AuditEntry[] = [
-  ca(5601, 18, "kyc.verified", "Brian Otieno", "review", "verified", "National ID and clearance matched; watchlist simulation clear"),
-  ca(5602, 18, "esign.signed", "Hamza Hassan", "sent", "signed", "Worker accepted the endowment agreement; simulated signature"),
+  ca(5601, 18, "kyc.verified", "Oscar Kipkania", "review", "verified", "National ID and clearance matched; watchlist simulation clear"),
+  ca(5602, 18, "esign.signed", "Rehema Milimo", "sent", "signed", "Worker accepted the endowment agreement; simulated signature"),
   ca(5603, 17, "template.published", "Employment contract · abroad", "v2.3", "v2.4", "Destination wage disclosure clarified; 4-eyes: Esther Chelangat"),
   ca(5604, 17, "employer.reviewed", "Mombasa Harbour Logistics", "vetted", "review", "Second reference requested before renewal"),
-  ca(5605, 17, "consent.withdrawn", "Hamza Hassan", "granted", "withdrawn", "Worker opted out of optional WhatsApp updates"),
+  ca(5605, 17, "consent.withdrawn", "Rehema Milimo", "granted", "withdrawn", "Worker opted out of optional WhatsApp updates"),
   ca(5606, 16, "retention.reviewed", "Document retention policy", "7 years", "7 years", "Annual DPA retention review; no disposal while legal hold active"),
   ca(5607, 16, "employer.suspended", "Riyadh Home Support Co.", "vetted", "suspended", "Undisclosed accommodation deduction; placements paused"),
   ca(5608, 16, "kyc.rejected", "Rashid Salim", "review", "rejected", "National ID mismatch; corrected document required"),

@@ -48,9 +48,7 @@ export function CompanyHeader({ facts, entity, licences, onPartner }: CompanyHea
               WORKMO — a registered Kenyan <span className="text-primary">work &amp; finance</span> company.
             </h1>
             <p className="wm-enter wm-co-head__sub" style={enterDelay(2)}>
-              {entity.registeredName} is incorporated in Kenya, licensed by the National Employment Authority to recruit
-              and place workers and by the Central Bank of Kenya to finance job costs — with every worker&apos;s data held
-              in Kenya under the Data Protection Act, 2019.
+              Incorporated in Kenya · NEA-licensed to recruit and place · CBK-licensed to finance job costs · data held in Kenya under the Data Protection Act, 2019.
             </p>
             <div className="wm-enter d-flex flex-wrap gap-2" style={enterDelay(3)}>
               <a href="#legal" className="wm-btn wm-btn--primary">

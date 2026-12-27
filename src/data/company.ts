@@ -24,7 +24,7 @@ export const LEGAL_ENTITY: LegalEntity = {
   kraPin: "P052147893K",
   registeredOffice: "4th Floor, Kimathi Way House, Kimathi Way, Nairobi CBD",
   postalAddress: "P.O. Box 10443 – 00100, Nairobi, Kenya",
-  directors: ["Wanjiku Kamau (Chair & CEO)", "Musa Abdi (Finance)", "Aisha Noor (Technology)"],
+  directors: ["Daniel Milimo (Chair & CEO)", "Musa Abdi (Finance)", "Aisha Noor (Technology)"],
   auditors: "Kariuki Njoroge & Associates, CPA(K) — FY2025 accounts signed 27 Mar 2026",
   bankers: [
     { bank: "KCB Bank Kenya", paybill: "522522", account: "your member no., e.g. WM-MBR-00123" },
@@ -93,7 +93,7 @@ export const OFFICES: Office[] = [
     address: "4th Floor, Kimathi Way House, Kimathi Way, Nairobi CBD",
     landmark: "Two minutes from Kenyatta Avenue · lifts and step-free access",
     phone: "+254 20 765 4321", email: "nairobi@workmo.co.ke",
-    lead: "Brian Otieno", leadRole: "Head of Operations",
+    lead: "Daniel Milimo", leadRole: "Head of Operations",
     lon: 36.82, lat: -1.29,
     hours: [
       { days: [1, 2, 3, 4, 5], open: "08:00", close: "17:30" },
@@ -108,7 +108,7 @@ export const OFFICES: Office[] = [
     address: "2nd Floor, Jubilee Arcade, Moi Avenue, Mombasa",
     landmark: "Short walk from the Moi Avenue tusks",
     phone: "+254 41 223 4567", email: "mombasa@workmo.co.ke",
-    lead: "Hamza Hassan", leadRole: "Hub Manager · Coast",
+    lead: "Rehema Milimo", leadRole: "Hub Manager · Coast",
     lon: 39.67, lat: -4.04,
     hours: HUB_HOURS, hoursLabel: HUB_HOURS_LABEL,
     services: ["Gulf departures desk", "Wafid (GCC) medical referrals", "WhatsApp support centre (Swahili & Arabic)", "Document drop-off"],

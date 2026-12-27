@@ -583,8 +583,8 @@ export function WalletModals({
       >
         <div className="d-flex flex-column gap-2">
           {([
-            { id: "solid", label: "Per-Head Solid (+KES 500)", sub: "Hamza Hassan Abdullahi · Dubai" },
-            { id: "recurring", label: "Monthly Recurring (+KES 350)", sub: "Brian Otieno Ochieng · Riyadh" },
+            { id: "solid", label: "Per-Head Solid (+KES 500)", sub: "Rehema Milimo · Dubai" },
+            { id: "recurring", label: "Monthly Recurring (+KES 350)", sub: "Oscar Kipkania Katch · Riyadh" },
             { id: "referral", label: "Referral Bonus (+KES 150)", sub: "Collins Omondi · 3 active × KES 50" },
           ] as const).map((opt) => (
             <button

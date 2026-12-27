@@ -36,11 +36,11 @@ export const commsThreads: CommsThread[] = [
     lastAt: at(11, 9, 40),
     escalated: false,
     messages: [
-      msg("MSG-4011", "THR-FO-001", "in", "Wanjiku Mwangi", "Habari Brian. Your November repayment of KES 15,000 from Equity ••••4190 posted cleanly on 5 Nov.", at(6, 8, 12), "whatsapp", true),
-      msg("MSG-4012", "THR-FO-001", "out", "Brian Otieno", "Asante. I want to confirm the December collection date before I travel.", at(6, 8, 31), "inapp", true),
+      msg("MSG-4011", "THR-FO-001", "in", "Wanjiku Mwangi", "Habari Oscar. Your November repayment of KES 15,000 from Equity ••••4190 posted cleanly on 5 Nov.", at(6, 8, 12), "whatsapp", true),
+      msg("MSG-4012", "THR-FO-001", "out", "Oscar Kipkania", "Asante. I want to confirm the December collection date before I travel.", at(6, 8, 31), "inapp", true),
       msg("MSG-4013", "THR-FO-001", "in", "Wanjiku Mwangi", "14 Dec 2026 at 07:00 EAT. Grace runs to 19 Dec with no penalty on the fixed model.", at(6, 8, 34), "whatsapp", true),
       msg("MSG-4014", "THR-FO-001", "in", "Wanjiku Mwangi", "Updated schedule attached for your records.", at(6, 8, 35), "whatsapp", true, [{ id: "ATT-101", name: "WM-LON-2025-00123-schedule.pdf", kind: "schedule", sizeKb: 214, ref: "WM-LON-2025-00123" }]),
-      msg("MSG-4015", "THR-FO-001", "out", "Brian Otieno", "Received. Can the December instalment move to the 20th instead?", at(11, 8, 2), "inapp", false),
+      msg("MSG-4015", "THR-FO-001", "out", "Oscar Kipkania", "Received. Can the December instalment move to the 20th instead?", at(11, 8, 2), "inapp", false),
       msg("MSG-4016", "THR-FO-001", "in", "Wanjiku Mwangi", "A date move needs a restructure request. Start it from F-3 and I will co-sign the same day.", at(11, 9, 40), "whatsapp", false),
     ],
   },
@@ -57,7 +57,7 @@ export const commsThreads: CommsThread[] = [
     escalated: false,
     messages: [
       msg("MSG-4021", "THR-TS-002", "in", "Treasury Desk", "Daily reconciliation for 10 Dec closed with 24 wallet entries and 3 bank entries.", at(10, 15, 40), "inapp", true),
-      msg("MSG-4022", "THR-TS-002", "out", "Brian Otieno", "Was my withdrawal WM-TXN-2026-01845 matched?", at(10, 15, 58), "inapp", true),
+      msg("MSG-4022", "THR-TS-002", "out", "Oscar Kipkania", "Was my withdrawal WM-TXN-2026-01845 matched?", at(10, 15, 58), "inapp", true),
       msg("MSG-4023", "THR-TS-002", "in", "Treasury Desk", "Yes — WM-LED-007118 balanced against the M-Pesa B2C callback. Ledger balanced, no exception.", at(10, 16, 5), "inapp", true),
     ],
   },
@@ -73,7 +73,7 @@ export const commsThreads: CommsThread[] = [
     lastAt: at(9, 11, 45),
     escalated: true,
     messages: [
-      msg("MSG-4031", "THR-SU-003", "out", "Brian Otieno", "I was billed KES 750 twice on 4 Dec for the Airtel data bundle.", at(5, 9, 20), "whatsapp", true),
+      msg("MSG-4031", "THR-SU-003", "out", "Oscar Kipkania", "I was billed KES 750 twice on 4 Dec for the Airtel data bundle.", at(5, 9, 20), "whatsapp", true),
       msg("MSG-4032", "THR-SU-003", "in", "Grace Njeri", "I can see SIM-PAY-03J776 and a duplicate. Sharing the receipt for your records.", at(5, 9, 44), "whatsapp", true, [{ id: "ATT-102", name: "WM-TXN-2026-01816-receipt.pdf", kind: "receipt", sizeKb: 96, ref: "WM-TXN-2026-01816" }]),
       msg("MSG-4033", "THR-SU-003", "in", "Grace Njeri", "I have raised the reversal with the rail team — expect an answer by 13 Dec.", at(9, 11, 45), "whatsapp", false),
     ],
@@ -108,7 +108,7 @@ export const commsThreads: CommsThread[] = [
     escalated: false,
     messages: [
       msg("MSG-4051", "THR-AO-005", "in", "Peter Kariuki", "Your 9 clean months and salary consistency clear you for the standard tier.", at(8, 14, 10), "inapp", true),
-      msg("MSG-4052", "THR-AO-005", "out", "Brian Otieno", "What is the largest amount I can take right now?", at(8, 14, 15), "inapp", true),
+      msg("MSG-4052", "THR-AO-005", "out", "Oscar Kipkania", "What is the largest amount I can take right now?", at(8, 14, 15), "inapp", true),
       msg("MSG-4053", "THR-AO-005", "in", "Peter Kariuki", "You now qualify for KES 25,000 over 3 months at 0% fee. Start from F-5.", at(8, 14, 20), "inapp", false),
     ],
   },
@@ -125,7 +125,7 @@ export const commsThreads: CommsThread[] = [
     escalated: false,
     messages: [
       msg("MSG-4061", "THR-TE-006", "in", "Amani Ochieng", "Q3 closed with 84 wallet transactions reconciled and zero drift.", at(3, 11, 30), "email", true),
-      msg("MSG-4062", "THR-TE-006", "out", "Brian Otieno", "Thank you. Please archive this thread.", at(3, 11, 35), "email", true),
+      msg("MSG-4062", "THR-TE-006", "out", "Oscar Kipkania", "Thank you. Please archive this thread.", at(3, 11, 35), "email", true),
       msg("MSG-4063", "THR-TE-006", "in", "Amani Ochieng", "Archived. Reopen any time from F-13 search.", at(3, 11, 37), "email", true),
     ],
   },
@@ -179,10 +179,10 @@ export const commsAudit: CommsAuditEvent[] = [
   { id: "AUD-CM-8098", at: at(8, 14, 20), actor: "Peter Kariuki", action: "Eligibility confirmed", detail: "KES 25,000 advance at 0% fee", ref: "MSG-4053", tone: "green" },
   { id: "AUD-CM-8097", at: at(7, 9, 15), actor: "WORKMO compliance", action: "Policy broadcast", detail: "Interest rate update · 12% → 11.5% p.a.", ref: "BRD-2026-115", tone: "gold" },
   { id: "AUD-CM-8096", at: at(5, 9, 44), actor: "Grace Njeri", action: "Attachment shared", detail: "Receipt for disputed transaction", ref: "ATT-102", tone: "blue" },
-  { id: "AUD-CM-8095", at: at(3, 11, 37), actor: "Brian Otieno", action: "Thread archived", detail: "Q3 wallet reconciliation closed", ref: "THR-TE-006", tone: "gold" },
-  { id: "AUD-CM-8094", at: at(2, 9, 5), actor: "Brian Otieno", action: "Attachment shared", detail: "SOS certificate uploaded", ref: "ATT-106", tone: "blue" },
+  { id: "AUD-CM-8095", at: at(3, 11, 37), actor: "Oscar Kipkania", action: "Thread archived", detail: "Q3 wallet reconciliation closed", ref: "THR-TE-006", tone: "gold" },
+  { id: "AUD-CM-8094", at: at(2, 9, 5), actor: "Oscar Kipkania", action: "Attachment shared", detail: "SOS certificate uploaded", ref: "ATT-106", tone: "blue" },
   { id: "AUD-CM-8093", at: at(1, 6, 5), actor: "Repayment Bot", action: "Automated reminder", detail: "SOS contribution confirmation", ref: "MSG-4042", tone: "blue" },
-  { id: "AUD-CM-8092", at: at(1, 7, 0), actor: "Brian Otieno", action: "Preference updated", detail: "Statements moved to email primary", ref: "PREF-2", tone: "gold" },
+  { id: "AUD-CM-8092", at: at(1, 7, 0), actor: "Oscar Kipkania", action: "Preference updated", detail: "Statements moved to email primary", ref: "PREF-2", tone: "gold" },
 ];
 
 export const initialCommsDashboard: CommsDashboardData = {

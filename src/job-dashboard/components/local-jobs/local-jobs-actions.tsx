@@ -1059,14 +1059,14 @@ export function LocalAgreementModal({
   amount: number;
 }) {
   const toast = useToast();
-  const [name, setName] = useState("Brian Otieno");
+  const [name, setName] = useState("Oscar Kipkania");
   const [agreed, setAgreed] = useState(false);
   const [signed, setSigned] = useState(false);
   const hash = `0x${Array.from({ length: 8 }, () => Math.floor(Math.random() * 16).toString(16)).join("")}`;
 
   useEffect(() => {
     if (open) {
-      setName("Brian Otieno");
+      setName("Oscar Kipkania");
       setAgreed(false);
       setSigned(false);
     }

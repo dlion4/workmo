@@ -49,7 +49,7 @@ function addAudit(action: string, detail: string, ref: string, tone: SosAuditEve
     {
       id: `AUD-SOS-${4120 + dashboard.audit.length}`,
       at: stamp(),
-      actor: "Brian Otieno",
+      actor: "Oscar Kipkania",
       action,
       detail,
       ref,

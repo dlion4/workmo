@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "@/styles/pages/contracts.css";
+import "@/styles/pages/modern-blocks.css";
 import { ContractsPage } from "@/components/contracts/contracts-page";
 import { getContractsPage } from "@/services/contracts-page.service";
 

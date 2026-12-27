@@ -155,17 +155,17 @@ export const repaymentLoans: RepaymentLoan[] = [
 ];
 
 export const modelHistory: ModelHistoryEntry[] = [
-  { id: "mh-01", at: "28 Jan 2025 · 07:45 EAT", kind: "early-repay", actor: "Brian Otieno", title: "Early repayment applied", detail: "KES 5,000 paid ahead of the February instalment — final instalment reduced.", amountKes: 5000, ref: "WM-LON-2025-00123" },
-  { id: "mh-02", at: "14 Jan 2025 · 13:20 EAT", kind: "auto-collect", actor: "Brian Otieno", title: "Auto-collection switched on", detail: "STK push on the due date via Equity Bank ••••4412.", ref: "WM-LON-2025-00123" },
+  { id: "mh-01", at: "28 Jan 2025 · 07:45 EAT", kind: "early-repay", actor: "Oscar Kipkania", title: "Early repayment applied", detail: "KES 5,000 paid ahead of the February instalment — final instalment reduced.", amountKes: 5000, ref: "WM-LON-2025-00123" },
+  { id: "mh-02", at: "14 Jan 2025 · 13:20 EAT", kind: "auto-collect", actor: "Oscar Kipkania", title: "Auto-collection switched on", detail: "STK push on the due date via Equity Bank ••••4412.", ref: "WM-LON-2025-00123" },
   { id: "mh-03", at: "09 Jan 2025 · 08:10 EAT", kind: "restructure", actor: "Admin · Finance", title: "Restructure approved", detail: "Term extended from 9 to 12 months for the Japan cover after employer start-date change.", ref: "WM-LON-2025-00098" },
-  { id: "mh-04", at: "03 Jan 2025 · 09:20 EAT", kind: "model-locked", actor: "Brian Otieno", title: "Fixed model locked", detail: "12-month fixed schedule at 2.5% interest. 2FA verified.", ref: "WM-LON-2025-00098" },
-  { id: "mh-05", at: "22 Dec 2024 · 08:15 EAT", kind: "model-locked", actor: "Brian Otieno", title: "Fixed model locked", detail: "3-month fixed schedule, 0% interest on local first-month cover.", ref: "WM-LON-2025-00123" },
-  { id: "mh-06", at: "04 Dec 2024 · 10:40 EAT", kind: "model-locked", actor: "Brian Otieno", title: "Advance model locked", detail: "2-month fixed schedule, 0% fee.", ref: "WM-ADV-2024-0455" },
-  { id: "mh-07", at: "14 Oct 2024 · 09:40 EAT", kind: "early-repay", actor: "Brian Otieno", title: "Loan cleared early", detail: "KES 20,000 lump sum closed the Kakamega cover loan 1 month early.", amountKes: 20000, ref: "WM-LON-2024-00098" },
-  { id: "mh-08", at: "02 Nov 2024 · 15:45 EAT", kind: "early-repay", actor: "Brian Otieno", title: "Early settlement", detail: "Mavoko cover loan settled 2 months early — KES 1,100 bonus credited.", amountKes: 30000, ref: "WM-LON-2024-00077" },
+  { id: "mh-04", at: "03 Jan 2025 · 09:20 EAT", kind: "model-locked", actor: "Oscar Kipkania", title: "Fixed model locked", detail: "12-month fixed schedule at 2.5% interest. 2FA verified.", ref: "WM-LON-2025-00098" },
+  { id: "mh-05", at: "22 Dec 2024 · 08:15 EAT", kind: "model-locked", actor: "Oscar Kipkania", title: "Fixed model locked", detail: "3-month fixed schedule, 0% interest on local first-month cover.", ref: "WM-LON-2025-00123" },
+  { id: "mh-06", at: "04 Dec 2024 · 10:40 EAT", kind: "model-locked", actor: "Oscar Kipkania", title: "Advance model locked", detail: "2-month fixed schedule, 0% fee.", ref: "WM-ADV-2024-0455" },
+  { id: "mh-07", at: "14 Oct 2024 · 09:40 EAT", kind: "early-repay", actor: "Oscar Kipkania", title: "Loan cleared early", detail: "KES 20,000 lump sum closed the Kakamega cover loan 1 month early.", amountKes: 20000, ref: "WM-LON-2024-00098" },
+  { id: "mh-08", at: "02 Nov 2024 · 15:45 EAT", kind: "early-repay", actor: "Oscar Kipkania", title: "Early settlement", detail: "Mavoko cover loan settled 2 months early — KES 1,100 bonus credited.", amountKes: 30000, ref: "WM-LON-2024-00077" },
   { id: "mh-09", at: "19 Dec 2023 · 09:00 EAT", kind: "grace-extended", actor: "Admin · Finance", title: "Grace period applied", detail: "7-day grace used on the December instalment — no penalty charged.", ref: "WM-LON-2025-00123" },
-  { id: "mh-10", at: "22 Jul 2023 · 08:05 EAT", kind: "early-repay", actor: "Brian Otieno", title: "Final instalment cleared", detail: "Delivery rider cover loan repaid in full.", amountKes: 8667, ref: "WM-LON-2023-00061" },
-  { id: "mh-11", at: "20 Dec 2022 · 16:00 EAT", kind: "early-repay", actor: "Brian Otieno", title: "Loan cleared", detail: "Bungoma storekeeper cover cleared on schedule.", amountKes: 8000, ref: "WM-LON-2022-00044" },
+  { id: "mh-10", at: "22 Jul 2023 · 08:05 EAT", kind: "early-repay", actor: "Oscar Kipkania", title: "Final instalment cleared", detail: "Delivery rider cover loan repaid in full.", amountKes: 8667, ref: "WM-LON-2023-00061" },
+  { id: "mh-11", at: "20 Dec 2022 · 16:00 EAT", kind: "early-repay", actor: "Oscar Kipkania", title: "Loan cleared", detail: "Bungoma storekeeper cover cleared on schedule.", amountKes: 8000, ref: "WM-LON-2022-00044" },
   { id: "mh-12", at: "11 Aug 2021 · 11:00 EAT", kind: "restructure", actor: "Admin · Finance", title: "Term restructured", detail: "Kapsabet cover extended by 2 months after harvest delay.", ref: "WM-LON-2021-00018" },
 ];
 

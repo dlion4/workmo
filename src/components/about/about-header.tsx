@@ -21,9 +21,7 @@ export function AboutHeader() {
           We exist so <span className="text-primary">upfront cost</span> never blocks a job.
         </h1>
         <p className="wm-enter wm-about-head__sub" style={enterDelay(2)}>
-          For years the job was never the problem — the visa fee, the ticket, the medical test and the "agent's
-          advance" were. WORKMO is Kenya's Work-Now-Pay-Later platform: we pay those costs up front, place you with a
-          verified employer, and you repay only once your salary starts.
+          The job was never the barrier — the upfront costs were. We pay them, place you with a verified employer, and you repay once your salary starts.
         </p>
         <div className="wm-enter d-flex flex-wrap gap-2 mt-4" style={enterDelay(3)}>
           <span className="wm-chip wm-chip--dot wm-chip--ok"><i className="bi bi-building" aria-hidden="true" /> Since 2021 · Nairobi</span>

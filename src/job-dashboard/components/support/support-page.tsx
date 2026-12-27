@@ -137,7 +137,7 @@ export function SupportPage({
           ? {
               ...ticket,
               ...patch,
-              timeline: timelineText ? [...ticket.timeline, { at: "just now · EAT", by: "Brian Otieno", text: timelineText }] : ticket.timeline,
+              timeline: timelineText ? [...ticket.timeline, { at: "just now · EAT", by: "Oscar Kipkania", text: timelineText }] : ticket.timeline,
             }
           : ticket,
       ),
@@ -804,7 +804,7 @@ export function SupportPage({
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         onReply={(text) => {
-          if (activeTicket) updateTicket(activeTicket.id, { lastReply: "just now · EAT", lastReplyBy: "Brian Otieno" }, text);
+          if (activeTicket) updateTicket(activeTicket.id, { lastReply: "just now · EAT", lastReplyBy: "Oscar Kipkania" }, text);
         }}
         onEscalate={() => {
           setDrawerOpen(false);

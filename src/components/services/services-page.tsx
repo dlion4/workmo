@@ -7,6 +7,7 @@ import dynamic from "@/compat/dynamic";
 import { useMemo, useState } from "react";
 import { MarketingNav } from "@/components/marketing/marketing-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
+import { PhotoStrip, NavyBand } from "@/components/marketing/modern-blocks";
 import { ModalLoading } from "@/components/ui/modal-loading";
 import { useDownloadText } from "@/components/ui/use-actions";
 import { ServicesHeader } from "@/components/services/services-header";
@@ -80,8 +81,30 @@ export function ServicesPage() {
             <ServicesGrid services={p.services} rows={p.coverage} />
             <ServicesTraining modules={p.training} fundedBy={fundedBy} />
             <ServicesPipeline steps={p.pipeline} checklists={p.checklists} />
+            {/* who uses these services */}
+            <PhotoStrip
+              label="Who uses these services"
+              title="Handled at every step"
+              photos={[
+                { src: "/images/home/sector-construction.jpg", alt: "Construction worker in helmet", label: "Site crews", note: "Safety boots to permits" },
+                { src: "/images/home/sector-health.jpg", alt: "Nurse in blue scrubs", label: "Care teams", note: "Licensing to placement" },
+                { src: "/images/home/sector-logistics.jpg", alt: "Warehouse forklift operator", label: "Warehouse crews", note: "Certifications to housing" },
+              ]}
+            />
             <ServicesCoverage rows={p.coverage} contracts={p.contracts} />
             <ServicesLevels levels={p.levels} eta={p.eta} />
+            {/* SOS spotlight */}
+            <NavyBand
+              label="Always on"
+              title="The 24/7 SOS line"
+              sub="Funded by your contract — never an extra."
+              points={[
+                { icon: "bi-telephone-inbound-fill", title: "Live agents", body: "Voice, WhatsApp or in-app" },
+                { icon: "bi-geo-alt-fill", title: "Location-aware", body: "Nearest responder, fastest route" },
+                { icon: "bi-people-fill", title: "Family notified", body: "Your contact, kept informed" },
+                { icon: "bi-airplane-fill", title: "Repatriation ready", body: "Covered journey home" },
+              ]}
+            />
             <ServicesCta
               onContact={() => setContactOpen(true)}
               onGuide={() => download("WORKMO-service-guide.txt", guide, "Service guide")}

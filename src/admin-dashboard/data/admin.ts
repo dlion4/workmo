@@ -1,6 +1,6 @@
 import type { AdminApplication, AdminDashboard, AdminIncident, AdminRecord, AdminRecruiter, AdminTeam } from "@/admin-dashboard/types/admin";
 
-const names = ["Brian Otieno", "Faith Chebet", "Hamza Hassan", "Zawadi Mutua", "Amani Wanjiku", "Kelvin Barasa", "Grace Njeri", "Peter Kariuki", "Salim Bakari", "Mercy Wambui", "David Onyango", "Linet Achieng"];
+const names = ["Oscar Kipkania", "Faith Chebet", "Rehema Milimo", "Zawadi Mutua", "Amani Wanjiku", "Kelvin Barasa", "Grace Njeri", "Peter Kariuki", "Salim Bakari", "Mercy Wambui", "David Onyango", "Linet Achieng"];
 const counties = ["Kakamega", "Bungoma", "Nairobi", "Mombasa", "Kisumu", "Trans-Nzoia", "Uasin Gishu", "Nyeri"];
 const regions = ["Saudi Arabia", "UAE", "Kenya", "Japan", "Germany", "Canada", "Qatar", "USA"];
 const date = (n: number) => `2026-12-${String(11 - (n % 9)).padStart(2, "0")}T${String(8 + (n % 8)).padStart(2, "0")}:20:00+03:00`;

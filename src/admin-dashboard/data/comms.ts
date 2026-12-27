@@ -62,9 +62,9 @@ export const AUDIENCES: Audience[] = [
   { id: "sos-workers", label: "SOS watchlist", description: "Abroad workers with active incident coverage", count: 42, tone: "red", icon: "bi-exclamation-octagon" },
 ];
 export const RECIPIENTS: Recipient[] = [
-  { id: "WM-MBR-0001", name: "Brian Otieno", phone: "+254 715 220 841", email: "brian.otieno@example.co.ke", role: "Client", region: "Nairobi", county: "Kisumu", status: "active", consent: { inapp: true, sms: true, whatsapp: true, email: true }, employer: "Al Noor Facilities LLC" },
+  { id: "WM-MBR-0001", name: "Oscar Kipkania", phone: "+254 715 220 841", email: "oscar.kipkania@example.co.ke", role: "Client", region: "Nairobi", county: "Kisumu", status: "active", consent: { inapp: true, sms: true, whatsapp: true, email: true }, employer: "Al Noor Facilities LLC" },
   { id: "WM-MBR-0002", name: "Faith Chebet", phone: "+254 733 908 214", email: "faith.chebet@example.co.ke", role: "Client", region: "Nairobi", county: "Uasin Gishu", status: "active", consent: { inapp: true, sms: true, whatsapp: false, email: true }, employer: "Gulf Horizon Contracting" },
-  { id: "WM-MBR-0003", name: "Hamza Hassan", phone: "+254 701 552 883", email: "hamza.hassan@example.co.ke", role: "Client", region: "Coast", county: "Mombasa", status: "active", consent: { inapp: true, sms: true, whatsapp: true, email: false }, employer: "Doha Hospitality Services" },
+  { id: "WM-MBR-0003", name: "Rehema Milimo", phone: "+254 701 552 883", email: "hamza.hassan@example.co.ke", role: "Client", region: "Coast", county: "Mombasa", status: "active", consent: { inapp: true, sms: true, whatsapp: true, email: false }, employer: "Doha Hospitality Services" },
   { id: "WM-MBR-0004", name: "Zawadi Mutua", phone: "+254 745 119 602", email: "zawadi.mutua@example.co.ke", role: "Client", region: "Upcountry", county: "Kitui", status: "active", consent: { inapp: true, sms: false, whatsapp: true, email: true }, employer: "Sakura Care Partners" },
   { id: "WM-MBR-0005", name: "Amani Wanjiku", phone: "+254 728 447 915", email: "amani.wanjiku@example.co.ke", role: "Client", region: "Nairobi", county: "Nairobi", status: "active", consent: { inapp: true, sms: true, whatsapp: true, email: true }, employer: "Maple Leaf Senior Care" },
   { id: "WM-MBR-0006", name: "Kevin Omondi", phone: "+254 715 220 842", email: "kevin.omondi@example.co.ke", role: "Client", region: "Nairobi", county: "Kisumu", status: "active", consent: { inapp: true, sms: true, whatsapp: true, email: true }, employer: "Al Noor Facilities LLC" },
@@ -72,7 +72,7 @@ export const RECIPIENTS: Recipient[] = [
   { id: "WM-MBR-0008", name: "Rashid Salim", phone: "+254 707 993 456", email: "rashid.salim@example.co.ke", role: "Client", region: "Coast", county: "Mombasa", status: "pending", consent: { inapp: true, sms: true, whatsapp: true, email: false }, employer: "Gulf Horizon Contracting" },
   { id: "WM-MBR-0009", name: "Jane Njeri", phone: "+254 726 554 780", email: "jane.njeri@example.co.ke", role: "Client", region: "Upcountry", county: "Nairobi", status: "active", consent: { inapp: true, sms: true, whatsapp: true, email: true }, employer: "Sakura Care Partners" },
   { id: "WM-MBR-0010", name: "Beatrice Achieng", phone: "+254 731 408 225", email: "beatrice.achieng@example.co.ke", role: "Client", region: "Upcountry", county: "Kisumu", status: "active", consent: { inapp: true, sms: false, whatsapp: false, email: true }, employer: "Doha Hospitality Services" },
-  { id: "WM-RCT-0001", name: "Brian Otieno", phone: "+254 712 334 501", email: "recruiter.brian@workmo.co.ke", role: "Recruiter", region: "Nyanza", county: "Kisumu", status: "active", consent: { inapp: true, sms: true, whatsapp: true, email: true } },
+  { id: "WM-RCT-0001", name: "Oscar Kipkania", phone: "+254 712 334 501", email: "recruiter.brian@workmo.co.ke", role: "Recruiter", region: "Nyanza", county: "Kisumu", status: "active", consent: { inapp: true, sms: true, whatsapp: true, email: true } },
   { id: "WM-RCT-0002", name: "Faith Chebet", phone: "+254 733 908 214", email: "recruiter.faith@workmo.co.ke", role: "Recruiter", region: "Rift Valley", county: "Uasin Gishu", status: "active", consent: { inapp: true, sms: true, whatsapp: true, email: true } },
   { id: "WM-RCT-0005", name: "Amani Wanjiku", phone: "+254 728 447 915", email: "recruiter.amani@workmo.co.ke", role: "Recruiter", region: "Nairobi", county: "Nairobi", status: "active", consent: { inapp: true, sms: true, whatsapp: true, email: true } },
   { id: "WM-RCT-0006", name: "Collins Kiprop", phone: "+254 719 260 348", email: "recruiter.collins@workmo.co.ke", role: "Recruiter", region: "Western", county: "Kakamega", status: "active", consent: { inapp: true, sms: true, whatsapp: true, email: false } },
@@ -122,9 +122,9 @@ export const BROADCASTS: Broadcast[] = BROADCAST_SEEDS.map(([name, subject, temp
 }));
 
 const threadSeed: Array<[string, string, string, string, string, string, CommChannel, number, string]> = [
-  ["Brian Otieno", "Client", "Nairobi", "Kisumu", "Al Noor Facilities LLC", "Repayment plan", "whatsapp", 2, "2026-02-18T09:35:00+03:00"],
+  ["Oscar Kipkania", "Client", "Nairobi", "Kisumu", "Al Noor Facilities LLC", "Repayment plan", "whatsapp", 2, "2026-02-18T09:35:00+03:00"],
   ["Faith Chebet", "Client", "Nairobi", "Uasin Gishu", "Gulf Horizon Contracting", "Document deadline", "whatsapp", 1, "2026-02-18T09:12:00+03:00"],
-  ["Hamza Hassan", "Client", "Coast", "Mombasa", "Doha Hospitality Services", "SOS check-in", "sms", 0, "2026-02-18T08:50:00+03:00"],
+  ["Rehema Milimo", "Client", "Coast", "Mombasa", "Doha Hospitality Services", "SOS check-in", "sms", 0, "2026-02-18T08:50:00+03:00"],
   ["Wanjiru Njoroge", "Team", "Nairobi", "Kiambu", "Recruitment", "Commission payout", "inapp", 1, "2026-02-18T08:25:00+03:00"],
   ["Al Noor Facilities LLC", "Employer", "Saudi Arabia", "Riyadh", "Al Noor Facilities LLC", "March intake", "email", 0, "2026-02-17T17:40:00+03:00"],
   ["Zawadi Mutua", "Client", "Upcountry", "Kitui", "Sakura Care Partners", "Offer letter", "whatsapp", 0, "2026-02-17T16:05:00+03:00"],
@@ -134,14 +134,14 @@ const threadSeed: Array<[string, string, string, string, string, string, CommCha
   ["Sylvia Muthoni", "Team", "Nairobi", "Nairobi", "Verification", "KYC backlog", "inapp", 0, "2026-02-16T11:20:00+03:00"],
 ];
 const THREAD_BODIES: Array<[string, string, "in" | "out", CommChannel, string]> = [
-  ["Hi Brian, your KES 12,500 repayment is due 20 Feb. Can you confirm the M-Pesa channel?", "Achieng' Kamau", "out", "whatsapp", "delivered"],
-  ["Yes admin, I'll pay via Paybill 400200 before Friday.", "Brian Otieno", "in", "whatsapp", "read"],
+  ["Hi Oscar, your KES 12,500 repayment is due 20 Feb. Can you confirm the M-Pesa channel?", "Achieng' Kamau", "out", "whatsapp", "delivered"],
+  ["Yes admin, I'll pay via Paybill 400200 before Friday.", "Oscar Kipkania", "in", "whatsapp", "read"],
   ["Good. I've noted the receipt in your ledger. Keep the confirmation SMS.", "Achieng' Kamau", "out", "whatsapp", "delivered"],
   ["Faith, your medical certificate expires 22 Feb. Upload the renewal to keep the Doha placement moving.", "Sylvia Muthoni", "out", "whatsapp", "read"],
   ["I've uploaded the new certificate. Please check when you can.", "Faith Chebet", "in", "whatsapp", "read"],
   ["Received, Faith. It's in verification; I'll update you today.", "Sylvia Muthoni", "out", "whatsapp", "delivered"],
-  ["Hamza, our Riyadh agent Farah has your case. Are you safe right now?", "Farah Noor", "out", "sms", "read"],
-  ["I'm safe. The employer has given me a new room.", "Hamza Hassan", "in", "sms", "read"],
+  ["Rehema, our Riyadh agent Farah has your case. Are you safe right now?", "Farah Noor", "out", "sms", "read"],
+  ["I'm safe. The employer has given me a new room.", "Rehema Milimo", "in", "sms", "read"],
   ["Good. Keep this number active. We'll check in again at 17:00 EAT.", "Farah Noor", "out", "sms", "delivered"],
   ["Wanjiru, the February payout batch is at KES 3,800. Can you confirm the recruiter list before 15:00?", "Daniel Korir", "out", "inapp", "read"],
   ["Confirmed. Three recruiters have pending change requests; don't release their amounts until approved.", "Wanjiru Njoroge", "in", "inapp", "read"],

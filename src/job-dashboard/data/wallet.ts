@@ -103,7 +103,7 @@ export const walletTypeMeta: Record<WalletTxType, { label: string; tone: string 
 export const walletProfileSeed = {
   walletId: "WM-WAL-0081",
   memberId: "WM-2024-0081",
-  holderName: "Brian Otieno",
+  holderName: "Oscar Kipkania",
   phoneMasked: "+254 7•• ••• •78",
   balanceKes: 18450,
   pendingInKes: 6500,
@@ -196,7 +196,7 @@ export const walletActivitiesSeed: WalletActivity[] = [
   { id: "wa-06", at: "18 Jan 2025 · 16:12 EAT", type: "pay", title: "Merchant pay — King's Supermarket", counterparty: "Till 884122", channel: "Workmo Wallet", amountKes: -2450, balanceAfterKes: 29222, status: "confirmed", ref: "WM-TXN-2025-1161", ledgerRef: "LDG-2025-9618", note: "Household supplies." },
   { id: "wa-07", at: "15 Jan 2025 · 12:10 EAT", type: "virtual-in", title: "Moved from Equity Virtual ••4190", counterparty: "VA-2024-0081", channel: "Virtual Account", amountKes: 20000, balanceAfterKes: 31672, status: "confirmed", ref: "WM-VTX-2025-0351", ledgerRef: "LDG-2025-9580", note: "Funded wallet from December salary." },
   { id: "wa-08", at: "12 Jan 2025 · 09:15 EAT", type: "virtual-out", title: "Moved to Equity Virtual ••4190", counterparty: "VA-2024-0081", channel: "Virtual Account", amountKes: -8000, balanceAfterKes: 11672, status: "confirmed", ref: "WM-TXN-2025-1144", ledgerRef: "LDG-2025-9520", note: "Topped up virtual account before sweep." },
-  { id: "wa-09", at: "10 Jan 2025 · 14:40 EAT", type: "p2p-out", title: "Sent to Hamza Hassan", counterparty: "WM-WAL-0104 · Hamza Hassan", channel: "Workmo Wallet", amountKes: -3000, balanceAfterKes: 19672, status: "confirmed", ref: "WM-P2P-2025-0389", ledgerRef: "LDG-2025-9482", note: "Port gear split — Mombasa." },
+  { id: "wa-09", at: "10 Jan 2025 · 14:40 EAT", type: "p2p-out", title: "Sent to Rehema Milimo", counterparty: "WM-WAL-0104 · Rehema Milimo", channel: "Workmo Wallet", amountKes: -3000, balanceAfterKes: 19672, status: "confirmed", ref: "WM-P2P-2025-0389", ledgerRef: "LDG-2025-9482", note: "Port gear split — Mombasa." },
   { id: "wa-10", at: "04 Jan 2025 · 11:20 EAT", type: "refund", title: "Medical attestation fee refund", counterparty: "WORKMO Facilitation", channel: "Treasury", amountKes: 2800, balanceAfterKes: 22672, status: "confirmed", ref: "WM-REF-2025-0109", ledgerRef: "LDG-2025-9410", note: "Duplicate clinic charge reversed." },
   { id: "wa-11", at: "28 Dec 2024 · 14:25 EAT", type: "loan-disbursement", title: "3-Month Short Loan deposit", counterparty: "WM-ADV-2025-0462", channel: "Treasury", amountKes: 15000, balanceAfterKes: 19872, status: "confirmed", ref: "WM-ADV-2025-0462", ledgerRef: "LDG-2024-9508", note: "Split portion routed to wallet." },
   { id: "wa-12", at: "19 Dec 2024 · 10:05 EAT", type: "savings-out", title: "Withdrew from Emergency Buffer", counterparty: "Savings Goal · sg-02", channel: "Savings Vault", amountKes: 5000, balanceAfterKes: 4872, status: "confirmed", ref: "WM-SAV-2024-0190", ledgerRef: "LDG-2024-9320", note: "December school transport." },
@@ -204,7 +204,7 @@ export const walletActivitiesSeed: WalletActivity[] = [
 
 export const workmoMembers: WorkmoMember[] = [
   { id: "wm-01", walletId: "WM-WAL-0018", name: "Faith Chebet", county: "Bungoma", role: "Ground recruiter", initials: "FC", verified: true, lastSentAt: "22 Jan 2025" },
-  { id: "wm-02", walletId: "WM-WAL-0104", name: "Hamza Hassan", county: "Mombasa", role: "Port logistics", initials: "HH", verified: true, lastSentAt: "10 Jan 2025" },
+  { id: "wm-02", walletId: "WM-WAL-0104", name: "Rehema Milimo", county: "Mombasa", role: "Port logistics", initials: "HH", verified: true, lastSentAt: "10 Jan 2025" },
   { id: "wm-03", walletId: "WM-WAL-0042", name: "Mercy Wanjiru", county: "Nairobi", role: "Care assistant", initials: "MW", verified: true },
   { id: "wm-04", walletId: "WM-WAL-0091", name: "Kelvin Mutua", county: "Machakos", role: "Warehouse lead", initials: "KM", verified: true },
   { id: "wm-05", walletId: "WM-WAL-0117", name: "Aisha Noor", county: "Nairobi", role: "Hospitality", initials: "AN", verified: true },
@@ -232,13 +232,13 @@ export const walletAuditSeed: WalletAuditItem[] = [
   { id: "wau-01", at: "01 Feb 2025 · 14:22 EAT", actor: "System", action: "Deposit pending", ref: "WM-TXN-2025-1204", detail: "M-Pesa STK +KES 6,500 awaiting settlement.", ip: "Daraja Webhook" },
   { id: "wau-02", at: "31 Jan 2025 · 09:00 EAT", actor: "Treasury", action: "Interest posted", ref: "WM-INT-2025-0131", detail: "KES 228 (6.5% p.a. mock) credited to savings.", ip: "Scheduler" },
   { id: "wau-03", at: "28 Jan 2025 · 08:00 EAT", actor: "Scheduler", action: "Auto-save sweep", ref: "WM-SAV-2025-0241", detail: "KES 3,500 moved to Bungoma Plot Deposit.", ip: "Scheduler" },
-  { id: "wau-04", at: "24 Jan 2025 · 10:30 EAT", actor: "Brian Otieno", action: "Withdrawal confirmed", ref: "WM-TXN-2025-1187", detail: "KES 12,000 → Equity ••••4412 · PIN + 2FA verified.", ip: "197.176.42.18" },
+  { id: "wau-04", at: "24 Jan 2025 · 10:30 EAT", actor: "Oscar Kipkania", action: "Withdrawal confirmed", ref: "WM-TXN-2025-1187", detail: "KES 12,000 → Equity ••••4412 · PIN + 2FA verified.", ip: "197.176.42.18" },
   { id: "wau-05", at: "22 Jan 2025 · 17:15 EAT", actor: "Faith Chebet", action: "P2P credit received", ref: "WM-P2P-2025-0412", detail: "+KES 4,500 from WM-WAL-0018.", ip: "Internal" },
-  { id: "wau-06", at: "14 Jan 2025 · 11:22 EAT", actor: "Brian Otieno", action: "Daily cap raised", ref: "WM-2024-0081", detail: "Admin approved daily transfer cap → KES 150,000.", ip: "Admin Co-sign" },
-  { id: "wau-07", at: "10 Jan 2025 · 14:40 EAT", actor: "Brian Otieno", action: "Member P2P sent", ref: "WM-P2P-2025-0389", detail: "KES 3,000 → WM-WAL-0104 (Hamza Hassan) · PIN verified.", ip: "197.176.42.18" },
+  { id: "wau-06", at: "14 Jan 2025 · 11:22 EAT", actor: "Oscar Kipkania", action: "Daily cap raised", ref: "WM-2024-0081", detail: "Admin approved daily transfer cap → KES 150,000.", ip: "Admin Co-sign" },
+  { id: "wau-07", at: "10 Jan 2025 · 14:40 EAT", actor: "Oscar Kipkania", action: "Member P2P sent", ref: "WM-P2P-2025-0389", detail: "KES 3,000 → WM-WAL-0104 (Rehema Milimo) · PIN verified.", ip: "197.176.42.18" },
   { id: "wau-08", at: "04 Jan 2025 · 11:20 EAT", actor: "Treasury", action: "Fee refund posted", ref: "WM-REF-2025-0109", detail: "+KES 2,800 duplicate medical charge reversed.", ip: "Internal" },
   { id: "wau-09", at: "28 Dec 2024 · 14:25 EAT", actor: "Treasury", action: "Loan disbursed", ref: "WM-ADV-2025-0462", detail: "+KES 15,000 credited from 3-Month Short Loan.", ip: "Internal" },
-  { id: "wau-10", at: "22 Jun 2024 · 09:30 EAT", actor: "Brian Otieno", action: "Wallet PIN & 2FA set", ref: "WM-WAL-0081", detail: "4-digit PIN enrolled + TOTP 2FA enabled.", ip: "41.90.64.203" },
+  { id: "wau-10", at: "22 Jun 2024 · 09:30 EAT", actor: "Oscar Kipkania", action: "Wallet PIN & 2FA set", ref: "WM-WAL-0081", detail: "4-digit PIN enrolled + TOTP 2FA enabled.", ip: "41.90.64.203" },
 ];
 
 export const walletFlow7d = [

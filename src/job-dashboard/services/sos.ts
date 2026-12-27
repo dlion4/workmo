@@ -152,7 +152,7 @@ export async function triggerSos(input: TriggerSosInput): Promise<{
       status: "triggered",
       country: input.country,
       city: input.place,
-      worker: "Brian Otieno",
+      worker: "Oscar Kipkania",
       agent,
       agentDesk,
       started: triggeredAt,

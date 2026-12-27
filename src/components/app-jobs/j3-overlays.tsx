@@ -54,7 +54,7 @@ export function ApplyWizardJ3({ data, open, onClose, actions }: { data: JobDetai
         <div>
           <p className="text-secondary" style={{ fontSize: "var(--fs-sm)" }}>We submit this with your application. Fix anything wrong in Settings first.</p>
           <dl className="wm-j3-dl mb-3">
-            <div><dt>Name</dt><dd>Brian Otieno</dd></div>
+            <div><dt>Name</dt><dd>Oscar Kipkania</dd></div>
             <div><dt>Member ID</dt><dd className="wm-num">WM-MBR-00123</dd></div>
             <div><dt>Home county</dt><dd>Bungoma</dd></div>
             <div><dt>Phone</dt><dd className="wm-num">+254 722 118 402</dd></div>
@@ -472,7 +472,7 @@ const ASK_TOPICS = ["Salary or deductions", "Accommodation", "Contract length", 
 export function AskQuestionModal({ data, open, onClose }: { data: JobDetailData | undefined; open: boolean; onClose: () => void }) {
   const toast = useToast();
   const ask = useAskAboutJob();
-  const { register, handleSubmit, reset, formState: { errors } } = useForm<AskValues>({ resolver: zodResolver(askSchema), defaultValues: { name: "Brian Otieno", phone: "+254722118402", topic: "", question: "" } });
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<AskValues>({ resolver: zodResolver(askSchema), defaultValues: { name: "Oscar Kipkania", phone: "+254722118402", topic: "", question: "" } });
   if (!data) return null;
   const close = () => { reset(); onClose(); };
   const onSubmit = handleSubmit((v) => ask.mutate({ jobId: data.row.job.id, question: `${v.topic}: ${v.question}` }, {

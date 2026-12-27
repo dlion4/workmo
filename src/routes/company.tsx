@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "@/styles/pages/company.css";
+import "@/styles/pages/modern-blocks.css";
 import { CompanyPage } from "@/components/company/company-page";
 import { getCompanyProfile, getPartnerEmployers } from "@/services/company.service";
 

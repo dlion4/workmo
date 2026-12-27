@@ -1354,7 +1354,7 @@ export function FinanceSosFundPage() {
                 <CoverageChip status={summary.status} />
               </div>
               <dl className="wm-review mt-3">
-                <div><dt>Member</dt><dd>Brian Otieno · WM-MBR-00001</dd></div>
+                <div><dt>Member</dt><dd>Oscar Kipkania · WM-MBR-00001</dd></div>
                 <div><dt>Coverage tier</dt><dd>{activeTier.name} (cap {kes(activeTier.maxCoverKes)})</dd></div>
                 <div><dt>Personal SOS reserve</dt><dd className="wm-num">{kes(summary.balanceKes)}</dd></div>
                 <div><dt>Host placement</dt><dd>{mandate.hostCountry}</dd></div>
@@ -1367,7 +1367,7 @@ export function FinanceSosFundPage() {
                 type="button"
                 className="btn wm-btn wm-btn--outline"
                 onClick={() => {
-                  saveCsv("workmo-sos-certificate-00081.csv", `Certificate,WM-SOS-CERT-00081\r\nMember,Brian Otieno\r\nTier,${activeTier.name}\r\nBalance KES,${summary.balanceKes}`);
+                  saveCsv("workmo-sos-certificate-00081.csv", `Certificate,WM-SOS-CERT-00081\r\nMember,Oscar Kipkania\r\nTier,${activeTier.name}\r\nBalance KES,${summary.balanceKes}`);
                   notify("Certificate summary saved locally (SIMULATED).", "success");
                 }}
               >

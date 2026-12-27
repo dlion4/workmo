@@ -632,7 +632,7 @@ function FinanceMaster({ onClose, onNavigate }: { open: boolean; onClose: () => 
   const tabs = [...shared, ...moneyTabs];
   const { frame, content } = useDrawerTabs(tabs);
   return (
-    <DrawerFrame title="Financial dashboard" sub="Money console · Brian Otieno" {...frame} onClose={onClose}>
+    <DrawerFrame title="Financial dashboard" sub="Money console · Oscar Kipkania" {...frame} onClose={onClose}>
       {content}
     </DrawerFrame>
   );
@@ -911,7 +911,7 @@ function AdminMaster({ onClose, onNavigate, stats }: { open: boolean; onClose: (
   const tabs = [...shared, ...adminTabs];
   const { frame, content } = useDrawerTabs(tabs);
   return (
-    <DrawerFrame title="Super Admin" sub="Ops command console · Wanjiku Kamau" {...frame} onClose={onClose}>
+    <DrawerFrame title="Super Admin" sub="Ops command console · Daniel Milimo" {...frame} onClose={onClose}>
       {content}
     </DrawerFrame>
   );

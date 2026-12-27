@@ -216,8 +216,8 @@ export const INITIAL_ORG: OrgProfile = {
 
 export const INITIAL_OFFICES: OfficeLocation[] = [
   { id: "WM-OFF-01", city: "Nairobi", county: "Nairobi", label: "Headquarters", address: "4th Floor, Delta Corner, Westlands", phone: "+254 709 442 000", lead: "Achieng' Kamau", hours: "Mon–Fri 07:30–18:00 EAT · Sat 08:30–13:00", isHq: true },
-  { id: "WM-OFF-02", city: "Mombasa", county: "Mombasa", label: "Coast Desk", address: "2nd Floor, City Mall Wing B, Nyali", phone: "+254 709 442 020", lead: "Hamza Hassan", hours: "Mon–Fri 08:00–17:00 EAT" },
-  { id: "WM-OFF-03", city: "Kisumu", county: "Kisumu", label: "Nyanza Hub", address: "Mega Plaza East, Oginga Odinga St", phone: "+254 709 442 030", lead: "Brian Otieno", hours: "Mon–Fri 08:00–17:00 EAT" },
+  { id: "WM-OFF-02", city: "Mombasa", county: "Mombasa", label: "Coast Desk", address: "2nd Floor, City Mall Wing B, Nyali", phone: "+254 709 442 020", lead: "Rehema Milimo", hours: "Mon–Fri 08:00–17:00 EAT" },
+  { id: "WM-OFF-03", city: "Kisumu", county: "Kisumu", label: "Nyanza Hub", address: "Mega Plaza East, Oginga Odinga St", phone: "+254 709 442 030", lead: "Oscar Kipkania", hours: "Mon–Fri 08:00–17:00 EAT" },
   { id: "WM-OFF-04", city: "Eldoret", county: "Uasin Gishu", label: "Rift Valley Desk", address: "3rd Floor, Zion Mall, Uganda Rd", phone: "+254 709 442 040", lead: "Faith Chebet", hours: "Mon–Fri 08:00–17:00 EAT" },
   { id: "WM-OFF-05", city: "Kakamega", county: "Kakamega", label: "Western Intake", address: "Holden Mall, Suite 14, Kenyatta Ave", phone: "+254 709 442 050", lead: "Collins Kiprop", hours: "Mon–Fri 08:00–16:30 EAT" },
 ];

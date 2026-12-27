@@ -31,7 +31,7 @@ function stamp(): string {
 
 function log(action: string, detail: string, ref: string, tone: SettingsAuditEvent["tone"] = "blue") {
   settings.audit = [
-    { id: `AUD-SET-${String(auditCounter++).padStart(4, "0")}`, at: stamp(), actor: "Brian Otieno", action, detail, ref, tone },
+    { id: `AUD-SET-${String(auditCounter++).padStart(4, "0")}`, at: stamp(), actor: "Oscar Kipkania", action, detail, ref, tone },
     ...settings.audit,
   ].slice(0, 40);
   settings.updatedAt = stamp();
@@ -178,7 +178,7 @@ export async function exportFinanceData(includeAudit: boolean): Promise<{ fileNa
   await latency(680);
   const lines: string[] = [
     "WORKMO finance data export (SIMULATED)",
-    `Member,Brian Otieno · WM-MBR-00001`,
+    `Member,Oscar Kipkania · WM-MBR-00001`,
     `Exported EAT,${stamp()}`,
     `Wallet PIN set,${settings.security.pinSet}`,
     `2FA method,${settings.security.twoFactorMethod}`,

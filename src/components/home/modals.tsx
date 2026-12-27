@@ -364,7 +364,7 @@ export function ContactModal({ open, onClose, defaults, title = "Contact WORKMO"
           <div className="row g-3">
             <div className="col-12 col-md-6">
               <label htmlFor="ct-name" className="form-label fw-semibold">Full name</label>
-              <input id="ct-name" className={`form-control${errors.name ? " is-invalid" : ""}`} placeholder="e.g. Brian Otieno" {...register("name")} />
+              <input id="ct-name" className={`form-control${errors.name ? " is-invalid" : ""}`} placeholder="e.g. Oscar Kipkania" {...register("name")} />
               {errors.name ? <div className="invalid-feedback">{errors.name.message}</div> : null}
             </div>
             <div className="col-12 col-md-6">

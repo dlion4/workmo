@@ -2,7 +2,7 @@
 
 import type { SavedFilterSet, WorkerProfile } from "@/types/app";
 
-/** Brian's onboarding preferences (would come from the A-3 draft in Phase 2). */
+/** Oscar's onboarding preferences (would come from the A-3 draft in Phase 2). */
 export const BRIAN_PROFILE: WorkerProfile = {
   regions: ["gulf", "europe"],
   sectors: ["security", "hospitality", "driver"],

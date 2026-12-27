@@ -29,7 +29,7 @@ function stamp(): string {
 
 function log(action: string, detail: string, ref: string, tone: CommsAuditEvent["tone"] = "blue") {
   dashboard.audit = [
-    { id: `AUD-CM-${String(auditCounter++).padStart(4, "0")}`, at: stamp(), actor: "Brian Otieno", action, detail, ref, tone },
+    { id: `AUD-CM-${String(auditCounter++).padStart(4, "0")}`, at: stamp(), actor: "Oscar Kipkania", action, detail, ref, tone },
     ...dashboard.audit,
   ].slice(0, 40);
 }
@@ -70,7 +70,7 @@ export async function sendCommsMessage(input: {
     id: `MSG-${String(msgCounter).padStart(4, "0")}`,
     threadId: thread.id,
     direction: "out",
-    author: "Brian Otieno",
+    author: "Oscar Kipkania",
     body: input.body.trim(),
     at: now,
     channel: input.channel,

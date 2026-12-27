@@ -57,7 +57,7 @@ const ticket = (
   attachments: supportAttachments.filter((attachment) => attachmentIds.includes(attachment.id)),
   relatedRef,
   timeline: [
-    event(`${id}-1`, createdAt, "Brian Otieno", "Ticket opened", message),
+    event(`${id}-1`, createdAt, "Oscar Kipkania", "Ticket opened", message),
     event(`${id}-2`, updatedAt, assignedTo, status === "awaiting-member" ? "More information requested" : "Finance review updated", status === "resolved" || status === "closed" ? "Case resolved and linked to the ledger record." : "The finance desk is reviewing the supplied references."),
   ],
 });
@@ -162,7 +162,7 @@ export const supportTransactions: SupportTransaction[] = [
   { id: "WM-TXN-2026-01844", date: at(10, 15, 44), label: "Equity EFT · account ••••4190", amountKes: 15_000, channel: "Bank EFT", status: "processing" },
   { id: "WM-TXN-2026-01842", date: at(10, 10, 12), label: "M-Pesa withdrawal · awaiting submit", amountKes: 4_500, channel: "M-Pesa B2C", status: "processing" },
   { id: "WM-TXN-2026-01839", date: at(9, 16, 26), label: "Co-op Bank · account ••••9881", amountKes: 8_000, channel: "Bank EFT", status: "settled" },
-  { id: "WM-TXN-2026-01834", date: at(8, 12, 2), label: "Airtel Money · Hamza Hassan", amountKes: 3_200, channel: "Airtel Money", status: "processing" },
+  { id: "WM-TXN-2026-01834", date: at(8, 12, 2), label: "Airtel Money · Rehema Milimo", amountKes: 3_200, channel: "Airtel Money", status: "processing" },
   { id: "WM-TXN-2026-01830", date: at(7, 17, 21), label: "M-Pesa destination validation", amountKes: 5_000, channel: "M-Pesa B2C", status: "failed" },
   { id: "WM-TXN-2026-01822", date: at(6, 11, 8), label: "KCB Bank · account ••••5225", amountKes: 12_000, channel: "Bank EFT", status: "settled" },
   { id: "WM-TXN-2026-01818", date: at(5, 9, 41), label: "Journey Savings reversal", amountKes: 2_500, channel: "WORKMO ledger", status: "reversed" },
@@ -172,7 +172,7 @@ export const supportTransactions: SupportTransaction[] = [
 
 export const supportAudit: SupportAuditEvent[] = [
   { id: "AUD-SUP-6201", at: at(11, 9, 40), actor: "Wanjiku Mwangi", action: "Member reply requested", detail: "Restructure request needs a reason and proposed date", ref: "WM-SUP-2026-0180", tone: "gold" },
-  { id: "AUD-SUP-6200", at: at(11, 9, 20), actor: "Brian Otieno", action: "Receipt attached", detail: "Withdrawal receipt linked to the open ticket", ref: "SUP-ATT-002", tone: "blue" },
+  { id: "AUD-SUP-6200", at: at(11, 9, 20), actor: "Oscar Kipkania", action: "Receipt attached", detail: "Withdrawal receipt linked to the open ticket", ref: "SUP-ATT-002", tone: "blue" },
   { id: "AUD-SUP-6199", at: at(11, 7, 30), actor: "Amani Ochieng", action: "Ticket prioritised", detail: "Pending Equity EFT assigned to Treasury", ref: "WM-SUP-2026-0179", tone: "red" },
   { id: "AUD-SUP-6198", at: at(10, 18, 20), actor: "WORKMO support", action: "Ticket resolved", detail: "Statement signature verified locally", ref: "WM-SUP-2026-0178", tone: "green" },
   { id: "AUD-SUP-6197", at: at(9, 16, 20), actor: "Salim Bakari", action: "SOS balance confirmed", detail: "Claim and remaining fund balance shared", ref: "WM-SUP-2026-0175", tone: "green" },

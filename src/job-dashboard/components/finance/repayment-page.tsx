@@ -628,7 +628,7 @@ export function RepaymentPage({
         totalKes={activeSummary.totalKes}
         onLocked={(ref, lockedModel) => {
           setLoans((current) => current.map((item) => (item.ref === ref ? { ...item, lockedModel, lockedAt: "just now · EAT", termMonths: activeSummary.months, instalmentKes: activeSummary.instalmentKes } : item)));
-          setHistory((current) => [{ id: `mh-${Date.now()}`, at: "just now · EAT", kind: "model-locked", actor: "Brian Otieno", title: `${modelLabels[lockedModel].label} model locked`, detail: `Term ${activeSummary.months} months · ${kes(activeSummary.instalmentKes)} per month · 2FA verified.`, ref }, ...current]);
+          setHistory((current) => [{ id: `mh-${Date.now()}`, at: "just now · EAT", kind: "model-locked", actor: "Oscar Kipkania", title: `${modelLabels[lockedModel].label} model locked`, detail: `Term ${activeSummary.months} months · ${kes(activeSummary.instalmentKes)} per month · 2FA verified.`, ref }, ...current]);
         }}
       />
 
@@ -638,7 +638,7 @@ export function RepaymentPage({
         loan={loan}
         onApplied={(newBalance, amount) => {
           setLoans((current) => current.map((item) => (item.ref === loan.ref ? { ...item, outstandingKes: newBalance, repaidKes: item.repaidKes + amount, status: newBalance === 0 ? "settled" : item.status } : item)));
-          setHistory((current) => [{ id: `mh-${Date.now()}`, at: "just now · EAT", kind: "early-repay", actor: "Brian Otieno", title: "Early repayment applied", detail: `${kes(amount)} applied to ${loan.ref}. New balance ${kes(newBalance)}.`, amountKes: amount, ref: loan.ref }, ...current]);
+          setHistory((current) => [{ id: `mh-${Date.now()}`, at: "just now · EAT", kind: "early-repay", actor: "Oscar Kipkania", title: "Early repayment applied", detail: `${kes(amount)} applied to ${loan.ref}. New balance ${kes(newBalance)}.`, amountKes: amount, ref: loan.ref }, ...current]);
         }}
       />
 
@@ -652,7 +652,7 @@ export function RepaymentPage({
         channel={autoCollection.channel}
         onSaved={(enabled, channel, graceDays) => {
           setAutoCollection((current) => ({ ...current, enabled, channel, graceDays, lastAttempt: "just now · EAT", lastResult: enabled ? "pending" : "skipped" }));
-          setHistory((current) => [{ id: `mh-${Date.now()}`, at: "just now · EAT", kind: "auto-collect", actor: "Brian Otieno", title: enabled ? "Auto-collection switched on" : "Auto-collection paused", detail: `${channel} · grace ${graceDays} days.`, ref: loan.ref }, ...current]);
+          setHistory((current) => [{ id: `mh-${Date.now()}`, at: "just now · EAT", kind: "auto-collect", actor: "Oscar Kipkania", title: enabled ? "Auto-collection switched on" : "Auto-collection paused", detail: `${channel} · grace ${graceDays} days.`, ref: loan.ref }, ...current]);
         }}
       />
 

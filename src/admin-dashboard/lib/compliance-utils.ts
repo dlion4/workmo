@@ -22,7 +22,7 @@ export function toCsv(rows: Record<string, unknown>[]): string {
   return [keys.join(","), ...rows.map((r) => keys.map((k) => csvCell(r[k])).join(","))].join("\n");
 }
 export const SAMPLE_FIELDS: Record<string, string> = {
-  worker_name: "Brian Otieno", employer_name: "Al Noor Facilities LLC", salary_kes: "85,000",
+  worker_name: "Oscar Kipkania", employer_name: "Al Noor Facilities LLC", salary_kes: "85,000",
   job_country: "Saudi Arabia", principal_kes: "180,000", instalment_kes: "15,000", term_months: "12",
   endowment_ref: "WM-END-2026-014", covered_amount_kes: "220,000", sponsor_name: "Mombasa Education Trust",
   sponsor_amount_kes: "150,000", recruiter_name: "Faith Chebet", commission_model: "per-head", rate_kes: "500",

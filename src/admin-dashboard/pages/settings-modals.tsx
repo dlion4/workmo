@@ -571,7 +571,7 @@ function TestWebhookModal() {
     >
       <div className="wm-set-form-stack">
         <div><label className="wm-set-label" htmlFor="wm-tw-ev">Event type</label><select id="wm-tw-ev" className="form-select" value={ev} onChange={(e) => setEv(e.target.value)}>{wh.events.map((e) => <option key={e} value={e}>{e}</option>)}</select></div>
-        <pre className="wm-set-pre">{JSON.stringify({ id: "evt_sim_test", event: ev, createdAt: "2026-02-18T09:42:00+03:00", data: { ref: "WM-SIM-001", actor: "Brian Otieno", amountKes: 12500 } }, null, 2)}</pre>
+        <pre className="wm-set-pre">{JSON.stringify({ id: "evt_sim_test", event: ev, createdAt: "2026-02-18T09:42:00+03:00", data: { ref: "WM-SIM-001", actor: "Oscar Kipkania", amountKes: 12500 } }, null, 2)}</pre>
         {result && (
           <div className="wm-set-hash">
             <i className="bi bi-check-circle-fill" />

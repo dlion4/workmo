@@ -149,16 +149,16 @@ const at = (day: number, hour: number, minute: number) =>
   `2026-12-${String(day).padStart(2, "0")}T${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:00+03:00`;
 
 export const accessMocks: StatementAccessEvent[] = [
-  { id: "ACC-STM-3021", at: at(11, 9, 40), actor: "Brian Otieno", action: "Generation queued · wallet Dec 2026", ref: "WM-STM-2026-0112", channel: "web", tone: "gold" },
-  { id: "ACC-STM-3020", at: at(10, 18, 2), actor: "Brian Otieno", action: "Downloaded PDF · wallet Nov 2026", ref: "WM-STM-2026-0111", channel: "export", tone: "blue" },
+  { id: "ACC-STM-3021", at: at(11, 9, 40), actor: "Oscar Kipkania", action: "Generation queued · wallet Dec 2026", ref: "WM-STM-2026-0112", channel: "web", tone: "gold" },
+  { id: "ACC-STM-3020", at: at(10, 18, 2), actor: "Oscar Kipkania", action: "Downloaded PDF · wallet Nov 2026", ref: "WM-STM-2026-0111", channel: "export", tone: "blue" },
   { id: "ACC-STM-3019", at: at(10, 17, 55), actor: "WORKMO ledger", action: "HMAC signature verified", ref: "WM-STM-2026-0111", channel: "system", tone: "green" },
-  { id: "ACC-STM-3018", at: at(9, 12, 14), actor: "Brian Otieno", action: "Share link created · 48h expiry", ref: "WM-STM-2026-0110", channel: "share", tone: "gold" },
+  { id: "ACC-STM-3018", at: at(9, 12, 14), actor: "Oscar Kipkania", action: "Share link created · 48h expiry", ref: "WM-STM-2026-0110", channel: "share", tone: "gold" },
   { id: "ACC-STM-3017", at: at(8, 8, 30), actor: "Faith Chebet", action: "Viewed shared statement", ref: "WM-STM-2026-0110", channel: "share", tone: "blue" },
   { id: "ACC-STM-3016", at: at(7, 16, 45), actor: "WORKMO ledger", action: "Generation failed · bank feed gap", ref: "WM-STM-2026-0102", channel: "system", tone: "red" },
-  { id: "ACC-STM-3015", at: at(6, 10, 5), actor: "Brian Otieno", action: "Downloaded XLSX · loan Nov 2026", ref: "WM-STM-2026-0109", channel: "export", tone: "blue" },
-  { id: "ACC-STM-3014", at: at(5, 14, 22), actor: "Brian Otieno", action: "KRA summary draft opened · 2026", ref: "TAX-2026", channel: "web", tone: "blue" },
+  { id: "ACC-STM-3015", at: at(6, 10, 5), actor: "Oscar Kipkania", action: "Downloaded XLSX · loan Nov 2026", ref: "WM-STM-2026-0109", channel: "export", tone: "blue" },
+  { id: "ACC-STM-3014", at: at(5, 14, 22), actor: "Oscar Kipkania", action: "KRA summary draft opened · 2026", ref: "TAX-2026", channel: "web", tone: "blue" },
   { id: "ACC-STM-3013", at: at(4, 9, 0), actor: "WORKMO ledger", action: "Monthly statements issued", ref: "BATCH-2026-11", channel: "system", tone: "green" },
-  { id: "ACC-STM-3012", at: at(3, 11, 37), actor: "Brian Otieno", action: "Share link revoked", ref: "WM-STM-2026-0106", channel: "share", tone: "red" },
+  { id: "ACC-STM-3012", at: at(3, 11, 37), actor: "Oscar Kipkania", action: "Share link revoked", ref: "WM-STM-2026-0106", channel: "share", tone: "red" },
 ];
 
 export const initialStatementsDashboard: StatementsDashboardData = {

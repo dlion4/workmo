@@ -949,8 +949,8 @@ export function ShareInstructionsModal({ open, onClose, destination }: { open: b
   const toast = useToast();
   const meta = depositDestinationMeta[destination];
   const text = destination === "virtual"
-    ? `Send KES to Equity Bank, Account 2201••••4190 (Brian Otieno · WORKMO). Sort EQBLKE068.`
-    : `Send KES to Workmo Wallet WM-WAL-0081 (Brian Otieno) via P2P or M-Pesa Paybill 247247.`;
+    ? `Send KES to Equity Bank, Account 2201••••4190 (Oscar Kipkania · WORKMO). Sort EQBLKE068.`
+    : `Send KES to Workmo Wallet WM-WAL-0081 (Oscar Kipkania) via P2P or M-Pesa Paybill 247247.`;
   return (
     <Overlay open={open} onClose={onClose} title="Share deposit instructions" subtitle={meta.label} eyebrow="Share" size="sm"
       footer={<button type="button" className="wm-btn wm-btn--primary wm-btn--sm" onClick={onClose}>Done</button>}>
@@ -1021,12 +1021,12 @@ export function DestinationInstructionsModal({
     ? [
         { label: "Paybill", value: "247247" },
         { label: "Account number", value: "22010819004190" },
-        { label: "Account name", value: "Brian Otieno · WORKMO" },
+        { label: "Account name", value: "Oscar Kipkania · WORKMO" },
         { label: "Bank", value: "Equity Bank Kenya" },
       ]
     : [
         { label: "Wallet ID", value: "WM-WAL-0081" },
-        { label: "P2P name", value: "Brian Otieno" },
+        { label: "P2P name", value: "Oscar Kipkania" },
         { label: "M-Pesa line (STK)", value: "+254 712 345 678" },
       ];
   return (

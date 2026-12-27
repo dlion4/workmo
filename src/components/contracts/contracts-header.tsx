@@ -19,8 +19,7 @@ export function ContractsHeader({ contracts }: { contracts: ContractInfo[] }) {
           Pick the contract that fits you. <span className="text-primary">We tell you exactly what we cover.</span>
         </h1>
         <p className="wm-ct-head__sub wm-enter" style={enterDelay(2)}>
-          Every contract shows, line by line, who pays for your passport, medical, visa, ticket and training — before the
-          job is secured and before you sign anything. Honesty is the product.
+          Line-by-line coverage for passport, medical, visa, ticket and training — shown before you sign.
         </p>
         <div className="d-flex flex-wrap gap-2 mb-4 wm-enter" style={enterDelay(3)}>
           {contracts.map((c) => (
