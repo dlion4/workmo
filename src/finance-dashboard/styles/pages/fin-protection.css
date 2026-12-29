@@ -1,0 +1,145 @@
+/* Protection Center (/finance/protection) — Financial dashboard kit. */
+
+.wm-prt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.wm-prt-tabs button {
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--surface-1, #fff);
+  color: inherit;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+.wm-prt-tabs button[aria-selected="true"] {
+  background: var(--brand-primary, #2563eb);
+  border-color: var(--brand-primary, #2563eb);
+  color: #fff;
+}
+
+.wm-prt-policy {
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 14px;
+  padding: 0.95rem 1.05rem;
+  background: var(--surface-1, #fff);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.wm-prt-policy .bi {
+  font-size: 1.25rem;
+  color: var(--brand-primary, #2563eb);
+}
+.wm-prt-policy ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.75rem;
+  color: var(--text-muted, #475569);
+}
+
+.wm-prt-claim {
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 14px;
+  padding: 0.95rem 1.05rem;
+  height: 100%;
+}
+.wm-prt-steps {
+  display: flex;
+  gap: 0;
+  margin: 0.6rem 0 0;
+  list-style: none;
+  padding: 0;
+}
+.wm-prt-steps li {
+  flex: 1;
+  text-align: center;
+  font-size: 0.62rem;
+  color: var(--text-muted, #64748b);
+  position: relative;
+  padding-top: 14px;
+}
+.wm-prt-steps li::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: rgba(148, 163, 184, 0.4);
+}
+.wm-prt-steps li:first-child::before {
+  display: none;
+}
+.wm-prt-steps li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid rgba(148, 163, 184, 0.7);
+}
+.wm-prt-steps li.is-done {
+  color: var(--text-muted, #334155);
+  font-weight: 600;
+}
+.wm-prt-steps li.is-done::after {
+  background: var(--brand-primary, #2563eb);
+  border-color: var(--brand-primary, #2563eb);
+}
+.wm-prt-steps li.is-done::before {
+  background: var(--brand-primary, #2563eb);
+}
+
+.wm-prt-dep {
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  height: 100%;
+}
+
+.wm-prt-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+.wm-prt-faq summary::marker {
+  color: var(--brand-primary, #2563eb);
+}
+.wm-prt-faq p {
+  font-size: 0.8rem;
+  color: var(--text-muted, #475569);
+  margin: 0.4rem 0 0;
+}
+
+.wm-prt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.wm-prt-badge--paid { background: rgba(5, 150, 105, 0.12); color: #059669; border-color: rgba(5, 150, 105, 0.35); }
+.wm-prt-badge--under-review { background: rgba(217, 119, 6, 0.12); color: #d97706; border-color: rgba(217, 119, 6, 0.35); }
+.wm-prt-badge--active-from-departure { background: rgba(37, 99, 235, 0.1); color: #2563eb; border-color: rgba(37, 99, 235, 0.35); }
+.wm-prt-badge--active { background: rgba(5, 150, 105, 0.12); color: #059669; border-color: rgba(5, 150, 105, 0.35); }
+
+.wm-prt-actions .btn {
+  border-radius: 10px;
+}

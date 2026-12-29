@@ -22,6 +22,12 @@ import {
   type MoneyMoveKind,
 } from "@/job-dashboard/components/finance/finance-overlays";
 import { chipStyle, kes } from "@/job-dashboard/lib/format";
+import { CrossLinkChip } from "@/components/shared/cross-link-chip";
+import { StatusChip } from "@/components/shared/status-chip";
+import { WORK_LOAN } from "@/data/loans";
+import { PLACEMENT } from "@/data/app-status";
+import { daysToNextMonthly, nextMonthlyDate } from "@/lib/demo-clock";
+import { daysUntil, fmtDay } from "@/lib/format-kit";
 import type { FinanceAlert, FinanceLoan, FinanceTransaction } from "@/job-dashboard/data/finance";
 
 const alertTone = (priority: string) =>
@@ -140,10 +146,7 @@ export function FinancePage({
   const activeLoans = loans.filter((loan) => loan.status === "repaying");
   const primaryLoan = activeLoans[0] ?? loans[0];
   const repaidPct = primaryLoan ? Math.round((primaryLoan.repaidKes / primaryLoan.totalRepayableKes) * 100) : 0;
-  const daysToNext = Math.max(
-    0,
-    Math.ceil((new Date("2025-02-05T07:00:00Z").getTime() - new Date("2025-02-02T19:00:00Z").getTime()) / 86400000),
-  );
+  const daysToNext = daysToNextMonthly(5);
   const recentTx = txList.slice(0, 6);
   const walletTxs = txList.slice(0, 5);
   const unreadAlerts = alertList.filter((alert) => !alert.read);
@@ -183,7 +186,7 @@ export function FinancePage({
         <div className="wm-fin-ribbon-item wm-fin-ribbon-item--accent">
           <div className="wm-label">Next instalment</div>
           <div className="wm-num wm-fin-ribbon-value">{kes(summary.nextInstalmentKes)}</div>
-          <div className="wm-fin-ribbon-note">05 Feb 2025 · in {daysToNext} days</div>
+          <div className="wm-fin-ribbon-note">{nextMonthlyDate(5)} · in {daysToNext} days</div>
         </div>
         <div className="wm-fin-ribbon-item">
           <div className="wm-label">SOS fund</div>
@@ -194,6 +197,45 @@ export function FinancePage({
           <div className="wm-label">Advances eligible</div>
           <div className="wm-num wm-fin-ribbon-value">{kes(advances.eligibleKes)}</div>
           <div className="wm-fin-ribbon-note">0% fee · up to 3 months</div>
+        </div>
+      </section>
+
+      {/* S1b — YOUR JOB (sync bridge) ------------------------------------ */}
+      <section className="wm-section wm-reveal mt-3" aria-labelledby="f1-job">
+        <div className="wm-section-head">
+          <div>
+            <h2 className="wm-section-title" id="f1-job">
+              <i className="bi bi-geo-alt" aria-hidden="true" style={{ color: "var(--brand-primary)" }} />
+              Your job
+            </h2>
+            <p className="wm-section-sub">Where the money comes from — placement, salary and the repayment trigger, synced live with the Jobs dashboard.</p>
+          </div>
+          <CrossLinkChip href="/app/placement" icon="bi-geo-alt" label="Open My Placement" title="Full 24-month placement record on the Jobs dashboard" solid />
+        </div>
+        <div className="p-3" style={{ border: "1px dashed var(--border-subtle, #cbd5e1)", borderRadius: 12, background: "var(--surface-1, rgba(148,163,184,0.08))" }}>
+          <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <strong style={{ fontSize: "0.88rem" }}>{PLACEMENT.jobTitle} · {PLACEMENT.employerName}</strong>
+            <StatusChip domain="application" value="approved" />
+            <span className="wm-chip wm-chip--neutral">{PLACEMENT.city}, {PLACEMENT.country}</span>
+          </div>
+          <div className="row g-2" style={{ fontSize: "0.76rem" }}>
+            <div className="col-6 col-md-3">
+              <div className="wm-muted">Departs</div>
+              <div style={{ fontWeight: 600 }}>{fmtDay(PLACEMENT.startDate)} · in {daysUntil(PLACEMENT.startDate)} days</div>
+            </div>
+            <div className="col-6 col-md-3">
+              <div className="wm-muted">Monthly salary</div>
+              <div style={{ fontWeight: 600 }}>{kes(PLACEMENT.monthlySalaryKes)}</div>
+            </div>
+            <div className="col-6 col-md-3">
+              <div className="wm-muted">First payday</div>
+              <div style={{ fontWeight: 600 }}>28 Feb 2027 · first remittance</div>
+            </div>
+            <div className="col-6 col-md-3">
+              <div className="wm-muted">Loan being repaid</div>
+              <div style={{ fontWeight: 600 }}>{WORK_LOAN.id} · {kes(WORK_LOAN.balanceKes)} left</div>
+            </div>
+          </div>
         </div>
       </section>
 

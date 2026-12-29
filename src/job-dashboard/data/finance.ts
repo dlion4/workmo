@@ -1,3 +1,8 @@
+/* S-1/S-8 · Loans come from the unified registry (src/data/loans.ts); next-due
+   dates are derived from the demo clock so no instalment looks overdue. */
+import { LEGACY_LOAN, WORK_LOAN } from "@/data/loans";
+import { nextMonthlyDate, nextMonthlyDue } from "@/lib/demo-clock";
+
 export type FinanceTxType =
   | "disbursement"
   | "repayment"
@@ -137,7 +142,7 @@ export const financeTransactions: FinanceTransaction[] = [
 export const financeLoans: FinanceLoan[] = [
   {
     id: "loan-01",
-    ref: "WM-LON-2025-00123",
+    ref: "WM-LON-2026-00241",
     contractType: "Local First-Month Cover",
     employer: "Mombasa Port Logistics",
     principalKes: 45000,
@@ -147,15 +152,15 @@ export const financeLoans: FinanceLoan[] = [
     repaymentModel: "fixed",
     termMonths: 3,
     instalmentKes: 15000,
-    nextInstalmentAt: "05 Feb 2025 · 07:00 EAT",
+    nextInstalmentAt: nextMonthlyDue(5),
     balanceKes: 30000,
     repaidKes: 15000,
     status: "repaying",
     channel: "Equity Bank ••••4412",
     schedule: [
       { period: 1, date: "05 Jan 2025", instalmentKes: 15000, principalKes: 15000, balanceKes: 30000, status: "paid" },
-      { period: 2, date: "05 Feb 2025", instalmentKes: 15000, principalKes: 15000, balanceKes: 15000, status: "due" },
-      { period: 3, date: "05 Mar 2025", instalmentKes: 15000, principalKes: 15000, balanceKes: 0, status: "scheduled" },
+      { period: 2, date: nextMonthlyDate(5), instalmentKes: 15000, principalKes: 15000, balanceKes: 15000, status: "due" },
+      { period: 3, date: "05 Feb 2027", instalmentKes: 15000, principalKes: 15000, balanceKes: 0, status: "scheduled" },
     ],
   },
   {
@@ -170,15 +175,15 @@ export const financeLoans: FinanceLoan[] = [
     repaymentModel: "fixed",
     termMonths: 12,
     instalmentKes: 10250,
-    nextInstalmentAt: "10 Feb 2025 · 07:00 EAT",
+    nextInstalmentAt: nextMonthlyDue(10),
     balanceKes: 112750,
     repaidKes: 10250,
     status: "repaying",
     channel: "Virtual account ••4190",
     schedule: [
       { period: 1, date: "10 Jan 2025", instalmentKes: 10250, principalKes: 10250, balanceKes: 112750, status: "paid" },
-      { period: 2, date: "10 Feb 2025", instalmentKes: 10250, principalKes: 10250, balanceKes: 102500, status: "due" },
-      { period: 3, date: "10 Mar 2025", instalmentKes: 10250, principalKes: 10250, balanceKes: 92250, status: "scheduled" },
+      { period: 2, date: nextMonthlyDate(10), instalmentKes: 10250, principalKes: 10250, balanceKes: 102500, status: "due" },
+      { period: 3, date: "10 Feb 2027", instalmentKes: 10250, principalKes: 10250, balanceKes: 92250, status: "scheduled" },
     ],
   },
   {
@@ -193,14 +198,14 @@ export const financeLoans: FinanceLoan[] = [
     repaymentModel: "fixed",
     termMonths: 2,
     instalmentKes: 10000,
-    nextInstalmentAt: "10 Feb 2025 · 07:00 EAT",
+    nextInstalmentAt: nextMonthlyDue(10),
     balanceKes: 10000,
     repaidKes: 10000,
     status: "repaying",
     channel: "Virtual account ••4190",
     schedule: [
       { period: 1, date: "10 Jan 2025", instalmentKes: 10000, principalKes: 10000, balanceKes: 10000, status: "paid" },
-      { period: 2, date: "10 Feb 2025", instalmentKes: 10000, principalKes: 10000, balanceKes: 0, status: "due" },
+      { period: 2, date: nextMonthlyDate(10), instalmentKes: 10000, principalKes: 10000, balanceKes: 0, status: "due" },
     ],
   },
   { id: "loan-04", ref: "WM-LON-2024-00098", contractType: "Local First-Month Cover", employer: "Kakamega Community Health", principalKes: 30000, interestPct: 0, totalRepayableKes: 30000, disbursedAt: "12 Sep 2024 · 08:50 EAT", repaymentModel: "fixed", termMonths: 3, instalmentKes: 10000, nextInstalmentAt: "Settled 14 Oct 2024", balanceKes: 0, repaidKes: 30000, status: "settled", channel: "KCB ••••9071", schedule: [{ period: 1, date: "12 Oct 2024", instalmentKes: 10000, principalKes: 10000, balanceKes: 20000, status: "paid" }, { period: 2, date: "12 Oct 2024", instalmentKes: 10000, principalKes: 10000, balanceKes: 10000, status: "paid" }, { period: 3, date: "14 Oct 2024", instalmentKes: 10000, principalKes: 10000, balanceKes: 0, status: "paid" }] },
@@ -210,6 +215,53 @@ export const financeLoans: FinanceLoan[] = [
   { id: "loan-08", ref: "WM-LON-2021-00033", contractType: "Total Cover", employer: "Al Noor Facilities", principalKes: 118000, interestPct: 2, totalRepayableKes: 120360, disbursedAt: "04 Oct 2021 · 09:20 EAT", repaymentModel: "fixed", termMonths: 12, instalmentKes: 10030, nextInstalmentAt: "Settled 02 Oct 2022", balanceKes: 0, repaidKes: 120360, status: "settled", channel: "Equity Bank ••••2209", schedule: [{ period: 1, date: "04 Nov 2021", instalmentKes: 10030, principalKes: 10030, balanceKes: 110330, status: "paid" }, { period: 2, date: "04 Dec 2021", instalmentKes: 10030, principalKes: 10030, balanceKes: 100300, status: "paid" }, { period: 3, date: "02 Oct 2022", instalmentKes: 10030, principalKes: 10030, balanceKes: 0, status: "paid" }] },
   { id: "loan-09", ref: "WM-LON-2021-00018", contractType: "Local First-Month Cover", employer: "Kapsabet Growers", principalKes: 22000, interestPct: 0, totalRepayableKes: 22000, disbursedAt: "13 Aug 2021 · 11:00 EAT", repaymentModel: "fixed", termMonths: 3, instalmentKes: 7333, nextInstalmentAt: "Settled 11 Nov 2021", balanceKes: 0, repaidKes: 22000, status: "settled", channel: "KCB ••••2138", schedule: [{ period: 1, date: "13 Sep 2021", instalmentKes: 7333, principalKes: 7333, balanceKes: 14667, status: "paid" }, { period: 2, date: "13 Oct 2021", instalmentKes: 7333, principalKes: 7333, balanceKes: 7334, status: "paid" }, { period: 3, date: "11 Nov 2021", instalmentKes: 7334, principalKes: 7334, balanceKes: 0, status: "paid" }] },
   { id: "loan-10", ref: "WM-LON-2020-00011", contractType: "Local First-Month Cover", employer: "Blue Reef Hotels", principalKes: 18000, interestPct: 0, totalRepayableKes: 18000, disbursedAt: "22 Sep 2020 · 08:40 EAT", repaymentModel: "fixed", termMonths: 3, instalmentKes: 6000, nextInstalmentAt: "Settled 19 Dec 2020", balanceKes: 0, repaidKes: 18000, status: "settled", channel: "M-Pesa ••••072", schedule: [{ period: 1, date: "22 Oct 2020", instalmentKes: 6000, principalKes: 6000, balanceKes: 12000, status: "paid" }, { period: 2, date: "22 Nov 2020", instalmentKes: 6000, principalKes: 6000, balanceKes: 6000, status: "paid" }, { period: 3, date: "19 Dec 2020", instalmentKes: 6000, principalKes: 6000, balanceKes: 0, status: "paid" }] },
+  {
+    id: "loan-11",
+    ref: LEGACY_LOAN.id,
+    contractType: LEGACY_LOAN.contractType,
+    employer: "Riyadh hospitality · completed 2025",
+    principalKes: LEGACY_LOAN.principalKes,
+    interestPct: LEGACY_LOAN.interestPct,
+    totalRepayableKes: LEGACY_LOAN.totalRepayableKes,
+    disbursedAt: "04 Dec 2025 · 14:02 EAT",
+    repaymentModel: "fixed",
+    termMonths: 24,
+    instalmentKes: LEGACY_LOAN.instalmentKes,
+    nextInstalmentAt: nextMonthlyDue(LEGACY_LOAN.instalmentDayOfMonth ?? 14),
+    balanceKes: LEGACY_LOAN.balanceKes,
+    repaidKes: LEGACY_LOAN.repaidKes,
+    status: "repaying",
+    channel: "Equity Bank ••••4412",
+    schedule: [
+      { period: 1, date: "05 Feb 2026", instalmentKes: 15000, principalKes: 12400, balanceKes: 247600, status: "paid" },
+      { period: 2, date: "05 Jun 2026", instalmentKes: 15000, principalKes: 35450, balanceKes: 212150, status: "paid" },
+      { period: 3, date: "05 Nov 2026", instalmentKes: 15000, principalKes: 29400, balanceKes: LEGACY_LOAN.balanceKes, status: "paid" },
+      { period: 4, date: nextMonthlyDate(14), instalmentKes: 15000, principalKes: 15000, balanceKes: 167750, status: "due" },
+    ],
+  },
+  {
+    id: "loan-12",
+    ref: WORK_LOAN.id,
+    contractType: WORK_LOAN.contractType,
+    employer: WORK_LOAN.linkage.kind === "job" ? WORK_LOAN.linkage.employerName : "—",
+    principalKes: WORK_LOAN.principalKes,
+    interestPct: WORK_LOAN.interestPct,
+    totalRepayableKes: WORK_LOAN.totalRepayableKes,
+    disbursedAt: "Committed 25 Nov 2026 · 11:00 EAT",
+    repaymentModel: "fixed",
+    termMonths: 18,
+    instalmentKes: WORK_LOAN.instalmentKes,
+    nextInstalmentAt: "After first remittance · ~28 Feb 2027",
+    balanceKes: WORK_LOAN.balanceKes,
+    repaidKes: WORK_LOAN.repaidKes,
+    status: "repaying",
+    channel: "Salary remittance · auto",
+    schedule: [
+      { period: 1, date: "28 Mar 2027", instalmentKes: 15306, principalKes: 13240, balanceKes: 193400, status: "scheduled" },
+      { period: 2, date: "28 Apr 2027", instalmentKes: 15306, principalKes: 13372, balanceKes: 180028, status: "scheduled" },
+      { period: 3, date: "28 May 2027", instalmentKes: 15306, principalKes: 13503, balanceKes: 166525, status: "scheduled" },
+    ],
+  },
 ];
 
 export const financeAlerts: FinanceAlert[] = [

@@ -27,10 +27,12 @@ import { Route as ApiSplatRouteImport } from './routes/api/$'
 import { Route as AppIndexRouteImport } from './routes/app/index'
 import { Route as AppAccountRouteImport } from './routes/app/account'
 import { Route as AppCommunicationsRouteImport } from './routes/app/communications'
+import { Route as AppCompletionRouteImport } from './routes/app/completion'
 import { Route as AppContractsRouteImport } from './routes/app/contracts'
 import { Route as AppDocumentsRouteImport } from './routes/app/documents'
 import { Route as AppEmployersRouteImport } from './routes/app/employers'
 import { Route as AppLocalJobsRouteImport } from './routes/app/local-jobs'
+import { Route as AppPlacementRouteImport } from './routes/app/placement'
 import { Route as AppServicesRouteImport } from './routes/app/services'
 import { Route as AppSettingsRouteImport } from './routes/app/settings'
 import { Route as AppSosRouteImport } from './routes/app/sos'
@@ -50,7 +52,9 @@ import { Route as FinanceSplatRouteImport } from './routes/finance/$'
 import { Route as FinanceAccountRouteImport } from './routes/finance/account'
 import { Route as FinanceAdvancesRouteImport } from './routes/finance/advances'
 import { Route as FinanceDepositsRouteImport } from './routes/finance/deposits'
+import { Route as FinanceProtectionRouteImport } from './routes/finance/protection'
 import { Route as FinanceRepaymentRouteImport } from './routes/finance/repayment'
+import { Route as FinanceSalaryRouteImport } from './routes/finance/salary'
 import { Route as FinanceTransactionsRouteImport } from './routes/finance/transactions'
 import { Route as FinanceWalletRouteImport } from './routes/finance/wallet'
 import { Route as RecruiterIndexRouteImport } from './routes/recruiter/index'
@@ -148,6 +152,11 @@ const AppCommunicationsRoute = AppCommunicationsRouteImport.update({
   path: '/app/communications',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppCompletionRoute = AppCompletionRouteImport.update({
+  id: '/app/completion',
+  path: '/app/completion',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppContractsRoute = AppContractsRouteImport.update({
   id: '/app/contracts',
   path: '/app/contracts',
@@ -166,6 +175,11 @@ const AppEmployersRoute = AppEmployersRouteImport.update({
 const AppLocalJobsRoute = AppLocalJobsRouteImport.update({
   id: '/app/local-jobs',
   path: '/app/local-jobs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppPlacementRoute = AppPlacementRouteImport.update({
+  id: '/app/placement',
+  path: '/app/placement',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppServicesRoute = AppServicesRouteImport.update({
@@ -263,9 +277,19 @@ const FinanceDepositsRoute = FinanceDepositsRouteImport.update({
   path: '/finance/deposits',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FinanceProtectionRoute = FinanceProtectionRouteImport.update({
+  id: '/finance/protection',
+  path: '/finance/protection',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FinanceRepaymentRoute = FinanceRepaymentRouteImport.update({
   id: '/finance/repayment',
   path: '/finance/repayment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinanceSalaryRoute = FinanceSalaryRouteImport.update({
+  id: '/finance/salary',
+  path: '/finance/salary',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FinanceTransactionsRoute = FinanceTransactionsRouteImport.update({
@@ -316,10 +340,12 @@ export interface FileRoutesByFullPath {
   '/api/$': typeof ApiSplatRoute
   '/app/account': typeof AppAccountRoute
   '/app/communications': typeof AppCommunicationsRoute
+  '/app/completion': typeof AppCompletionRoute
   '/app/contracts': typeof AppContractsRoute
   '/app/documents': typeof AppDocumentsRoute
   '/app/employers': typeof AppEmployersRoute
   '/app/local-jobs': typeof AppLocalJobsRoute
+  '/app/placement': typeof AppPlacementRoute
   '/app/services': typeof AppServicesRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/sos': typeof AppSosRoute
@@ -338,7 +364,9 @@ export interface FileRoutesByFullPath {
   '/finance/account': typeof FinanceAccountRoute
   '/finance/advances': typeof FinanceAdvancesRoute
   '/finance/deposits': typeof FinanceDepositsRoute
+  '/finance/protection': typeof FinanceProtectionRoute
   '/finance/repayment': typeof FinanceRepaymentRoute
+  '/finance/salary': typeof FinanceSalaryRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
   '/finance/wallet': typeof FinanceWalletRoute
   '/recruiter/$': typeof RecruiterSplatRoute
@@ -364,10 +392,12 @@ export interface FileRoutesByTo {
   '/api/$': typeof ApiSplatRoute
   '/app/account': typeof AppAccountRoute
   '/app/communications': typeof AppCommunicationsRoute
+  '/app/completion': typeof AppCompletionRoute
   '/app/contracts': typeof AppContractsRoute
   '/app/documents': typeof AppDocumentsRoute
   '/app/employers': typeof AppEmployersRoute
   '/app/local-jobs': typeof AppLocalJobsRoute
+  '/app/placement': typeof AppPlacementRoute
   '/app/services': typeof AppServicesRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/sos': typeof AppSosRoute
@@ -386,7 +416,9 @@ export interface FileRoutesByTo {
   '/finance/account': typeof FinanceAccountRoute
   '/finance/advances': typeof FinanceAdvancesRoute
   '/finance/deposits': typeof FinanceDepositsRoute
+  '/finance/protection': typeof FinanceProtectionRoute
   '/finance/repayment': typeof FinanceRepaymentRoute
+  '/finance/salary': typeof FinanceSalaryRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
   '/finance/wallet': typeof FinanceWalletRoute
   '/recruiter/$': typeof RecruiterSplatRoute
@@ -415,10 +447,12 @@ export interface FileRoutesById {
   '/api/$': typeof ApiSplatRoute
   '/app/account': typeof AppAccountRoute
   '/app/communications': typeof AppCommunicationsRoute
+  '/app/completion': typeof AppCompletionRoute
   '/app/contracts': typeof AppContractsRoute
   '/app/documents': typeof AppDocumentsRoute
   '/app/employers': typeof AppEmployersRoute
   '/app/local-jobs': typeof AppLocalJobsRoute
+  '/app/placement': typeof AppPlacementRoute
   '/app/services': typeof AppServicesRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/sos': typeof AppSosRoute
@@ -437,7 +471,9 @@ export interface FileRoutesById {
   '/finance/account': typeof FinanceAccountRoute
   '/finance/advances': typeof FinanceAdvancesRoute
   '/finance/deposits': typeof FinanceDepositsRoute
+  '/finance/protection': typeof FinanceProtectionRoute
   '/finance/repayment': typeof FinanceRepaymentRoute
+  '/finance/salary': typeof FinanceSalaryRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
   '/finance/wallet': typeof FinanceWalletRoute
   '/recruiter/$': typeof RecruiterSplatRoute
@@ -467,10 +503,12 @@ export interface FileRouteTypes {
     | '/api/$'
     | '/app/account'
     | '/app/communications'
+    | '/app/completion'
     | '/app/contracts'
     | '/app/documents'
     | '/app/employers'
     | '/app/local-jobs'
+    | '/app/placement'
     | '/app/services'
     | '/app/settings'
     | '/app/sos'
@@ -489,7 +527,9 @@ export interface FileRouteTypes {
     | '/finance/account'
     | '/finance/advances'
     | '/finance/deposits'
+    | '/finance/protection'
     | '/finance/repayment'
+    | '/finance/salary'
     | '/finance/transactions'
     | '/finance/wallet'
     | '/recruiter/$'
@@ -515,10 +555,12 @@ export interface FileRouteTypes {
     | '/api/$'
     | '/app/account'
     | '/app/communications'
+    | '/app/completion'
     | '/app/contracts'
     | '/app/documents'
     | '/app/employers'
     | '/app/local-jobs'
+    | '/app/placement'
     | '/app/services'
     | '/app/settings'
     | '/app/sos'
@@ -537,7 +579,9 @@ export interface FileRouteTypes {
     | '/finance/account'
     | '/finance/advances'
     | '/finance/deposits'
+    | '/finance/protection'
     | '/finance/repayment'
+    | '/finance/salary'
     | '/finance/transactions'
     | '/finance/wallet'
     | '/recruiter/$'
@@ -565,10 +609,12 @@ export interface FileRouteTypes {
     | '/api/$'
     | '/app/account'
     | '/app/communications'
+    | '/app/completion'
     | '/app/contracts'
     | '/app/documents'
     | '/app/employers'
     | '/app/local-jobs'
+    | '/app/placement'
     | '/app/services'
     | '/app/settings'
     | '/app/sos'
@@ -587,7 +633,9 @@ export interface FileRouteTypes {
     | '/finance/account'
     | '/finance/advances'
     | '/finance/deposits'
+    | '/finance/protection'
     | '/finance/repayment'
+    | '/finance/salary'
     | '/finance/transactions'
     | '/finance/wallet'
     | '/recruiter/$'
@@ -615,10 +663,12 @@ export interface RootRouteChildren {
   ApiSplatRoute: typeof ApiSplatRoute
   AppAccountRoute: typeof AppAccountRoute
   AppCommunicationsRoute: typeof AppCommunicationsRoute
+  AppCompletionRoute: typeof AppCompletionRoute
   AppContractsRoute: typeof AppContractsRoute
   AppDocumentsRoute: typeof AppDocumentsRoute
   AppEmployersRoute: typeof AppEmployersRoute
   AppLocalJobsRoute: typeof AppLocalJobsRoute
+  AppPlacementRoute: typeof AppPlacementRoute
   AppServicesRoute: typeof AppServicesRoute
   AppSettingsRoute: typeof AppSettingsRoute
   AppSosRoute: typeof AppSosRoute
@@ -637,7 +687,9 @@ export interface RootRouteChildren {
   FinanceAccountRoute: typeof FinanceAccountRoute
   FinanceAdvancesRoute: typeof FinanceAdvancesRoute
   FinanceDepositsRoute: typeof FinanceDepositsRoute
+  FinanceProtectionRoute: typeof FinanceProtectionRoute
   FinanceRepaymentRoute: typeof FinanceRepaymentRoute
+  FinanceSalaryRoute: typeof FinanceSalaryRoute
   FinanceTransactionsRoute: typeof FinanceTransactionsRoute
   FinanceWalletRoute: typeof FinanceWalletRoute
   AppIndexRoute: typeof AppIndexRoute
@@ -774,6 +826,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCommunicationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/completion': {
+      id: '/app/completion'
+      path: '/app/completion'
+      fullPath: '/app/completion'
+      preLoaderRoute: typeof AppCompletionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/app/contracts': {
       id: '/app/contracts'
       path: '/app/contracts'
@@ -800,6 +859,13 @@ declare module '@tanstack/react-router' {
       path: '/app/local-jobs'
       fullPath: '/app/local-jobs'
       preLoaderRoute: typeof AppLocalJobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/placement': {
+      id: '/app/placement'
+      path: '/app/placement'
+      fullPath: '/app/placement'
+      preLoaderRoute: typeof AppPlacementRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/services': {
@@ -935,11 +1001,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FinanceDepositsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/finance/protection': {
+      id: '/finance/protection'
+      path: '/finance/protection'
+      fullPath: '/finance/protection'
+      preLoaderRoute: typeof FinanceProtectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/finance/repayment': {
       id: '/finance/repayment'
       path: '/finance/repayment'
       fullPath: '/finance/repayment'
       preLoaderRoute: typeof FinanceRepaymentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finance/salary': {
+      id: '/finance/salary'
+      path: '/finance/salary'
+      fullPath: '/finance/salary'
+      preLoaderRoute: typeof FinanceSalaryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/finance/transactions': {
@@ -1029,10 +1109,12 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSplatRoute: ApiSplatRoute,
   AppAccountRoute: AppAccountRoute,
   AppCommunicationsRoute: AppCommunicationsRoute,
+  AppCompletionRoute: AppCompletionRoute,
   AppContractsRoute: AppContractsRoute,
   AppDocumentsRoute: AppDocumentsRoute,
   AppEmployersRoute: AppEmployersRoute,
   AppLocalJobsRoute: AppLocalJobsRoute,
+  AppPlacementRoute: AppPlacementRoute,
   AppServicesRoute: AppServicesRoute,
   AppSettingsRoute: AppSettingsRoute,
   AppSosRoute: AppSosRoute,
@@ -1051,7 +1133,9 @@ const rootRouteChildren: RootRouteChildren = {
   FinanceAccountRoute: FinanceAccountRoute,
   FinanceAdvancesRoute: FinanceAdvancesRoute,
   FinanceDepositsRoute: FinanceDepositsRoute,
+  FinanceProtectionRoute: FinanceProtectionRoute,
   FinanceRepaymentRoute: FinanceRepaymentRoute,
+  FinanceSalaryRoute: FinanceSalaryRoute,
   FinanceTransactionsRoute: FinanceTransactionsRoute,
   FinanceWalletRoute: FinanceWalletRoute,
   AppIndexRoute: AppIndexRoute,

@@ -1,0 +1,110 @@
+/* Salary & Remittances (/finance/salary) — Financial dashboard kit. */
+
+.wm-sal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.wm-sal-tabs button {
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--surface-1, #fff);
+  color: inherit;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+.wm-sal-tabs button[aria-selected="true"] {
+  background: var(--brand-primary, #2563eb);
+  border-color: var(--brand-primary, #2563eb);
+  color: #fff;
+}
+
+.wm-sal-stat {
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+  background: var(--surface-1, #fff);
+  height: 100%;
+}
+.wm-sal-stat strong.wm-num {
+  font-size: 1.1rem;
+  display: block;
+}
+.wm-sal-stat small {
+  color: var(--text-muted, #64748b);
+}
+
+.wm-sal-align {
+  border: 1px dashed var(--border-subtle, #cbd5e1);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  background: var(--surface-1, rgba(148, 163, 184, 0.08));
+}
+.wm-sal-align__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-top: 1px dashed var(--border-subtle, #cbd5e1);
+  font-size: 0.8rem;
+}
+.wm-sal-align__row:first-of-type {
+  border-top: 0;
+}
+
+.wm-sal-table {
+  font-size: 0.8rem;
+}
+.wm-sal-table th,
+.wm-sal-table td {
+  padding: 0.5rem 0.6rem;
+  border-color: var(--border-subtle, #e2e8f0);
+  vertical-align: middle;
+}
+
+.wm-sal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.wm-sal-badge--paid { background: rgba(5, 150, 105, 0.12); color: #059669; border-color: rgba(5, 150, 105, 0.35); }
+.wm-sal-badge--projected { background: rgba(37, 99, 235, 0.1); color: #2563eb; border-color: rgba(37, 99, 235, 0.35); }
+.wm-sal-badge--delivered { background: rgba(5, 150, 105, 0.12); color: #059669; border-color: rgba(5, 150, 105, 0.35); }
+.wm-sal-badge--scheduled { background: rgba(124, 58, 237, 0.1); color: #7c3aed; border-color: rgba(124, 58, 237, 0.35); }
+.wm-sal-badge--under-review { background: rgba(217, 119, 6, 0.12); color: #d97706; border-color: rgba(217, 119, 6, 0.35); }
+
+.wm-sal-beneficiary {
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  height: 100%;
+}
+.wm-sal-sharebar {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+}
+.wm-sal-sharebar span {
+  display: block;
+  height: 100%;
+  background: var(--brand-primary, #2563eb);
+}
+
+.wm-sal-actions .btn {
+  border-radius: 10px;
+}

@@ -1,0 +1,92 @@
+/* End of Contract Center (/app/completion) — Jobs & Services theme. */
+
+.wm-cmp-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.wm-cmp-stepper li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px dashed #cbd5e1;
+  color: #64748b;
+  background: #fff;
+}
+.wm-cmp-stepper li.is-active {
+  border-style: solid;
+  border-color: var(--brand-primary, #2563eb);
+  color: var(--brand-primary, #2563eb);
+  background: #eff6ff;
+  font-weight: 600;
+}
+.wm-cmp-stepper li .bi {
+  font-size: 0.8rem;
+}
+
+.wm-cmp-count strong {
+  font-size: 1.6rem;
+  line-height: 1.1;
+  display: block;
+}
+
+.wm-cmp-clearance {
+  width: 100%;
+  font-size: 0.82rem;
+}
+.wm-cmp-clearance td,
+.wm-cmp-clearance th {
+  padding: 0.55rem 0.6rem;
+  vertical-align: middle;
+  border-color: #e2e8f0;
+}
+.wm-cmp-owner {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.wm-cmp-settle {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+}
+.wm-cmp-settle strong.wm-num {
+  font-size: 1.05rem;
+}
+
+.wm-cmp-check {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  height: 100%;
+}
+.wm-cmp-check .bi {
+  font-size: 1.15rem;
+  color: var(--brand-primary, #2563eb);
+}
+
+.wm-cmp-wind {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+  height: 100%;
+}
+.wm-cmp-wind .bi {
+  font-size: 1.1rem;
+  color: #0f172a;
+}

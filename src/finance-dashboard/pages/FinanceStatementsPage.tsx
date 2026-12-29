@@ -10,6 +10,8 @@ import { Overlay } from "@/finance-dashboard/components/Overlay";
 import { useToast } from "@/finance-dashboard/components/ToastProvider";
 import { StatementGeneratorWizard, TaxExportWizard } from "@/finance-dashboard/components/finance/StatementFlows";
 import { formatEAT, kes, shortEAT } from "@/finance-dashboard/data/format";
+import { CrossLinkChip } from "@/components/shared/cross-link-chip";
+import { LEGACY_LOAN, WORK_LOAN } from "@/data/loans";
 import {
   completeStatement,
   createShareLink,
@@ -427,6 +429,7 @@ export function FinanceStatementsPage() {
             <div className="wm-panel__actions"><Link className="btn wm-btn wm-btn--outline" to="/finance/repayment">Repayment plan <i className="bi bi-arrow-up-right" /></Link></div>
           </header>
           <div className="row g-3">
+            <JobFinancingBanner />
             {(data?.loans ?? []).map((loan) => (
               <div className="col-12 col-lg-4" key={loan.id}>
                 <article className="wm-card wm-loan-card">
@@ -753,11 +756,34 @@ function PreviewBody({ statement, expanded = false, onVerify, onShare, onDownloa
   );
 }
 
+/* S-1/S-2 · Active job financing surfaced from the unified loan registry — the
+   loan Jobs shows on the placement status, visible here with a deep link back. */
+function JobFinancingBanner() {
+  const link = WORK_LOAN.linkage;
+  if (link.kind !== "job") return null;
+  return (
+    <div className="col-12">
+      <div className="wm-card" style={{ border: "1px dashed rgba(100,116,139,0.55)", background: "var(--surface-1, rgba(148,163,184,0.08))" }}>
+        <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+          <strong style={{ fontSize: "0.85rem" }}><i className="bi bi-briefcase-fill me-1" />Active job financing — {WORK_LOAN.id}</strong>
+          <CrossLinkChip href="/app/status" icon="bi-geo-alt" label={`Job · ${link.applicationId} · ${link.employerName}`} title="Open the placement status on the Jobs dashboard" solid />
+        </div>
+        <p className="wm-muted" style={{ fontSize: "0.75rem", marginBottom: 0 }}>
+          {link.jobTitle} · {link.city}, {link.country} · departs {shortEAT(link.placementStart)} · salary {kes(link.monthlySalaryKes)}/mo · balance {kes(WORK_LOAN.balanceKes)} · repayments start: {link.repaymentTrigger}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function LoanTimeline({ loan, onStatement }: { loan?: LoanStatement; onStatement: () => void }) {
   if (!loan) return <p className="wm-body-text">Loan not found.</p>;
   return (
     <div className="wm-drawer-body">
       <div className="wm-amount-head"><span>Balance</span><strong className="wm-num">{kes(loan.balanceKes)}</strong><span className="wm-muted">{loan.contract}</span></div>
+      {loan.id === LEGACY_LOAN.id && LEGACY_LOAN.linkage.kind === "legacy" ? (
+        <p className="wm-note" style={{ marginTop: 0 }}><i className="bi bi-person-badge me-1" />{LEGACY_LOAN.linkage.note}</p>
+      ) : null}
       <ol className="wm-timeline">
         {loan.events.map((event) => (
           <li key={`${event.date}-${event.label}`} className={`is-${event.kind}`}>

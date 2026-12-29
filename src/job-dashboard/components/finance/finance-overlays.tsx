@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "@/compat/link";
+import { CrossLinkChip } from "@/components/shared/cross-link-chip";
+import { LEGACY_LOAN, WORK_LOAN } from "@/data/loans";
 import { useEffect, useState } from "react";
 import { Overlay } from "@/job-dashboard/components/ui/overlay";
 import { useToast } from "@/job-dashboard/components/ui/toast";
@@ -236,6 +238,26 @@ export function LoanDrawer({
         <span className="wm-chip wm-chip--neutral">{loan.channel}</span>
         <span className="wm-num ms-auto" style={{ fontSize: "0.75rem" }}>{progress}% repaid</span>
       </div>
+
+      {loan.ref === WORK_LOAN.id && WORK_LOAN.linkage.kind === "job" ? (
+        <div className="p-3 mb-3" style={{ border: "1px dashed var(--border-subtle, #cbd5e1)", borderRadius: 12, background: "var(--surface-1, rgba(148,163,184,0.08))" }}>
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <strong style={{ fontSize: "0.8125rem" }}><i className="bi bi-briefcase-fill me-1" />This loan pays for</strong>
+            <CrossLinkChip href="/app/status" icon="bi-geo-alt" label={`Job · ${WORK_LOAN.linkage.applicationId} · Gulf Star Security`} title="Open the placement status on the Jobs dashboard" solid />
+          </div>
+          <div className="row g-2" style={{ fontSize: "0.72rem" }}>
+            <div className="col-6 col-md-3"><div className="text-muted">Placement</div><div style={{ fontWeight: 600 }}>{WORK_LOAN.linkage.jobTitle} · {WORK_LOAN.linkage.city}, {WORK_LOAN.linkage.country}</div></div>
+            <div className="col-6 col-md-3"><div className="text-muted">Departs</div><div style={{ fontWeight: 600 }}>{new Date(WORK_LOAN.linkage.placementStart).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</div></div>
+            <div className="col-6 col-md-3"><div className="text-muted">Monthly salary</div><div style={{ fontWeight: 600 }}>KES {WORK_LOAN.linkage.monthlySalaryKes.toLocaleString("en-KE")}</div></div>
+            <div className="col-6 col-md-3"><div className="text-muted">Repayments start</div><div style={{ fontWeight: 600 }}>{WORK_LOAN.linkage.repaymentTrigger}</div></div>
+          </div>
+        </div>
+      ) : loan.ref === LEGACY_LOAN.id ? (
+        <div className="p-2 mb-3 d-flex flex-wrap align-items-center gap-2" style={{ border: "1px dashed var(--border-subtle, #cbd5e1)", borderRadius: 12, background: "var(--surface-1, rgba(148,163,184,0.08))", fontSize: "0.72rem" }}>
+          <CrossLinkChip href="/app/status" icon="bi-geo-alt" label="Your active job loan · WM-LON-2026-00412" title="Open placement status on the Jobs dashboard" />
+          <span className="text-muted">{LEGACY_LOAN.linkage.kind === "legacy" ? LEGACY_LOAN.linkage.note : ""}</span>
+        </div>
+      ) : null}
 
       <div className="d-flex flex-wrap gap-1 mb-3" role="tablist" aria-label="Loan tabs">
         {([["schedule", "Schedule"], ["details", "Details"], ["history", "History"]] as const).map(([key, label]) => (
