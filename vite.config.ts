@@ -29,7 +29,12 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     tanstackStart(), // MUST come before react()
-    nitro(), // SSR → hosting output (Vercel detects TanStack Start + Nitro automatically)
+    nitro({
+      // Arena preview proxy hits the dev server from a remote host — nitro's
+      // dev access-control (5-minute access codes) breaks the preview, so it
+      // is disabled here. Production deploys (Vercel) are unaffected.
+      devServer: { accessControl: false },
+    }), // SSR → hosting output (Vercel detects TanStack Start + Nitro automatically)
     viteReact(),
     pgClientStub,
   ],
